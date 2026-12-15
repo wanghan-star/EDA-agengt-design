@@ -1,0 +1,4 @@
+PASS h1_median 262144
+PASS h3_packer 65536
+PASS h4_pwm 65536
+PASS h2_decimal 2012384

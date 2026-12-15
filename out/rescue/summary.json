@@ -1,0 +1,1477 @@
+{
+  "h1_median": {
+    "top": "middle_sample",
+    "source": "rtl.sv",
+    "sha256": "256e3e9d7eb7e396c3d55ffefe6b7395005670b99bfd75760ad9087dbf43a38f",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "le[6] x 11",
+        "mux[6] x 9",
+        "ge[6] x 3",
+        "mux[2] x 3",
+        "sub[6] x 1"
+      ],
+      "critical_path": {
+        "stages": 12,
+        "max_fanout": 7,
+        "gates": {
+          "XOR2": 2,
+          "AOI221": 2,
+          "NAND2": 2,
+          "BUF": 1,
+          "NOR4": 1,
+          "OAI221": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "arith/diff4",
+        "metrics": {
+          "area": 219.982,
+          "depth": 13,
+          "delay_ps": 628.67
+        },
+        "rtl_digest": "ee3a8de52300c9c2541af50a09466b441a10f0e6d9fdbd5d36e2a5aa57920477",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff2",
+        "metrics": {
+          "area": 231.154,
+          "depth": 12,
+          "delay_ps": 590.4
+        },
+        "rtl_digest": "976b21cc40bdb5a80015b3bba94216af4f966ee8dac9cdebfcf4017999f9ddeb",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 266.798,
+          "depth": 12,
+          "delay_ps": 491.58
+        },
+        "rtl_digest": "d3124e26ab3acab8a842e574057daac996b0a384e29424987e6419006137df98",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 244.986,
+          "depth": 12,
+          "delay_ps": 561.46
+        },
+        "rtl_digest": "41516a54c887a868e8a27c8ea0a65bbc999678f8cc39b4d7f266eaac61e02517",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 243.656,
+          "depth": 12,
+          "delay_ps": 538.13
+        },
+        "rtl_digest": "367296cbe0700b235e32b22cea94a8d7ac3c56b5f45a4e6028a708c1de95c666",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 199.5,
+          "depth": 15,
+          "delay_ps": 599.68
+        },
+        "rtl_digest": "83dddf035366702f24d11bb22ffe5cf18a00d06fcea3b0021b0c8286da661ea5",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 239.666,
+          "depth": 14,
+          "delay_ps": 565.72
+        },
+        "rtl_digest": "6a92a5f1a7aee63f16db28a39b5e9af6c2ef44b73d57d8bbd5594ff08ebfdbe0",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 227.43,
+          "depth": 12,
+          "delay_ps": 592.22
+        },
+        "rtl_digest": "b7127858c21f8316ad8d3599a84dc77169cdecce938e4070731e58f0802d0021",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 244.986,
+          "depth": 12,
+          "delay_ps": 561.46
+        },
+        "rtl_digest": "f5fece46e71cf086820f138de94002342472c1d6de3207a557274d08f12459d0",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 237.538,
+          "depth": 12,
+          "delay_ps": 604.48
+        },
+        "rtl_digest": "cc8e1542b97a69de9376b4ae99db863564782a27cb265ee74a797c2bdb8c5223",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff4+balance",
+        "metrics": {
+          "area": 201.894,
+          "depth": 15,
+          "delay_ps": 611.97
+        },
+        "rtl_digest": "98cebb649dd70d324217babbdd49b2e6f3dc1e05731318a17a043894c2983c14",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff2+logic",
+        "metrics": {
+          "area": 244.454,
+          "depth": 14,
+          "delay_ps": 578.86
+        },
+        "rtl_digest": "c3badbfd9d5b9a41fe6c84c4b51a8adcb25ee45f951edbdcc664bf7197ca289c",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff2+gates",
+        "metrics": {
+          "area": 247.38,
+          "depth": 13,
+          "delay_ps": 587.56
+        },
+        "rtl_digest": "5a0ccd3a82324a3f354298ccd65f20a70a05188cdf6b351b9995d8f86cbf46f4",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_0",
+        "metrics": {
+          "area": 230.09,
+          "depth": 12,
+          "delay_ps": 640.11
+        },
+        "rtl_digest": "4dcf608f5fc53144ba2734a3c13cda74ec79728f1d19c683ad67459026eef195",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_1",
+        "metrics": {
+          "area": 243.39,
+          "depth": 12,
+          "delay_ps": 524.4
+        },
+        "rtl_digest": "df34ef786196d8f3186eddff4124272efff01d8623cd314dac61893d21cc5fc0",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_2",
+        "metrics": {
+          "area": 223.972,
+          "depth": 11,
+          "delay_ps": 597.22
+        },
+        "rtl_digest": "8b7a5a6e159f63a8579a5620f15155f25ede905270cbde898ed489e7b4b7a014",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_3",
+        "metrics": {
+          "area": 261.212,
+          "depth": 13,
+          "delay_ps": 489.99
+        },
+        "rtl_digest": "b6b8f6c9e738e330c92b8e23c3d9c62129f0154a02ad3fd2c792984a4870daf6",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_4",
+        "metrics": {
+          "area": 261.212,
+          "depth": 12,
+          "delay_ps": 565.86
+        },
+        "rtl_digest": "3021c1ed389d692605d97bfec291bfcf2208ad364a3986c0c56e1f86c57bfa71",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_fast_0",
+        "metrics": {
+          "area": 269.99,
+          "depth": 13,
+          "delay_ps": 495.36
+        },
+        "rtl_digest": "e6978425973fa7e52b5f946e8fe4f3b1036bb9caf1a2e0e9a4acf9b799a1cf30",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_fast_1",
+        "metrics": {
+          "area": 189.392,
+          "depth": 14,
+          "delay_ps": 612.29
+        },
+        "rtl_digest": "32b9122e0c9232754fa3095f0678703f2639a445baeed4443fb7b6d10a11c5a4",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_2",
+        "metrics": {
+          "area": 223.972,
+          "depth": 13,
+          "delay_ps": 572.95
+        },
+        "rtl_digest": "1e4dee92a3b071dec5a1ebcaae9a012721af03318660011c02871f163afa7f7a",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_3",
+        "metrics": {
+          "area": 213.598,
+          "depth": 14,
+          "delay_ps": 584.59
+        },
+        "rtl_digest": "a3c17b2219128cdfbe216eb1a2e686cd52ac563e0b2c57265b62c5536d93d322",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_0",
+        "metrics": {
+          "area": 197.372,
+          "depth": 14,
+          "delay_ps": 599.81
+        },
+        "rtl_digest": "9409e3be260987ad3805c6b79ec62855bbb59b31a56c611822ece7999a828023",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_1",
+        "metrics": {
+          "area": 223.706,
+          "depth": 13,
+          "delay_ps": 557.35
+        },
+        "rtl_digest": "8d7cc4be2177ed132d201e184d8737eb5ee6b687bd7d6e1b08bbd12b8a744bb2",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "timing/synth_tree_2",
+        "metrics": {
+          "area": 223.972,
+          "depth": 14,
+          "delay_ps": 588.07
+        },
+        "rtl_digest": "41a6a2bcdaefd882b92156e24f658c4486fdf7202947f35787075a5971effea0",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_0",
+        "metrics": {
+          "area": 262.542,
+          "depth": 12,
+          "delay_ps": 553.76
+        },
+        "rtl_digest": "a782a865f840649a13a8115c73db6c8c90e2330ea75329cb3964bcb0f702ed69",
+        "timing_met": true
+      },
+      {
+        "source": "timing/word_1",
+        "metrics": {
+          "area": 225.834,
+          "depth": 12,
+          "delay_ps": 538.4
+        },
+        "rtl_digest": "cd1eeadd8cef49c5f357503a50354cd84c6ff606d59d48690cd833c70cb1bad1",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 572.89
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797293163059566597",
+    "baseline": {
+      "course": {
+        "area": 185.136,
+        "depth": 11
+      },
+      "mapped": {
+        "area": 226.898,
+        "depth": 12,
+        "delay_ps": 572.89
+      },
+      "demo_raw": {
+        "area": 185.136,
+        "depth": 11
+      }
+    },
+    "final": {
+      "course": {
+        "area": 188.062,
+        "depth": 11
+      },
+      "mapped": {
+        "area": 225.834,
+        "depth": 12,
+        "delay_ps": 538.4
+      },
+      "demo_raw": {
+        "area": 198.702,
+        "depth": 11
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/word_1",
+        "rtl_digest": "cd1eeadd8cef49c5f357503a50354cd84c6ff606d59d48690cd833c70cb1bad1",
+        "simulation": "边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 188.062,
+            "depth": 11
+          },
+          "mapped": {
+            "area": 225.834,
+            "depth": 12,
+            "delay_ps": 538.4
+          },
+          "demo_raw": {
+            "area": 198.702,
+            "depth": 11
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.543
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 32.924
+  },
+  "h2_decimal": {
+    "top": "decimal_total",
+    "source": "rtl.v",
+    "sha256": "f931fec26b7aa6d45adc53b6578ab6651b72e44fb813244909b8a4a353e36162",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "add[5] x 6",
+        "gt[4] x 6",
+        "ge[5] x 3",
+        "sub[5] x 3",
+        "mux[5] x 3",
+        "mux[12] x 1",
+        "mux[1] x 1"
+      ],
+      "critical_path": {
+        "stages": 14,
+        "max_fanout": 7,
+        "gates": {
+          "XNOR2": 3,
+          "AOI21": 3,
+          "OR3": 2,
+          "NOR3": 1,
+          "OAI211": 1,
+          "NAND4": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 197.638,
+          "depth": 15,
+          "delay_ps": 632.94
+        },
+        "rtl_digest": "ad402164a01bdf23137f604544108b24db08c823b9cc2744811bc9c6b507d8d1",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/compress",
+        "metrics": {
+          "area": 153.482,
+          "depth": 18,
+          "delay_ps": 688.06
+        },
+        "rtl_digest": "b4ce9eca26f4ac6fa1a19059755bb50b1611a1965bba73865acb3dd17a5f3806",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 152.684,
+          "depth": 18,
+          "delay_ps": 687.42
+        },
+        "rtl_digest": "08880cdfc739e9a3ba554bb7d9e7c3c25b5b5ddd5bd995d8712907022bfe537c",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 152.684,
+          "depth": 18,
+          "delay_ps": 687.42
+        },
+        "rtl_digest": "a0b482e4280bf90895722599493ed8d1e48121495e8816ea838f535c0e08c631",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 150.024,
+          "depth": 18,
+          "delay_ps": 691.79
+        },
+        "rtl_digest": "2b528d91fe9db2a8e256c01c7245c295ee958c5124db276a1efb6f8d1a75cb9c",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 145.236,
+          "depth": 18,
+          "delay_ps": 692.77
+        },
+        "rtl_digest": "dfb7ce4454901732b6735b87f6745fa78f8740e3d7364607bd8c27ddc6ae6939",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 157.206,
+          "depth": 18,
+          "delay_ps": 666.4
+        },
+        "rtl_digest": "83115b9ec31a205cf2dbf7ff669edcc108f331901e51444e9f140a73b3590cd6",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 170.24,
+          "depth": 15,
+          "delay_ps": 644.15
+        },
+        "rtl_digest": "8ffa1f59345c4bea4f52106b5b1a5bf1d840dfdf859dd7fbb09cad994816907d",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 177.954,
+          "depth": 15,
+          "delay_ps": 664.19
+        },
+        "rtl_digest": "6c039252a00af931f77d4d024d34668c597e8261829b7cb074b7758565dffa59",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_0",
+        "metrics": {
+          "area": 167.314,
+          "depth": 18,
+          "delay_ps": 708.62
+        },
+        "rtl_digest": "f933ee9929105c2c2dd1f8cb4184a241cd59734f17ee3279bf44f868c834695f",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_1",
+        "metrics": {
+          "area": 164.92,
+          "depth": 18,
+          "delay_ps": 686.68
+        },
+        "rtl_digest": "3b186c556083b9d3ce02f488b646fa8a1ee97ec6ffaf5ff7fa51d3414aef91df",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_2",
+        "metrics": {
+          "area": 159.6,
+          "depth": 18,
+          "delay_ps": 663.24
+        },
+        "rtl_digest": "32835b9acd2dc30b900cf9ee144d20975d6fb678460fb6d3d2b4193f7fe3173b",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_0",
+        "metrics": {
+          "area": 147.896,
+          "depth": 18,
+          "delay_ps": 722.16
+        },
+        "rtl_digest": "1b2857f1a9a553ed0becd5c3d594da3be4e7542e7f6831ceb4bec1be0bb4742a",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_1",
+        "metrics": {
+          "area": 160.132,
+          "depth": 18,
+          "delay_ps": 660.58
+        },
+        "rtl_digest": "4f0807f6c137e14456422f03f27e34cafa885da7e0438a4acf4d70a8dcb7b017",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_2",
+        "metrics": {
+          "area": 152.95,
+          "depth": 18,
+          "delay_ps": 687.72
+        },
+        "rtl_digest": "235b4a20f64ef56d7189644f290471b41eb6866ac854d275c1f5feb1b7b37912",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_3",
+        "metrics": {
+          "area": 159.334,
+          "depth": 18,
+          "delay_ps": 660.58
+        },
+        "rtl_digest": "638dbe4550fe68e70bb680259106dc2e2e894d9319c1efcdebb628d3eb86488c",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_0",
+        "metrics": {
+          "area": 171.038,
+          "depth": 17,
+          "delay_ps": 644.29
+        },
+        "rtl_digest": "48c50de12887bc85e510d15533cd2e84e7dc090547c0a180c4fbc74a9f51f349",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_1",
+        "metrics": {
+          "area": 137.522,
+          "depth": 17,
+          "delay_ps": 723.7
+        },
+        "rtl_digest": "646dcc1acc0e9bc2a0914536ff55166d96042b630b836ed50aa1a19121463c37",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_2",
+        "metrics": {
+          "area": 143.64,
+          "depth": 18,
+          "delay_ps": 650.59
+        },
+        "rtl_digest": "dc90bd9d4926b8bcae492e7d6678a3ed9ba2b82227c913661e2e460931ca76c8",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_0",
+        "metrics": {
+          "area": 172.102,
+          "depth": 14,
+          "delay_ps": 633.31
+        },
+        "rtl_digest": "62e9b3ef1c3bb3422d197f17b5a2631c6cf9d23c59424381bc00e189cf2a8761",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "timing/word_1",
+        "metrics": {
+          "area": 164.92,
+          "depth": 14,
+          "delay_ps": 622.02
+        },
+        "rtl_digest": "47ea7fa6d12c1085b613e1de41b2a032a068fb0364de8bb7c8e58a3537c0f68f",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 636.2
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797293156569774915",
+    "baseline": {
+      "course": {
+        "area": 147.364,
+        "depth": 14
+      },
+      "mapped": {
+        "area": 196.308,
+        "depth": 15,
+        "delay_ps": 636.2
+      },
+      "demo_raw": {
+        "area": 147.364,
+        "depth": 14
+      }
+    },
+    "final": {
+      "course": {
+        "area": 140.98,
+        "depth": 14
+      },
+      "mapped": {
+        "area": 164.92,
+        "depth": 14,
+        "delay_ps": 622.02
+      },
+      "demo_raw": {
+        "area": 140.98,
+        "depth": 14
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/word_1",
+        "rtl_digest": "47ea7fa6d12c1085b613e1de41b2a032a068fb0364de8bb7c8e58a3537c0f68f",
+        "simulation": "边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）",
+        "metrics": {
+          "course": {
+            "area": 140.98,
+            "depth": 14
+          },
+          "mapped": {
+            "area": 164.92,
+            "depth": 14,
+            "delay_ps": 622.02
+          },
+          "demo_raw": {
+            "area": 140.98,
+            "depth": 14
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.573
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 25.536
+  },
+  "h3_packer": {
+    "top": "frame_packer",
+    "source": "rtl.v",
+    "sha256": "bf7c842afd1afea610f97dd5c233a2a733538e528cea72cea5d3c30a195a3169",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "sample_edge",
+      "edge": "posedge",
+      "resets": {
+        "reset_n": 0
+      },
+      "features": [
+        "mux[16] x 4",
+        "mux[8] x 4",
+        "adff[16] x 1",
+        "mux[1] x 13",
+        "adff[8] x 1",
+        "mux[2] x 4",
+        "adff[1] x 3",
+        "adff[2] x 1"
+      ],
+      "critical_path": {
+        "stages": 5,
+        "max_fanout": 9,
+        "gates": {
+          "AOI211": 1,
+          "BUF": 1,
+          "OAI211": 1,
+          "AOI221": 1,
+          "AOI21": 1
+        }
+      },
+      "initial": {
+        "reset_n": 0
+      }
+    },
+    "survey": [
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 265.734,
+          "depth": 7,
+          "delay_ps": 237.82
+        },
+        "rtl_digest": "42990aba459af7b011925ac1e038ffb4845621f16ba3ae261cd6cc64cdf0934e",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 248.71,
+          "depth": 6,
+          "delay_ps": 310.1
+        },
+        "rtl_digest": "5468c16a7b569b182929bc8d8f9c8efb7f1306a796642a99b84c47ca9ba508ed",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 247.646,
+          "depth": 6,
+          "delay_ps": 313.86
+        },
+        "rtl_digest": "1147f606aef2e4f2ea58b44a603fd149d283d0460e449b9e83ef3f39cd6e7d13",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 254.562,
+          "depth": 6,
+          "delay_ps": 288.35
+        },
+        "rtl_digest": "b3f1ce37af4cf1252019f46796313ade2ec505582aaa1fa9341e9a73c363f5a8",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 251.902,
+          "depth": 6,
+          "delay_ps": 258.16
+        },
+        "rtl_digest": "508e8cc993bd7d3aba06887a1fa7117df52c086591ef0ef2c714ea362879ac20",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 251.902,
+          "depth": 6,
+          "delay_ps": 261.02
+        },
+        "rtl_digest": "72a969e6e8eebe98b1045e145fed1176e15aa96853086ff6f8009a99dce0ab62",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/unmap",
+        "metrics": {
+          "area": 249.242,
+          "depth": 6,
+          "delay_ps": 312.02
+        },
+        "rtl_digest": "18cd8b3cd9c3f62ce49745f7ce6f71cc4406869f86d882d78d864f0ce7c63c54",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 273.448,
+          "depth": 7,
+          "delay_ps": 240.53
+        },
+        "rtl_digest": "6652833764e4fc33e3512078b0bc2e7789dc78eeacc63dcdbed0e0e14fd3d430",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_0",
+        "metrics": {
+          "area": 248.976,
+          "depth": 6,
+          "delay_ps": 305.85
+        },
+        "rtl_digest": "a4fca1e717e809a50ee3506dfdc97ccff6692486a0c5a536d9ae79842a28304b",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_1",
+        "metrics": {
+          "area": 247.38,
+          "depth": 6,
+          "delay_ps": 311.01
+        },
+        "rtl_digest": "874d8e1715303a7fe83dbab47e97ca9c167e83cb03546336e3e9ac3450d2f413",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_3",
+        "metrics": {
+          "area": 252.7,
+          "depth": 6,
+          "delay_ps": 282.54
+        },
+        "rtl_digest": "c9aa4d472f8be419f21a03b438f65bc29cb90e2c2759910c9a07c419d0a9fca5",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_4",
+        "metrics": {
+          "area": 247.38,
+          "depth": 6,
+          "delay_ps": 310.85
+        },
+        "rtl_digest": "099ce92306573d814b575c1ca745f431d08bf65afc35f5c158c49e17649bf039",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_0",
+        "metrics": {
+          "area": 246.848,
+          "depth": 6,
+          "delay_ps": 282.18
+        },
+        "rtl_digest": "1194599be70c837309622ed0e280865abc1b12dd3cbc50b20923e12f638fb45b",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_2",
+        "metrics": {
+          "area": 245.518,
+          "depth": 6,
+          "delay_ps": 281.52
+        },
+        "rtl_digest": "6f7ed6d1e3537b3aab3c8a35036b8ba7afda12fb301074d52bf9111150018f0d",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_3",
+        "metrics": {
+          "area": 253.232,
+          "depth": 7,
+          "delay_ps": 253.44
+        },
+        "rtl_digest": "519923405787acdb5b8490edfb43964cd4e4cbe809d0c468e43434161f3fe0a9",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_tree_0",
+        "metrics": {
+          "area": 271.852,
+          "depth": 7,
+          "delay_ps": 240.5
+        },
+        "rtl_digest": "9a98d02fce090a589881485d712062932c2bebeadcc5ade903db49b155150302",
+        "timing_met": true
+      },
+      {
+        "source": "timing/synth_tree_1",
+        "metrics": {
+          "area": 251.104,
+          "depth": 6,
+          "delay_ps": 263.55
+        },
+        "rtl_digest": "869fa2841e60926d8f93fb8acb8a8da4a1a9db75e25642701ed3b54969096d65",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_0",
+        "metrics": {
+          "area": 251.636,
+          "depth": 7,
+          "delay_ps": 258.52
+        },
+        "rtl_digest": "9308b4ecfdbc1a852476c9519adc39e67da2af0e429af962b0e65d9d9a041ba6",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "timing/word_1",
+        "metrics": {
+          "area": 252.966,
+          "depth": 7,
+          "delay_ps": 260.08
+        },
+        "rtl_digest": "2f46c7eb57b0e1735c4bd363f4b69d70ad2f721750f3626cfee35c0f3b9ada56",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_2",
+        "metrics": {
+          "area": 251.636,
+          "depth": 7,
+          "delay_ps": 258.52
+        },
+        "rtl_digest": "1037103b7df7c05a8a7b17b107fdd1e4feea98415cde39cea46778af689d6db5",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 259.84
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797293179112511843",
+    "baseline": {
+      "course": {
+        "area": 47.88,
+        "depth": 11
+      },
+      "mapped": {
+        "area": 251.902,
+        "depth": 7,
+        "delay_ps": 259.84
+      },
+      "demo_raw": {
+        "area": 47.88,
+        "depth": 11
+      }
+    },
+    "final": {
+      "course": {
+        "area": 47.88,
+        "depth": 10
+      },
+      "mapped": {
+        "area": 251.636,
+        "depth": 7,
+        "delay_ps": 258.52
+      },
+      "demo_raw": {
+        "area": 47.88,
+        "depth": 10
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/word_0",
+        "rtl_digest": "9308b4ecfdbc1a852476c9519adc39e67da2af0e429af962b0e65d9d9a041ba6",
+        "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 reset_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 47.88,
+            "depth": 10
+          },
+          "mapped": {
+            "area": 251.636,
+            "depth": 7,
+            "delay_ps": 258.52
+          },
+          "demo_raw": {
+            "area": 47.88,
+            "depth": 10
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.006
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 22.22
+  },
+  "h4_pwm": {
+    "top": "buffered_pwm",
+    "source": "rtl.v",
+    "sha256": "37f5cd6f0bad3a1b8d2fdb84b8b0ff2a6cc630ead115e452d94f6e85b2d9fc92",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "beat",
+      "edge": "posedge",
+      "resets": {
+        "rst": 1
+      },
+      "features": [
+        "mux[6] x 15",
+        "dff[6] x 5",
+        "mux[1] x 8",
+        "add[6] x 1",
+        "lt[6] x 1",
+        "dff[1] x 2"
+      ],
+      "critical_path": {
+        "stages": 7,
+        "max_fanout": 10,
+        "gates": {
+          "BUF": 2,
+          "XOR2": 1,
+          "AOI221": 1,
+          "NAND3": 1,
+          "NOR4": 1,
+          "AOI211": 1
+        }
+      },
+      "initial": {
+        "rst": 1
+      }
+    },
+    "survey": [
+      {
+        "source": "arith/increment",
+        "metrics": {
+          "area": 309.358,
+          "depth": 7,
+          "delay_ps": 316.39
+        },
+        "rtl_digest": "f11907e46ba625a1a58c1334e14e9115e532413a56ea4e6a639e44fb005d4588",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 310.422,
+          "depth": 7,
+          "delay_ps": 321.76
+        },
+        "rtl_digest": "221fa96398627a1cc9e0accd197ccdf69134f78251597f602762fb04eaa3e4ca",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 312.55,
+          "depth": 7,
+          "delay_ps": 321.07
+        },
+        "rtl_digest": "f71c6ca8d37f356eb775c1ed16907c19f2cda3c79ea575049d847943dd139ee7",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 280.63,
+          "depth": 7,
+          "delay_ps": 342.99
+        },
+        "rtl_digest": "bfa5e10a429586854487e07204cd806efbf5eb4a8c32b581d2eb6771edaad325",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 306.432,
+          "depth": 7,
+          "delay_ps": 322.23
+        },
+        "rtl_digest": "333fed9069c91f119a03014a3ee73051be048807b0d081edcac46203c35e9b95",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 305.634,
+          "depth": 7,
+          "delay_ps": 322.23
+        },
+        "rtl_digest": "cb95ec713c832f4b924e2a388eadd57e52f755fc1063c2fd0a4b78ca91ef1747",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 312.55,
+          "depth": 7,
+          "delay_ps": 321.07
+        },
+        "rtl_digest": "ad37c400cd9e703a14a7e80f5e8b3a8912996eded20e780634a3217525d46bb4",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 312.55,
+          "depth": 7,
+          "delay_ps": 321.07
+        },
+        "rtl_digest": "7c1ca9bcc3a3ff641d940dbcfe08f91fff9a4d3a52915af9be0e313f84d7fff2",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/unmap",
+        "metrics": {
+          "area": 298.718,
+          "depth": 7,
+          "delay_ps": 325.81
+        },
+        "rtl_digest": "b2bac1cdd6e3b202075207d6c8ced88108a04791a11c6966ac3045fccf559f55",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 312.55,
+          "depth": 7,
+          "delay_ps": 321.07
+        },
+        "rtl_digest": "f304bd7871503855b9360312090611d53d88a8390f3092362ac5547483258b5e",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+logic",
+        "metrics": {
+          "area": 299.782,
+          "depth": 7,
+          "delay_ps": 321.61
+        },
+        "rtl_digest": "3be9c3da830700130021824b53aeb3648d289b5a5b4a1d5a2e338596feab24dc",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+gates",
+        "metrics": {
+          "area": 299.782,
+          "depth": 7,
+          "delay_ps": 321.61
+        },
+        "rtl_digest": "012ff9c02b3aa109a8ac81b2c7940223c10d19f29ad0cd44109cbdd3c4e68cf1",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+balance",
+        "metrics": {
+          "area": 305.634,
+          "depth": 7,
+          "delay_ps": 322.23
+        },
+        "rtl_digest": "6fe8ec885ae1c88ce2aba6694f3282c8b80b3e4d77568a3016b4bf5f1ceec244",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_0",
+        "metrics": {
+          "area": 305.102,
+          "depth": 7,
+          "delay_ps": 343.51
+        },
+        "rtl_digest": "3050a9dcf8114121e553632148e2522f5c2bcc09072a78d49986d6d2fa5ae7c9",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_1",
+        "metrics": {
+          "area": 306.166,
+          "depth": 7,
+          "delay_ps": 322.53
+        },
+        "rtl_digest": "d099156610b6fca94c7839d03652ebb6b82df309023e92ecb0b6dad707177966",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_2",
+        "metrics": {
+          "area": 313.082,
+          "depth": 7,
+          "delay_ps": 334.38
+        },
+        "rtl_digest": "74cad6ea23d8fcbdeb929ad31a8e60ca218a0161c2e88129aa7e33b1c2c31820",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_0",
+        "metrics": {
+          "area": 301.378,
+          "depth": 6,
+          "delay_ps": 330.05
+        },
+        "rtl_digest": "4fabb16e9c3f59a84e2a753d90ce0ba9bce7f4db3257e25c907e8ed91b76ac92",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_1",
+        "metrics": {
+          "area": 301.91,
+          "depth": 6,
+          "delay_ps": 330.05
+        },
+        "rtl_digest": "46adf96c3996632f1b5cdd8402faa8f70f1dcca288fff5f91199a496e10ce2d4",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_2",
+        "metrics": {
+          "area": 308.028,
+          "depth": 7,
+          "delay_ps": 321.65
+        },
+        "rtl_digest": "93c9fc4a946be0abf90fe49799d4ceafd9ddc24fcac871df7eea154ebc301680",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_fast_3",
+        "metrics": {
+          "area": 306.964,
+          "depth": 7,
+          "delay_ps": 346.76
+        },
+        "rtl_digest": "5ff6203dd4b554c9866d934545c33cdf2505c0d825c2636b13fd1a23a9f8a312",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_0",
+        "metrics": {
+          "area": 308.826,
+          "depth": 7,
+          "delay_ps": 320.59
+        },
+        "rtl_digest": "f916678fe246f12642dfb773cfb2fc41b2de4dee53e3f0e9aa39b7d76e098815",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_1",
+        "metrics": {
+          "area": 304.836,
+          "depth": 7,
+          "delay_ps": 327.73
+        },
+        "rtl_digest": "0cb3860b330878cf84e0c3878f2e97c4957f13cf1507ccccdbe4334aca5007f1",
+        "timing_met": false
+      },
+      {
+        "source": "timing/synth_tree_2",
+        "metrics": {
+          "area": 308.826,
+          "depth": 7,
+          "delay_ps": 320.59
+        },
+        "rtl_digest": "6a2aba860c5b140b4d23b0344a92887da66998c00b8bb021e56a8fcc4f1adb37",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_0",
+        "metrics": {
+          "area": 295.26,
+          "depth": 7,
+          "delay_ps": 332.98
+        },
+        "rtl_digest": "7c21ace4c5b01ba62de02262ef7039e5efdb63b26db7c358448b9c50248b7853",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_1",
+        "metrics": {
+          "area": 312.284,
+          "depth": 7,
+          "delay_ps": 319.51
+        },
+        "rtl_digest": "4ea0ff076454ed1f1a5e34e42934abf4ddddd00085918b95a2b417d0832f6f96",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_2",
+        "metrics": {
+          "area": 301.644,
+          "depth": 7,
+          "delay_ps": 325.16
+        },
+        "rtl_digest": "d63b2088d8cd67c4bc17ffca1b30e5562bdfea9f3a59616c34dca0049e19d6b4",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_3",
+        "metrics": {
+          "area": 311.486,
+          "depth": 7,
+          "delay_ps": 319.51
+        },
+        "rtl_digest": "9b79aa91c07febafb49172224bda3274cbe302e3e4beb0032ca2dd0a3ec55e01",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_4",
+        "metrics": {
+          "area": 311.486,
+          "depth": 7,
+          "delay_ps": 319.51
+        },
+        "rtl_digest": "e4e59b99d3a86b5e109e8853e6a989622b2530cbc8dfccc659481711f1c6ccbe",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_fast_0",
+        "metrics": {
+          "area": 301.378,
+          "depth": 6,
+          "delay_ps": 330.05
+        },
+        "rtl_digest": "00ad1a4e5ae6478dff3ae0cdb42a020c8a4520e3038fc7c24b4dc925036d466e",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_fast_1",
+        "metrics": {
+          "area": 301.91,
+          "depth": 6,
+          "delay_ps": 330.05
+        },
+        "rtl_digest": "0449d89d4c0a2bfaae408d0b5b64ee4445bc35d8827b131457a93a02ee76df4a",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_fast_2",
+        "metrics": {
+          "area": 308.028,
+          "depth": 7,
+          "delay_ps": 321.65
+        },
+        "rtl_digest": "2f07bb8208a56ec5a295192c7d1c3c76108b34e102fc4479e4b48e9a7d49fd8c",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_fast_3",
+        "metrics": {
+          "area": 306.964,
+          "depth": 7,
+          "delay_ps": 346.76
+        },
+        "rtl_digest": "b5e1837eda44cdee504a57638ae429e15f2154b149d1ad217a74df638a7b07c2",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_tree_0",
+        "metrics": {
+          "area": 308.826,
+          "depth": 7,
+          "delay_ps": 320.59
+        },
+        "rtl_digest": "f756962db61203457c53c0d233020c41f7dd7618d2931ea5acef7d0729bc4fce",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_tree_1",
+        "metrics": {
+          "area": 303.24,
+          "depth": 7,
+          "delay_ps": 334.75
+        },
+        "rtl_digest": "8bdc71aa6c30e9bd7b4ae8bfc8de4cb6cc2d87e1f167ed4d63996c8c027c8127",
+        "timing_met": false
+      },
+      {
+        "source": "timing/word_tree_2",
+        "metrics": {
+          "area": 308.826,
+          "depth": 7,
+          "delay_ps": 320.59
+        },
+        "rtl_digest": "4a4b2f05d9adb4885927367b35547b5674a00de0d5727aa9026bf77e60e0540e",
+        "timing_met": false
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 316.39
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "baseline",
+    "improved": false,
+    "trace": "runs/1797293195027989903",
+    "baseline": {
+      "course": {
+        "area": 46.55,
+        "depth": 18
+      },
+      "mapped": {
+        "area": 309.358,
+        "depth": 7,
+        "delay_ps": 316.39
+      },
+      "demo_raw": {
+        "area": 46.55,
+        "depth": 18
+      }
+    },
+    "final": {
+      "course": {
+        "area": 46.55,
+        "depth": 18
+      },
+      "mapped": {
+        "area": 309.358,
+        "depth": 7,
+        "delay_ps": 316.39
+      },
+      "demo_raw": {
+        "area": 46.55,
+        "depth": 18
+      }
+    },
+    "trials": [],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 29.556
+  }
+}

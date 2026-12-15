@@ -1,0 +1,173 @@
+{
+  "top": "frame_packer",
+  "source": "rtl.v",
+  "sha256": "bf7c842afd1afea610f97dd5c233a2a733538e528cea72cea5d3c30a195a3169",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": "sample_edge",
+    "edge": "posedge",
+    "resets": {
+      "reset_n": 0
+    },
+    "features": [
+      "mux[16] x 4",
+      "mux[8] x 4",
+      "adff[16] x 1",
+      "mux[1] x 13",
+      "adff[8] x 1",
+      "mux[2] x 4",
+      "adff[1] x 3",
+      "adff[2] x 1"
+    ],
+    "critical_path": {
+      "stages": 5,
+      "max_fanout": 9,
+      "gates": {
+        "AOI211": 1,
+        "BUF": 1,
+        "OAI211": 1,
+        "AOI221": 1,
+        "AOI21": 1
+      }
+    },
+    "initial": {
+      "reset_n": 0
+    }
+  },
+  "survey": [
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 265.734,
+        "depth": 7,
+        "delay_ps": 237.82
+      },
+      "rtl_digest": "42990aba459af7b011925ac1e038ffb4845621f16ba3ae261cd6cc64cdf0934e",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 248.71,
+        "depth": 6,
+        "delay_ps": 310.1
+      },
+      "rtl_digest": "5468c16a7b569b182929bc8d8f9c8efb7f1306a796642a99b84c47ca9ba508ed",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 247.646,
+        "depth": 6,
+        "delay_ps": 313.86
+      },
+      "rtl_digest": "1147f606aef2e4f2ea58b44a603fd149d283d0460e449b9e83ef3f39cd6e7d13",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 254.562,
+        "depth": 6,
+        "delay_ps": 288.35
+      },
+      "rtl_digest": "b3f1ce37af4cf1252019f46796313ade2ec505582aaa1fa9341e9a73c363f5a8",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 251.902,
+        "depth": 6,
+        "delay_ps": 258.16
+      },
+      "rtl_digest": "508e8cc993bd7d3aba06887a1fa7117df52c086591ef0ef2c714ea362879ac20",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/word_logic",
+      "metrics": {
+        "area": 251.902,
+        "depth": 6,
+        "delay_ps": 261.02
+      },
+      "rtl_digest": "72a969e6e8eebe98b1045e145fed1176e15aa96853086ff6f8009a99dce0ab62",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/unmap",
+      "metrics": {
+        "area": 249.242,
+        "depth": 6,
+        "delay_ps": 312.02
+      },
+      "rtl_digest": "18cd8b3cd9c3f62ce49745f7ce6f71cc4406869f86d882d78d864f0ce7c63c54",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/onehot",
+      "metrics": {
+        "area": 273.448,
+        "depth": 7,
+        "delay_ps": 240.53
+      },
+      "rtl_digest": "6652833764e4fc33e3512078b0bc2e7789dc78eeacc63dcdbed0e0e14fd3d430",
+      "timing_met": true
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 259.84
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797293038367940155",
+  "baseline": {
+    "course": {
+      "area": 47.88,
+      "depth": 11
+    },
+    "mapped": {
+      "area": 251.902,
+      "depth": 7,
+      "delay_ps": 259.84
+    },
+    "demo_raw": {
+      "area": 47.88,
+      "depth": 11
+    }
+  },
+  "final": {
+    "course": {
+      "area": 47.88,
+      "depth": 11
+    },
+    "mapped": {
+      "area": 251.902,
+      "depth": 7,
+      "delay_ps": 259.84
+    },
+    "demo_raw": {
+      "area": 47.88,
+      "depth": 11
+    }
+  },
+  "trials": [],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 7.726
+}

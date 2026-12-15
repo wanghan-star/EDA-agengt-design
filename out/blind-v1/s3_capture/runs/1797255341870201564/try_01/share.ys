@@ -1,0 +1,11 @@
+read_verilog -sv gold.v
+hierarchy -check -top pulse_length
+proc
+flatten
+opt -keepdc
+wreduce -keepdc
+opt_share
+share -aggressive
+opt -full -keepdc
+opt_clean -purge
+write_verilog -noattr -simple-lhs rewrite.v

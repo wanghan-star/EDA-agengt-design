@@ -1,0 +1,82 @@
+{
+  "top": "pulse_length",
+  "source": "rtl.v",
+  "sha256": "420e667f1eadf94ca81a62fc185f48c1ca12b48e2c72451cc3242c00c57ee6c7",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "timing_limit": {
+    "delay_ps": 556.8
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797255341870201564",
+  "baseline": {
+    "course": {
+      "area": 146.034,
+      "depth": 40
+    },
+    "mapped": {
+      "area": 403.256,
+      "depth": 16,
+      "delay_ps": 556.8
+    },
+    "demo_raw": {
+      "area": 146.034,
+      "depth": 40
+    }
+  },
+  "final": {
+    "course": {
+      "area": 146.034,
+      "depth": 40
+    },
+    "mapped": {
+      "area": 403.256,
+      "depth": 16,
+      "delay_ps": 556.8
+    },
+    "demo_raw": {
+      "area": 146.034,
+      "depth": 40
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "yosys/share",
+      "rtl": "",
+      "rtl_digest": "3449e43759b220e1f749bee1aabf84bf625641624c610a646ff592e0a0c51b40",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "formal": "时序 BMC 8 步，初态 X，首步 reset_n=0，第 2 步起比较",
+      "metrics": {
+        "course": {
+          "area": 140.714,
+          "depth": 41
+        },
+        "mapped": {
+          "area": 408.044,
+          "depth": 16,
+          "delay_ps": 608.54
+        },
+        "demo_raw": {
+          "area": 140.714,
+          "depth": 41
+        }
+      },
+      "verdict": "淘汰",
+      "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+      "seconds": 1.046
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 3.573
+}

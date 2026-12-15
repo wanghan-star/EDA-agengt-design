@@ -1,0 +1,10 @@
+read_verilog -sv gate.v
+read_liberty -lib cells.lib
+hierarchy -check -top pulse_length
+proc
+opt
+techmap
+opt
+abc -liberty cells.lib
+stat -liberty cells.lib
+ltp

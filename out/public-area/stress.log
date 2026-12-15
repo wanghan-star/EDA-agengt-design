@@ -1,0 +1,4 @@
+Validating out/public-area/case6/optimized.v
+PASS case6 selected: 262921 edges, 32768 five-edge control strings
+Validating out/public-area/case7/optimized.v
+PASS case7 selected, lane16, pairs: 67873 edges, 256 enable patterns

@@ -1,0 +1,357 @@
+{
+  "top": "smooth_window",
+  "source": "rtl.v",
+  "sha256": "d771a390d5de5d5449e51bcd78ed66492b301c1ede0b8ecc37c026b069aeeea7",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": "clk",
+    "edge": "posedge",
+    "resets": {
+      "rst": 1
+    },
+    "features": [
+      "add[11] x 10",
+      "add[32] x 3",
+      "mux[8] x 9",
+      "dff[8] x 4",
+      "mux[3] x 3",
+      "ge[3] x 1",
+      "lt[3] x 1",
+      "dff[3] x 1",
+      "mux[1] x 2",
+      "dff[1] x 1"
+    ],
+    "critical_path": {
+      "stages": 23,
+      "max_fanout": 5,
+      "gates": {
+        "OAI21": 5,
+        "XNOR2": 4,
+        "NOR3": 3,
+        "AOI21": 3,
+        "OR2": 3,
+        "AND3": 2
+      }
+    },
+    "initial": {
+      "rst": 1
+    }
+  },
+  "survey": [
+    {
+      "source": "arith/compress",
+      "metrics": {
+        "area": 700.112,
+        "depth": 17,
+        "delay_ps": 763.74
+      },
+      "rtl_digest": "f0a2de3ea105ec3d568983bdb902d135a0e193acd44e85cd86c5f9db2f5c576d",
+      "timing_met": true
+    },
+    {
+      "source": "arith/increment",
+      "metrics": {
+        "area": 825.93,
+        "depth": 23,
+        "delay_ps": 1028.05
+      },
+      "rtl_digest": "c9d31b59efe5513dbd98c41395d7878e831e544e506d8b59e2214423dcad993f",
+      "timing_met": true
+    },
+    {
+      "source": "arith/chunk_csa4",
+      "metrics": {
+        "area": 725.382,
+        "depth": 17,
+        "delay_ps": 731.0
+      },
+      "rtl_digest": "29525aba14d84813f10d5964c3f7c2c27ad8dbfb630f9fbc73fe66addb053891",
+      "timing_met": true
+    },
+    {
+      "source": "arith/chunk_csa2",
+      "metrics": {
+        "area": 733.096,
+        "depth": 16,
+        "delay_ps": 758.22
+      },
+      "rtl_digest": "1eda995fdb3592a81736fe0660a7051c0a1aca6de318d26cdf96ba3da9cb5cd0",
+      "timing_met": true
+    },
+    {
+      "source": "local/commute",
+      "metrics": {
+        "area": 905.198,
+        "depth": 23,
+        "delay_ps": 1042.34
+      },
+      "rtl_digest": "305348a89e4e26b6d1e575ee9dacc4219841655a581a99fd183d43af099d3d02",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 832.048,
+        "depth": 27,
+        "delay_ps": 1185.8
+      },
+      "rtl_digest": "792431fe0b36ecf8e1f1b9215bf1f2e338fc48c1425291d82b27d1ecefc4f7e0",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/compress",
+      "metrics": {
+        "area": 745.332,
+        "depth": 26,
+        "delay_ps": 1165.96
+      },
+      "rtl_digest": "749517eb30810ae1e17218e9508ff62b8148934e802a2fb397b598bcd6902269",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 601.426,
+        "depth": 16,
+        "delay_ps": 739.73
+      },
+      "rtl_digest": "9e5d93b3854fd1361ea51477a0f58284eb6c1496b6c163f8e5f9b35946791c9e",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 614.46,
+        "depth": 16,
+        "delay_ps": 694.95
+      },
+      "rtl_digest": "63cd5237b884ad0cecc94ed88cd21404b809d68aa77935dc496b3cc98753bc82",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 620.312,
+        "depth": 16,
+        "delay_ps": 750.11
+      },
+      "rtl_digest": "c74627d37620e374a2ac7656a85dc3a416a684952dd3b3d8a42655032e4ea501",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 620.312,
+        "depth": 16,
+        "delay_ps": 699.44
+      },
+      "rtl_digest": "f221013eb9ec70e8050627b64d36fcdd4f4649653737910a1955c14db4b6dcd5",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/gates",
+      "metrics": {
+        "area": 612.332,
+        "depth": 16,
+        "delay_ps": 742.46
+      },
+      "rtl_digest": "de4b1276c2c8251ab965a5cbcfeb381173ac0ca3786c159a2eab69db12cba34b",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/word_logic",
+      "metrics": {
+        "area": 742.672,
+        "depth": 27,
+        "delay_ps": 1268.38
+      },
+      "rtl_digest": "157b258c29e970fb16a5c6ab3cbd38a07d78e730b930da9c5bed72870e3b9503",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/unmap",
+      "metrics": {
+        "area": 606.746,
+        "depth": 16,
+        "delay_ps": 749.73
+      },
+      "rtl_digest": "e2f8fa916646c5212f393c5f9c26477154a86633af315758fb49ba14f770d44d",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/onehot",
+      "metrics": {
+        "area": 873.544,
+        "depth": 23,
+        "delay_ps": 1094.17
+      },
+      "rtl_digest": "a8716a991b6cdd4427a2a004398ea9cf7a96d6d79438b2ee8544ffd3a2abbb0e",
+      "timing_met": false
+    },
+    {
+      "source": "arith/compress+logic",
+      "metrics": {
+        "area": 720.594,
+        "depth": 17,
+        "delay_ps": 649.46
+      },
+      "rtl_digest": "88a040f6679f628015c398eef720bb539ea59e8b1e6340f8570af552d7e76b90",
+      "timing_met": true
+    },
+    {
+      "source": "arith/compress+gates",
+      "metrics": {
+        "area": 715.008,
+        "depth": 17,
+        "delay_ps": 660.81
+      },
+      "rtl_digest": "f4da29e7ec55506cd437d295d19a4facea39d644cbd570a4997ee7f64adfb72d",
+      "timing_met": true
+    },
+    {
+      "source": "arith/compress+balance",
+      "metrics": {
+        "area": 693.462,
+        "depth": 16,
+        "delay_ps": 693.28
+      },
+      "rtl_digest": "bbb9bb42ee917463fc7832abc09cd64d851e429dc2d68e24c7641cf03794476e",
+      "timing_met": true
+    },
+    {
+      "source": "arith/chunk_csa4+logic",
+      "metrics": {
+        "area": 679.896,
+        "depth": 18,
+        "delay_ps": 883.12
+      },
+      "rtl_digest": "72ad84e3d32100e1cfce111daa29e99f9f92b70a453f0325985d79374653f3b6",
+      "timing_met": true
+    },
+    {
+      "source": "arith/chunk_csa4+gates",
+      "metrics": {
+        "area": 715.274,
+        "depth": 18,
+        "delay_ps": 755.67
+      },
+      "rtl_digest": "3e0f042c5beea454e48ad6ed2fca3c53ee040875838bc210c1e54754368c7b73",
+      "timing_met": true
+    },
+    {
+      "source": "arith/chunk_csa4+balance",
+      "metrics": {
+        "area": 707.826,
+        "depth": 19,
+        "delay_ps": 781.32
+      },
+      "rtl_digest": "f797053bf5dc7a3a3e4c238c754ff86f7598d26aee09bba2a55579b1088a718a",
+      "timing_met": true
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 1028.05
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797293582104422581",
+  "baseline": {
+    "course": {
+      "area": 455.126,
+      "depth": 25
+    },
+    "mapped": {
+      "area": 825.93,
+      "depth": 23,
+      "delay_ps": 1028.05
+    },
+    "demo_raw": {
+      "area": 455.126,
+      "depth": 25
+    }
+  },
+  "final": {
+    "course": {
+      "area": 455.126,
+      "depth": 25
+    },
+    "mapped": {
+      "area": 825.93,
+      "depth": 23,
+      "delay_ps": 1028.05
+    },
+    "demo_raw": {
+      "area": 455.126,
+      "depth": 25
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "yosys/aig",
+      "rtl_digest": "63cd5237b884ad0cecc94ed88cd21404b809d68aa77935dc496b3cc98753bc82",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "verdict": "失败",
+      "reason": "formal 超时 (45s)，未得到有效结果",
+      "seconds": 45.459
+    },
+    {
+      "id": "try_02",
+      "source": "yosys/balance",
+      "rtl_digest": "f221013eb9ec70e8050627b64d36fcdd4f4649653737910a1955c14db4b6dcd5",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "verdict": "失败",
+      "reason": "formal 超时 (45s)，未得到有效结果",
+      "seconds": 45.447
+    },
+    {
+      "id": "try_03",
+      "source": "yosys/logic",
+      "rtl_digest": "9e5d93b3854fd1361ea51477a0f58284eb6c1496b6c163f8e5f9b35946791c9e",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "verdict": "失败",
+      "reason": "formal 超时 (45s)，未得到有效结果",
+      "seconds": 45.311
+    },
+    {
+      "id": "try_04",
+      "source": "yosys/unmap",
+      "rtl_digest": "e2f8fa916646c5212f393c5f9c26477154a86633af315758fb49ba14f770d44d",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "verdict": "失败",
+      "reason": "formal 超时 (45s)，未得到有效结果",
+      "seconds": 45.212
+    },
+    {
+      "id": "try_05",
+      "source": "yosys/gates",
+      "rtl_digest": "de4b1276c2c8251ab965a5cbcfeb381173ac0ca3786c159a2eab69db12cba34b",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "verdict": "失败",
+      "reason": "formal 超时 (45s)，未得到有效结果",
+      "seconds": 45.38
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 271.637
+}

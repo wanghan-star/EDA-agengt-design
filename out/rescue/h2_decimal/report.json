@@ -1,0 +1,327 @@
+{
+  "top": "decimal_total",
+  "source": "rtl.v",
+  "sha256": "f931fec26b7aa6d45adc53b6578ab6651b72e44fb813244909b8a4a353e36162",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": null,
+    "edge": null,
+    "resets": {},
+    "features": [
+      "add[5] x 6",
+      "gt[4] x 6",
+      "ge[5] x 3",
+      "sub[5] x 3",
+      "mux[5] x 3",
+      "mux[12] x 1",
+      "mux[1] x 1"
+    ],
+    "critical_path": {
+      "stages": 14,
+      "max_fanout": 7,
+      "gates": {
+        "XNOR2": 3,
+        "AOI21": 3,
+        "OR3": 2,
+        "NOR3": 1,
+        "OAI211": 1,
+        "NAND4": 1
+      }
+    },
+    "initial": {}
+  },
+  "survey": [
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 197.638,
+        "depth": 15,
+        "delay_ps": 632.94
+      },
+      "rtl_digest": "ad402164a01bdf23137f604544108b24db08c823b9cc2744811bc9c6b507d8d1",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/compress",
+      "metrics": {
+        "area": 153.482,
+        "depth": 18,
+        "delay_ps": 688.06
+      },
+      "rtl_digest": "b4ce9eca26f4ac6fa1a19059755bb50b1611a1965bba73865acb3dd17a5f3806",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 152.684,
+        "depth": 18,
+        "delay_ps": 687.42
+      },
+      "rtl_digest": "08880cdfc739e9a3ba554bb7d9e7c3c25b5b5ddd5bd995d8712907022bfe537c",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 152.684,
+        "depth": 18,
+        "delay_ps": 687.42
+      },
+      "rtl_digest": "a0b482e4280bf90895722599493ed8d1e48121495e8816ea838f535c0e08c631",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 150.024,
+        "depth": 18,
+        "delay_ps": 691.79
+      },
+      "rtl_digest": "2b528d91fe9db2a8e256c01c7245c295ee958c5124db276a1efb6f8d1a75cb9c",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 145.236,
+        "depth": 18,
+        "delay_ps": 692.77
+      },
+      "rtl_digest": "dfb7ce4454901732b6735b87f6745fa78f8740e3d7364607bd8c27ddc6ae6939",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/gates",
+      "metrics": {
+        "area": 157.206,
+        "depth": 18,
+        "delay_ps": 666.4
+      },
+      "rtl_digest": "83115b9ec31a205cf2dbf7ff669edcc108f331901e51444e9f140a73b3590cd6",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/word_logic",
+      "metrics": {
+        "area": 170.24,
+        "depth": 15,
+        "delay_ps": 644.15
+      },
+      "rtl_digest": "8ffa1f59345c4bea4f52106b5b1a5bf1d840dfdf859dd7fbb09cad994816907d",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/onehot",
+      "metrics": {
+        "area": 177.954,
+        "depth": 15,
+        "delay_ps": 664.19
+      },
+      "rtl_digest": "6c039252a00af931f77d4d024d34668c597e8261829b7cb074b7758565dffa59",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_0",
+      "metrics": {
+        "area": 167.314,
+        "depth": 18,
+        "delay_ps": 708.62
+      },
+      "rtl_digest": "f933ee9929105c2c2dd1f8cb4184a241cd59734f17ee3279bf44f868c834695f",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_1",
+      "metrics": {
+        "area": 164.92,
+        "depth": 18,
+        "delay_ps": 686.68
+      },
+      "rtl_digest": "3b186c556083b9d3ce02f488b646fa8a1ee97ec6ffaf5ff7fa51d3414aef91df",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_2",
+      "metrics": {
+        "area": 159.6,
+        "depth": 18,
+        "delay_ps": 663.24
+      },
+      "rtl_digest": "32835b9acd2dc30b900cf9ee144d20975d6fb678460fb6d3d2b4193f7fe3173b",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_fast_0",
+      "metrics": {
+        "area": 147.896,
+        "depth": 18,
+        "delay_ps": 722.16
+      },
+      "rtl_digest": "1b2857f1a9a553ed0becd5c3d594da3be4e7542e7f6831ceb4bec1be0bb4742a",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_fast_1",
+      "metrics": {
+        "area": 160.132,
+        "depth": 18,
+        "delay_ps": 660.58
+      },
+      "rtl_digest": "4f0807f6c137e14456422f03f27e34cafa885da7e0438a4acf4d70a8dcb7b017",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_fast_2",
+      "metrics": {
+        "area": 152.95,
+        "depth": 18,
+        "delay_ps": 687.72
+      },
+      "rtl_digest": "235b4a20f64ef56d7189644f290471b41eb6866ac854d275c1f5feb1b7b37912",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_fast_3",
+      "metrics": {
+        "area": 159.334,
+        "depth": 18,
+        "delay_ps": 660.58
+      },
+      "rtl_digest": "638dbe4550fe68e70bb680259106dc2e2e894d9319c1efcdebb628d3eb86488c",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_tree_0",
+      "metrics": {
+        "area": 171.038,
+        "depth": 17,
+        "delay_ps": 644.29
+      },
+      "rtl_digest": "48c50de12887bc85e510d15533cd2e84e7dc090547c0a180c4fbc74a9f51f349",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_tree_1",
+      "metrics": {
+        "area": 137.522,
+        "depth": 17,
+        "delay_ps": 723.7
+      },
+      "rtl_digest": "646dcc1acc0e9bc2a0914536ff55166d96042b630b836ed50aa1a19121463c37",
+      "timing_met": false
+    },
+    {
+      "source": "timing/synth_tree_2",
+      "metrics": {
+        "area": 143.64,
+        "depth": 18,
+        "delay_ps": 650.59
+      },
+      "rtl_digest": "dc90bd9d4926b8bcae492e7d6678a3ed9ba2b82227c913661e2e460931ca76c8",
+      "timing_met": false
+    },
+    {
+      "source": "timing/word_0",
+      "metrics": {
+        "area": 172.102,
+        "depth": 14,
+        "delay_ps": 633.31
+      },
+      "rtl_digest": "62e9b3ef1c3bb3422d197f17b5a2631c6cf9d23c59424381bc00e189cf2a8761",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "timing/word_1",
+      "metrics": {
+        "area": 164.92,
+        "depth": 14,
+        "delay_ps": 622.02
+      },
+      "rtl_digest": "47ea7fa6d12c1085b613e1de41b2a032a068fb0364de8bb7c8e58a3537c0f68f",
+      "timing_met": true,
+      "shortlisted": true
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 636.2
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "try_01",
+  "improved": true,
+  "trace": "runs/1797293156569774915",
+  "baseline": {
+    "course": {
+      "area": 147.364,
+      "depth": 14
+    },
+    "mapped": {
+      "area": 196.308,
+      "depth": 15,
+      "delay_ps": 636.2
+    },
+    "demo_raw": {
+      "area": 147.364,
+      "depth": 14
+    }
+  },
+  "final": {
+    "course": {
+      "area": 140.98,
+      "depth": 14
+    },
+    "mapped": {
+      "area": 164.92,
+      "depth": 14,
+      "delay_ps": 622.02
+    },
+    "demo_raw": {
+      "area": 140.98,
+      "depth": 14
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "timing/word_1",
+      "rtl_digest": "47ea7fa6d12c1085b613e1de41b2a032a068fb0364de8bb7c8e58a3537c0f68f",
+      "simulation": "边界与随机 4096 组，3883 个采样时刻",
+      "formal": "组合 ABC CEC（二值 AIG）",
+      "metrics": {
+        "course": {
+          "area": 140.98,
+          "depth": 14
+        },
+        "mapped": {
+          "area": 164.92,
+          "depth": 14,
+          "delay_ps": 622.02
+        },
+        "demo_raw": {
+          "area": 140.98,
+          "depth": 14
+        }
+      },
+      "verdict": "采纳",
+      "reason": "验证与时序通过，更新最优解",
+      "seconds": 1.573
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 25.536
+}

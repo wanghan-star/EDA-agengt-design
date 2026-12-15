@@ -1,0 +1,850 @@
+{
+  "case1": {
+    "top": "barrel_shifter",
+    "source": "rtl.v",
+    "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 207.65
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797254444882646109",
+    "baseline": {
+      "course": {
+        "area": 39.368,
+        "depth": 4
+      },
+      "mapped": {
+        "area": 45.486,
+        "depth": 5,
+        "delay_ps": 207.65
+      },
+      "demo_raw": {
+        "area": 1.862,
+        "depth": 1
+      }
+    },
+    "final": {
+      "course": {
+        "area": 37.772,
+        "depth": 4
+      },
+      "mapped": {
+        "area": 43.358,
+        "depth": 5,
+        "delay_ps": 204.17
+      },
+      "demo_raw": {
+        "area": 37.772,
+        "depth": 4
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/reordered",
+        "rtl_digest": "cd0d84e998e025b0ac263ddda65c864f6d27a688924c7b2427faa57efa912551",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 37.772,
+            "depth": 4
+          },
+          "mapped": {
+            "area": 43.358,
+            "depth": 5,
+            "delay_ps": 204.17
+          },
+          "demo_raw": {
+            "area": 37.772,
+            "depth": 4
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.138
+      },
+      {
+        "id": "try_02",
+        "source": "expert/shift",
+        "rtl_digest": "408e238371232f7bab5bb7720c6db9c45e7aedfd09cbd797947236bdab593e69",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 38.57,
+            "depth": 4
+          },
+          "mapped": {
+            "area": 43.624,
+            "depth": 5,
+            "delay_ps": 208.76
+          },
+          "demo_raw": {
+            "area": 38.57,
+            "depth": 4
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.063
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 6.213
+  },
+  "case2": {
+    "top": "fp_rounding",
+    "source": "rtl.v",
+    "sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 699.91
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797254443892814709",
+    "baseline": {
+      "course": {
+        "area": 88.046,
+        "depth": 11
+      },
+      "mapped": {
+        "area": 115.71,
+        "depth": 11,
+        "delay_ps": 699.91
+      },
+      "demo_raw": {
+        "area": 88.046,
+        "depth": 11
+      }
+    },
+    "final": {
+      "course": {
+        "area": 87.514,
+        "depth": 11
+      },
+      "mapped": {
+        "area": 111.986,
+        "depth": 11,
+        "delay_ps": 671.26
+      },
+      "demo_raw": {
+        "area": 87.514,
+        "depth": 11
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/blocked_increment",
+        "rtl_digest": "3edb31fc90ccf00b9a129ca049477e517493cc8ca53a89fd5bf2843fc5ca0353",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 87.514,
+            "depth": 11
+          },
+          "mapped": {
+            "area": 111.986,
+            "depth": 11,
+            "delay_ps": 671.26
+          },
+          "demo_raw": {
+            "area": 87.514,
+            "depth": 11
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.427
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 4.335
+  },
+  "case3": {
+    "top": "fixed_point_subtractor",
+    "source": "rtl.v",
+    "sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 947.8
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797254445663776986",
+    "baseline": {
+      "course": {
+        "area": 477.736,
+        "depth": 30
+      },
+      "mapped": {
+        "area": 588.392,
+        "depth": 30,
+        "delay_ps": 947.8
+      },
+      "demo_raw": {
+        "area": 477.736,
+        "depth": 30
+      }
+    },
+    "final": {
+      "course": {
+        "area": 442.624,
+        "depth": 24
+      },
+      "mapped": {
+        "area": 481.726,
+        "depth": 24,
+        "delay_ps": 829.17
+      },
+      "demo_raw": {
+        "area": 442.624,
+        "depth": 24
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/early_zero",
+        "rtl_digest": "a8e0d610ad05f9236c763be5d914c8526d4afa1e4eeb313c5d0c850077cef6fe",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3888 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 442.624,
+            "depth": 24
+          },
+          "mapped": {
+            "area": 481.726,
+            "depth": 24,
+            "delay_ps": 829.17
+          },
+          "demo_raw": {
+            "area": 442.624,
+            "depth": 24
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.625
+      },
+      {
+        "id": "try_02",
+        "source": "expert/shared_sign",
+        "rtl_digest": "4d931d37691b0ff95d7626936df601f7f55a4820c6393aae661f641ba2af3546",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3888 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 387.296,
+            "depth": 22
+          },
+          "mapped": {
+            "area": 420.546,
+            "depth": 22,
+            "delay_ps": 1348.75
+          },
+          "demo_raw": {
+            "area": 387.296,
+            "depth": 22
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.297
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 7.064
+  },
+  "case4": {
+    "top": "div_16bit",
+    "source": "rtl.v",
+    "sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 2600.83
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_02",
+    "improved": true,
+    "trace": "runs/1797254455114673894",
+    "baseline": {
+      "course": {
+        "area": 775.124,
+        "depth": 59
+      },
+      "mapped": {
+        "area": 840.826,
+        "depth": 61,
+        "delay_ps": 2600.83
+      },
+      "demo_raw": {
+        "area": 775.124,
+        "depth": 59
+      }
+    },
+    "final": {
+      "course": {
+        "area": 703.038,
+        "depth": 59
+      },
+      "mapped": {
+        "area": 774.858,
+        "depth": 62,
+        "delay_ps": 2582.95
+      },
+      "demo_raw": {
+        "area": 703.038,
+        "depth": 59
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/compare_carry",
+        "rtl_digest": "c3868d5039cd7d34c21ab91f4553d3698b9d1c2052dd30bc0fa5c6764e5fa246",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）",
+        "metrics": {
+          "course": {
+            "area": 703.038,
+            "depth": 58
+          },
+          "mapped": {
+            "area": 770.336,
+            "depth": 60,
+            "delay_ps": 2693.16
+          },
+          "demo_raw": {
+            "area": 703.038,
+            "depth": 58
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 4.26
+      },
+      {
+        "id": "try_02",
+        "source": "expert/hybrid_trial",
+        "rtl_digest": "62a85114ef1bd95272a1ede37c775409051683be6eb4eb3d692e70c4502b58d6",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）",
+        "metrics": {
+          "course": {
+            "area": 703.038,
+            "depth": 59
+          },
+          "mapped": {
+            "area": 774.858,
+            "depth": 62,
+            "delay_ps": 2582.95
+          },
+          "demo_raw": {
+            "area": 703.038,
+            "depth": 59
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 3.925
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 12.34
+  },
+  "case5": {
+    "top": "verified_accu",
+    "source": "rtl.v",
+    "sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 362.57
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_03",
+    "improved": true,
+    "trace": "runs/1797254452997421022",
+    "baseline": {
+      "course": {
+        "area": 74.48,
+        "depth": 56
+      },
+      "mapped": {
+        "area": 170.24,
+        "depth": 10,
+        "delay_ps": 362.57
+      },
+      "demo_raw": {
+        "area": 74.48,
+        "depth": 56
+      }
+    },
+    "final": {
+      "course": {
+        "area": 76.874,
+        "depth": 51
+      },
+      "mapped": {
+        "area": 169.442,
+        "depth": 9,
+        "delay_ps": 321.2
+      },
+      "demo_raw": {
+        "area": 76.874,
+        "depth": 51
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/capture",
+        "rtl_digest": "5f6342b50b9ceab648d523877a3eddc53b4a5667fda736cd7a658c25273479b5",
+        "simulation": "预置 1602 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 65.968,
+            "depth": 51
+          },
+          "mapped": {
+            "area": 153.748,
+            "depth": 10,
+            "delay_ps": 372.41
+          },
+          "demo_raw": {
+            "area": 65.968,
+            "depth": 51
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.275
+      },
+      {
+        "id": "try_02",
+        "source": "expert/johnson",
+        "rtl_digest": "5ac598560de18698043f4779b0c125f0feea43d5ca29f3042c04333d7b5683ab",
+        "simulation": "预置 1602 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 61.446,
+            "depth": 56
+          },
+          "mapped": {
+            "area": 183.274,
+            "depth": 11,
+            "delay_ps": 373.09
+          },
+          "demo_raw": {
+            "area": 61.446,
+            "depth": 56
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.422
+      },
+      {
+        "id": "try_03",
+        "source": "expert/split5",
+        "rtl_digest": "d71bf7289edd2217a09279b59d03960e00886f581b75196573c9ee9f9357bc58",
+        "simulation": "预置 1602 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 76.874,
+            "depth": 51
+          },
+          "mapped": {
+            "area": 169.442,
+            "depth": 9,
+            "delay_ps": 321.2
+          },
+          "demo_raw": {
+            "area": 76.874,
+            "depth": 51
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.643
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 9.208
+  },
+  "case6": {
+    "top": "LIFObuffer",
+    "source": "rtl.v",
+    "sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 208.96
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797254454836040776",
+    "baseline": {
+      "course": {
+        "area": 101.612,
+        "depth": 18
+      },
+      "mapped": {
+        "area": 277.172,
+        "depth": 6,
+        "delay_ps": 208.96
+      },
+      "demo_raw": {
+        "area": 101.612,
+        "depth": 18
+      }
+    },
+    "final": {
+      "course": {
+        "area": 51.87,
+        "depth": 18
+      },
+      "mapped": {
+        "area": 211.736,
+        "depth": 6,
+        "delay_ps": 193.44
+      },
+      "demo_raw": {
+        "area": 51.87,
+        "depth": 18
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/push_pop",
+        "rtl_digest": "1046e83c994f89bc8afa115535a91db7e4f86e4e832a3a69a343b72de4fc0555",
+        "simulation": "预置 645 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 EN=1, Rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 51.87,
+            "depth": 18
+          },
+          "mapped": {
+            "area": 211.736,
+            "depth": 6,
+            "delay_ps": 193.44
+          },
+          "demo_raw": {
+            "area": 51.87,
+            "depth": 18
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.68
+      },
+      {
+        "id": "try_02",
+        "source": "expert/slots",
+        "rtl_digest": "7fd188e305ffe9114d41ad9b8743b53440fcc0dd52cb91a80061c6e8d1cf9010",
+        "simulation": "预置 645 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 EN=1, Rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 46.55,
+            "depth": 16
+          },
+          "mapped": {
+            "area": 220.78,
+            "depth": 5,
+            "delay_ps": 220.4
+          },
+          "demo_raw": {
+            "area": 46.55,
+            "depth": 16
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.939
+      },
+      {
+        "id": "try_03",
+        "source": "expert/thermometer",
+        "rtl_digest": "6919663b59ef56a1f54b54e51f8bdfd16020b04a1e8034bdf3deaa31ec22feeb",
+        "simulation": "预置 645 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 EN=1, Rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 48.412,
+            "depth": 20
+          },
+          "mapped": {
+            "area": 208.278,
+            "depth": 6,
+            "delay_ps": 215.49
+          },
+          "demo_raw": {
+            "area": 48.412,
+            "depth": 20
+          }
+        },
+        "verdict": "淘汰",
+        "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+        "seconds": 1.514
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 9.948
+  },
+  "case7": {
+    "top": "verified_adder_64bit",
+    "source": "rtl.v",
+    "sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 596.35
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797254463823015685",
+    "baseline": {
+      "course": {
+        "area": 484.386,
+        "depth": 57
+      },
+      "mapped": {
+        "area": 2629.676,
+        "depth": 18,
+        "delay_ps": 596.35
+      },
+      "demo_raw": {
+        "area": 484.386,
+        "depth": 57
+      }
+    },
+    "final": {
+      "course": {
+        "area": 441.56,
+        "depth": 45
+      },
+      "mapped": {
+        "area": 2505.188,
+        "depth": 11,
+        "delay_ps": 506.87
+      },
+      "demo_raw": {
+        "area": 441.56,
+        "depth": 45
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/pairs",
+        "rtl_digest": "d3dd8632a7a074c308fbabb2ac6c56f27689907fce76aca31a66e613435e5130",
+        "simulation": "预置 402 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 441.56,
+            "depth": 45
+          },
+          "mapped": {
+            "area": 2505.188,
+            "depth": 11,
+            "delay_ps": 506.87
+          },
+          "demo_raw": {
+            "area": 441.56,
+            "depth": 45
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 5.403
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 9.032
+  },
+  "case8": {
+    "top": "verified_radix2_div",
+    "source": "rtl.v",
+    "sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "timing_limit": {
+      "delay_ps": 465.38
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_02",
+    "improved": true,
+    "trace": "runs/1797254471063090282",
+    "baseline": {
+      "course": {
+        "area": 212.268,
+        "depth": 76
+      },
+      "mapped": {
+        "area": 429.59,
+        "depth": 13,
+        "delay_ps": 465.38
+      },
+      "demo_raw": {
+        "area": 212.268,
+        "depth": 76
+      }
+    },
+    "final": {
+      "course": {
+        "area": 192.584,
+        "depth": 74
+      },
+      "mapped": {
+        "area": 395.808,
+        "depth": 13,
+        "delay_ps": 439.06
+      },
+      "demo_raw": {
+        "area": 192.584,
+        "depth": 74
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "expert/byte_div",
+        "rtl_digest": "ceea0568fab53c017a41bf492b66bbb8dcd1c02ba066af052ca2425120e20c0c",
+        "simulation": "预置 885 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 193.914,
+            "depth": 69
+          },
+          "mapped": {
+            "area": 419.482,
+            "depth": 12,
+            "delay_ps": 393.09
+          },
+          "demo_raw": {
+            "area": 193.914,
+            "depth": 69
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 5.42
+      },
+      {
+        "id": "try_02",
+        "source": "expert/wrap",
+        "rtl_digest": "e4881cf70e47bfca4e7b2829a967aa32dc8b9e56d69a63762891d982aa90e5af",
+        "simulation": "预置 885 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 192.584,
+            "depth": 74
+          },
+          "mapped": {
+            "area": 395.808,
+            "depth": 13,
+            "delay_ps": 439.06
+          },
+          "demo_raw": {
+            "area": 192.584,
+            "depth": 74
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 6.165
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 16.389
+  }
+}

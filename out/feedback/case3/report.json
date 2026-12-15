@@ -1,0 +1,105 @@
+{
+  "top": "fixed_point_subtractor",
+  "source": "rtl.v",
+  "sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "deepseek",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "timing_limit": {
+    "delay_ps": 947.8
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797254300200637117",
+  "baseline": {
+    "course": {
+      "area": 477.736,
+      "depth": 30
+    },
+    "mapped": {
+      "area": 588.392,
+      "depth": 30,
+      "delay_ps": 947.8
+    },
+    "demo_raw": {
+      "area": 477.736,
+      "depth": 30
+    }
+  },
+  "final": {
+    "course": {
+      "area": 477.736,
+      "depth": 30
+    },
+    "mapped": {
+      "area": 588.392,
+      "depth": 30,
+      "delay_ps": 947.8
+    },
+    "demo_raw": {
+      "area": 477.736,
+      "depth": 30
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "分离符号和幅值。分析比较、截断和判零的依赖，尝试经验库中的并行判零，独立连续赋值。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 1336,
+        "output_tokens": 498,
+        "finish": "stop",
+        "cached": false
+      },
+      "sha256": "939eb0f78ba21b69e9689f6e14bd30cedf28fc95b56f16fe93e1df703a97ce60",
+      "verdict": "失败",
+      "reason": "preset t=0ps c gold=10111011001110100111101010000001 gate=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a=00011100000000010100110111111100 b=10011111001110010010110010000101",
+      "seconds": 3.706
+    },
+    {
+      "id": "try_02",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "修复 X 传播。检查遗漏的敏感信号，组合逻辑改用连续赋值或 always @*，核对截断和初始化。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 1686,
+        "output_tokens": 444,
+        "finish": "stop",
+        "cached": false
+      },
+      "sha256": "ae05dd8575a49307f5ec06e95d705a1520f059885e9602f3575021679b3d9787",
+      "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3888 个采样时刻",
+      "formal": "组合 SAT",
+      "metrics": {
+        "course": {
+          "area": 441.294,
+          "depth": 29
+        },
+        "mapped": {
+          "area": 496.09,
+          "depth": 29,
+          "delay_ps": 1180.67
+        },
+        "demo_raw": {
+          "area": 441.294,
+          "depth": 29
+        }
+      },
+      "verdict": "淘汰",
+      "reason": "时序超限，减少串行选择、进位链或高扇出控制",
+      "seconds": 7.491
+    }
+  ],
+  "stop": "达到模型轮次上限",
+  "api_error": "",
+  "tokens": 3964,
+  "cache_hits": 0,
+  "seconds": 19.008
+}

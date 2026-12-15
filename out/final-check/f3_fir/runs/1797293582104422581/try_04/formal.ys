@@ -1,0 +1,31 @@
+read_verilog -sv gold.v
+hierarchy -check -top smooth_window
+proc
+flatten
+opt -keepdc
+memory_map
+opt -keepdc
+async2sync
+dffunmap
+opt_clean
+rename smooth_window gold
+design -stash gold
+read_verilog -sv gate.v
+hierarchy -check -top smooth_window
+proc
+flatten
+opt -keepdc
+memory_map
+opt -keepdc
+async2sync
+dffunmap
+opt_clean
+rename smooth_window gate
+design -stash gate
+design -copy-from gold gold
+design -copy-from gate gate
+miter -equiv -make_outputs -flatten gold gate miter
+hierarchy -top miter
+opt_merge -keepdc
+opt_clean
+sat -verify -prove trigger 0 -set-def-inputs -show-ports -dump_vcd cex.vcd -seq 8 -set-init-undef -set-at 1 in_rst 1 -prove-skip 1

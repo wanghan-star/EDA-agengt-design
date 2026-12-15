@@ -1,0 +1,55 @@
+{
+  "top": "quota_cell",
+  "source": "rtl.v",
+  "sha256": "83e6cf0bf78f66b2ae028f00c40a480419477fecad3329d0ec05971cc9076853",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "timing_limit": {
+    "delay_ps": 485.39
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797255337308970466",
+  "baseline": {
+    "course": {
+      "area": 144.704,
+      "depth": 59
+    },
+    "mapped": {
+      "area": 216.524,
+      "depth": 11,
+      "delay_ps": 485.39
+    },
+    "demo_raw": {
+      "area": 144.704,
+      "depth": 59
+    }
+  },
+  "final": {
+    "course": {
+      "area": 144.704,
+      "depth": 59
+    },
+    "mapped": {
+      "area": 216.524,
+      "depth": 11,
+      "delay_ps": 485.39
+    },
+    "demo_raw": {
+      "area": 144.704,
+      "depth": 59
+    }
+  },
+  "trials": [],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 1.644
+}

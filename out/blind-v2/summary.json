@@ -1,0 +1,2031 @@
+{
+  "c1_range": {
+    "top": "interval_gap",
+    "source": "rtl.v",
+    "sha256": "c462eec20486bdaab8e3daa62d4e32103406f9a12f988079d13b1ef24b4f512a",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "mux[13] x 3",
+        "gt[13] x 2",
+        "sub[13] x 2",
+        "lt[13] x 1",
+        "mux[2] x 3"
+      ],
+      "critical_path": {
+        "stages": 20,
+        "max_fanout": 9,
+        "gates": {
+          "OAI21": 6,
+          "AOI21": 5,
+          "OAI211": 3,
+          "XOR2": 1,
+          "OAI33": 1,
+          "XNOR2": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "arith/borrow_chain",
+        "metrics": {
+          "area": 278.768,
+          "depth": 19,
+          "delay_ps": 872.28
+        },
+        "rtl_digest": "6df9c282f356c6f1236be26fcdb0d765be16a8bf44f6691f8ac595683107d1d6",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/parallel_diff",
+        "metrics": {
+          "area": 277.438,
+          "depth": 19,
+          "delay_ps": 813.62
+        },
+        "rtl_digest": "ba3630f4300425e12b8a788bcc0409c2fcf6300d63822161e25265f7d87ac85d",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/borrow_word",
+        "metrics": {
+          "area": 293.93,
+          "depth": 23,
+          "delay_ps": 906.54
+        },
+        "rtl_digest": "3c060e0895eb3bde89ce71799a2f07fa69a3dba796fbd75311c8100a63ee47f5",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff4",
+        "metrics": {
+          "area": 333.83,
+          "depth": 19,
+          "delay_ps": 697.32
+        },
+        "rtl_digest": "19095f2cca86258fe218a581fa75bfd26169f0d4cbe1cd08e395d437a2cb200a",
+        "timing_met": true
+      },
+      {
+        "source": "arith/diff2",
+        "metrics": {
+          "area": 297.122,
+          "depth": 17,
+          "delay_ps": 798.3
+        },
+        "rtl_digest": "1e85f25b8827dd1f684f7d230de963aa9641c7288b93e945f5f45bc0cf7ad43c",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 284.886,
+          "depth": 24,
+          "delay_ps": 972.82
+        },
+        "rtl_digest": "bf576e6d76d3854fe182604efa7fd643cd1207b589cc85e23127550dcc05a834",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 268.394,
+          "depth": 24,
+          "delay_ps": 995.07
+        },
+        "rtl_digest": "e518db320a5b916f203915526b6ffa82c5df8a772538246efde237a17dd898dc",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 282.492,
+          "depth": 24,
+          "delay_ps": 942.34
+        },
+        "rtl_digest": "cc7e7b88e5219679fb696212c2053e549667992f73ceb9945c5be5a099d224f3",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 319.998,
+          "depth": 23,
+          "delay_ps": 809.86
+        },
+        "rtl_digest": "8adf62f47706e9cbbc6d5281a52f95a69aa620c01a53129a3d7af8ec80b51e63",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 277.438,
+          "depth": 24,
+          "delay_ps": 941.15
+        },
+        "rtl_digest": "6c72984a566c7719ff14f5aa21b83a683e7bc28574ff963822bf86d42713a1df",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 271.054,
+          "depth": 22,
+          "delay_ps": 901.44
+        },
+        "rtl_digest": "51dfa2dc2add346be9e45c2e0cf105ae042a1332f6348fbdade52f07c4543121",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 267.862,
+          "depth": 25,
+          "delay_ps": 943.51
+        },
+        "rtl_digest": "42dcff51e7ab983188631182444b041847097f70838f96d5bb681ba3fc2fed80",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 317.072,
+          "depth": 22,
+          "delay_ps": 823.61
+        },
+        "rtl_digest": "4280a91b6be7c7f715617041faf0cffc6e0156a2572380fe58072c0f8eb95ec8",
+        "timing_met": true
+      },
+      {
+        "source": "arith/parallel_diff+logic",
+        "metrics": {
+          "area": 288.876,
+          "depth": 21,
+          "delay_ps": 730.42
+        },
+        "rtl_digest": "62a8a4e6b030c5d47963e67816ba12fae5bdc555fc5a0842a568bc55b1c830ef",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/parallel_diff+gates",
+        "metrics": {
+          "area": 275.044,
+          "depth": 20,
+          "delay_ps": 684.49
+        },
+        "rtl_digest": "fc1db2f80cf292f276ef10d80e7f6e5d12601a03c41c8b7fd52d8d8c49741461",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/parallel_diff+balance",
+        "metrics": {
+          "area": 293.398,
+          "depth": 22,
+          "delay_ps": 880.87
+        },
+        "rtl_digest": "6cdd0a5c44eb70e9e03252ad578d840aa11557454199a6670e811511946d536e",
+        "timing_met": true
+      },
+      {
+        "source": "arith/borrow_chain+logic",
+        "metrics": {
+          "area": 292.068,
+          "depth": 23,
+          "delay_ps": 877.02
+        },
+        "rtl_digest": "b860d7e92d977c94abe1880f99ac230d76ff6263b475dadaee3b67aa4d1b4470",
+        "timing_met": true
+      },
+      {
+        "source": "arith/borrow_chain+gates",
+        "metrics": {
+          "area": 311.22,
+          "depth": 26,
+          "delay_ps": 810.65
+        },
+        "rtl_digest": "c9b417f2324617ae5b3434114b8af1f2fcb2de19a88bb67b172379fe65b3d905",
+        "timing_met": true
+      },
+      {
+        "source": "arith/borrow_chain+balance",
+        "metrics": {
+          "area": 286.482,
+          "depth": 23,
+          "delay_ps": 880.37
+        },
+        "rtl_digest": "7f22b155ee5b13335cf4e781255e38212d209410c89e400ba37b36433938b21a",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 897.85
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292910190616623",
+    "baseline": {
+      "course": {
+        "area": 253.764,
+        "depth": 21
+      },
+      "mapped": {
+        "area": 294.462,
+        "depth": 21,
+        "delay_ps": 897.85
+      },
+      "demo_raw": {
+        "area": 253.764,
+        "depth": 21
+      }
+    },
+    "final": {
+      "course": {
+        "area": 255.094,
+        "depth": 19
+      },
+      "mapped": {
+        "area": 275.044,
+        "depth": 20,
+        "delay_ps": 684.49
+      },
+      "demo_raw": {
+        "area": 244.188,
+        "depth": 17
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/parallel_diff+gates",
+        "rtl_digest": "fc1db2f80cf292f276ef10d80e7f6e5d12601a03c41c8b7fd52d8d8c49741461",
+        "simulation": "边界与随机 4096 组，3888 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 255.094,
+            "depth": 19
+          },
+          "mapped": {
+            "area": 275.044,
+            "depth": 20,
+            "delay_ps": 684.49
+          },
+          "demo_raw": {
+            "area": 244.188,
+            "depth": 17
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 3.837
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 32.395
+  },
+  "c2_blend": {
+    "top": "weighted_pixel",
+    "source": "rtl.v",
+    "sha256": "611963b2005eb7f6e291c51018d05b5f1f5c3bf6250a88ac24c838221f5233be",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "mul[11] x 4",
+        "add[11] x 3",
+        "mux[11] x 2"
+      ],
+      "critical_path": {
+        "stages": 14,
+        "max_fanout": 10,
+        "gates": {
+          "XNOR2": 2,
+          "XOR2": 2,
+          "AOI211": 2,
+          "OAI211": 2,
+          "BUF": 1,
+          "NAND2": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 308.826,
+          "depth": 17,
+          "delay_ps": 706.33
+        },
+        "rtl_digest": "a342fe12299e2938e8d1c1ce439df92260249e40544b626a6d2dd1e95a1a855a",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/compress",
+        "metrics": {
+          "area": 237.804,
+          "depth": 15,
+          "delay_ps": 627.33
+        },
+        "rtl_digest": "1e5c3d9f9ebf715738e47dd6bf45a064c7a08a13d97e80d0a40d405f48a7adfa",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 358.568,
+          "depth": 16,
+          "delay_ps": 692.47
+        },
+        "rtl_digest": "895b2519454ee7fec2d3301adf0061f25649649fea75abdc7445f4e8b96a9b23",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 358.036,
+          "depth": 16,
+          "delay_ps": 727.14
+        },
+        "rtl_digest": "a32ba2f41691da708b0334688e96ba3614384760ecac01307b76646a038853d0",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 346.598,
+          "depth": 16,
+          "delay_ps": 778.46
+        },
+        "rtl_digest": "ef238396dee717afa9fa69242fd56e943fd3ab652dda1ed5e02cda42eed57878",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 366.282,
+          "depth": 15,
+          "delay_ps": 767.63
+        },
+        "rtl_digest": "7eb5747a7dc3c259ad7b3d2efbf681f17bb3bd24bc37a926a51ba95776de4dd8",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 362.026,
+          "depth": 16,
+          "delay_ps": 696.02
+        },
+        "rtl_digest": "f619bdf0a070dcc85f65fcd8256177c92bd15ee54615cea635c3000da5d02b94",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 238.07,
+          "depth": 16,
+          "delay_ps": 609.32
+        },
+        "rtl_digest": "8849138f32988fffdf9daf5ea0dfeebcbdf47783895b0981ea59e34fe25458b1",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 686.48
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292894888545747",
+    "baseline": {
+      "course": {
+        "area": 327.446,
+        "depth": 13
+      },
+      "mapped": {
+        "area": 360.696,
+        "depth": 15,
+        "delay_ps": 686.48
+      },
+      "demo_raw": {
+        "area": 327.446,
+        "depth": 13
+      }
+    },
+    "final": {
+      "course": {
+        "area": 207.746,
+        "depth": 13
+      },
+      "mapped": {
+        "area": 238.07,
+        "depth": 16,
+        "delay_ps": 609.32
+      },
+      "demo_raw": {
+        "area": 207.746,
+        "depth": 13
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "yosys/word_logic",
+        "rtl_digest": "8849138f32988fffdf9daf5ea0dfeebcbdf47783895b0981ea59e34fe25458b1",
+        "simulation": "边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 207.746,
+            "depth": 13
+          },
+          "mapped": {
+            "area": 238.07,
+            "depth": 16,
+            "delay_ps": 609.32
+          },
+          "demo_raw": {
+            "area": 207.746,
+            "depth": 13
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.723
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 16.666
+  },
+  "c3_priority": {
+    "top": "issue_selector",
+    "source": "rtl.v",
+    "sha256": "922ccae8af1414b473beae1f999ea13205678b9172e3901878492f6b50d9ac5b",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "mux[16] x 16",
+        "mux[4] x 16"
+      ],
+      "critical_path": {
+        "stages": 9,
+        "max_fanout": 10,
+        "gates": {
+          "BUF": 1,
+          "NOR3": 1,
+          "OR4": 1,
+          "OR2": 1,
+          "NOR2": 1,
+          "AND2": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "control/encode_isolate",
+        "metrics": {
+          "area": 126.882,
+          "depth": 10,
+          "delay_ps": 418.73
+        },
+        "rtl_digest": "4851f864b16fa32937e822e834d28d78005c57b5ee554a21a8044f979063e2b9",
+        "timing_met": false
+      },
+      {
+        "source": "control/encode_reduce",
+        "metrics": {
+          "area": 128.478,
+          "depth": 9,
+          "delay_ps": 410.48
+        },
+        "rtl_digest": "14eff6cee658c23b99c0b2a68514d8c3f76df5658e510262ed57c2d4747f473a",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 119.966,
+          "depth": 11,
+          "delay_ps": 412.3
+        },
+        "rtl_digest": "b30418be41bad4ad7306eb829cfda685758d857f4e7cf1543eb188da3ed1de21",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 130.606,
+          "depth": 11,
+          "delay_ps": 358.13
+        },
+        "rtl_digest": "6338ff0f0ebbd9995fbce8556ff378b3494882dd1ebd8058acba6fd4493ab9f2",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 124.488,
+          "depth": 11,
+          "delay_ps": 406.39
+        },
+        "rtl_digest": "e6d04424e8ba9aa9dadd87a97d904ca996e4808715f03a9caae791371ab18d7b",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 116.242,
+          "depth": 11,
+          "delay_ps": 362.82
+        },
+        "rtl_digest": "fb1c675dcaf31ea5e5df8204ae5b2b730b67cbd06eda713c38d9bd5dfcb48b1e",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 121.03,
+          "depth": 10,
+          "delay_ps": 420.92
+        },
+        "rtl_digest": "e9767dd9949b470d1fb4ba7ed8c39ce7cd05ddcff84e44c5a824c630b033ced3",
+        "timing_met": false
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 412.3
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292909995410358",
+    "baseline": {
+      "course": {
+        "area": 107.464,
+        "depth": 9
+      },
+      "mapped": {
+        "area": 119.966,
+        "depth": 11,
+        "delay_ps": 412.3
+      },
+      "demo_raw": {
+        "area": 107.464,
+        "depth": 9
+      }
+    },
+    "final": {
+      "course": {
+        "area": 104.538,
+        "depth": 10
+      },
+      "mapped": {
+        "area": 116.242,
+        "depth": 11,
+        "delay_ps": 362.82
+      },
+      "demo_raw": {
+        "area": 104.538,
+        "depth": 10
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "yosys/fast",
+        "rtl_digest": "fb1c675dcaf31ea5e5df8204ae5b2b730b67cbd06eda713c38d9bd5dfcb48b1e",
+        "simulation": "边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 SAT",
+        "metrics": {
+          "course": {
+            "area": 104.538,
+            "depth": 10
+          },
+          "mapped": {
+            "area": 116.242,
+            "depth": 11,
+            "delay_ps": 362.82
+          },
+          "demo_raw": {
+            "area": 104.538,
+            "depth": 10
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.695
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 15.044
+  },
+  "c4_hamming": {
+    "top": "masked_distance",
+    "source": "rtl.v",
+    "sha256": "c24df14b98614cb83e6ff257f70e08d89da9a512957f0ab879b11e0267d8a38c",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": null,
+      "edge": null,
+      "resets": {},
+      "features": [
+        "add[4] x 24",
+        "xor[24] x 1",
+        "mux[4] x 3",
+        "add[5] x 2",
+        "le[5] x 1"
+      ],
+      "critical_path": {
+        "stages": 17,
+        "max_fanout": 5,
+        "gates": {
+          "XNOR2": 7,
+          "XOR2": 3,
+          "AOI211": 2,
+          "AND3": 1,
+          "AOI21": 1,
+          "OAI21": 1
+        }
+      },
+      "initial": {}
+    },
+    "survey": [
+      {
+        "source": "local/commute",
+        "metrics": {
+          "area": 223.44,
+          "depth": 17,
+          "delay_ps": 858.53
+        },
+        "rtl_digest": "d6f1cacb57a739d8f8e5c6a53c8ea49064603a835e1ae411308b194a3472eac3",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 239.134,
+          "depth": 17,
+          "delay_ps": 849.28
+        },
+        "rtl_digest": "e41a3b9f6c6f0887c58f173a519de5ca70e1b476999f723e017c99c5ef1af5b5",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/compress",
+        "metrics": {
+          "area": 222.11,
+          "depth": 17,
+          "delay_ps": 842.02
+        },
+        "rtl_digest": "ddfb845e43f8ae1b6c4c1a85e478707766969ccadf12aafbff75c9e0eb54316c",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 211.204,
+          "depth": 16,
+          "delay_ps": 822.35
+        },
+        "rtl_digest": "74f52f1e93f43ac5a574158ea125ed76284342e498753d230080b30514d875e9",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 227.43,
+          "depth": 16,
+          "delay_ps": 759.84
+        },
+        "rtl_digest": "254d98e6b6bfad91fdd987972d312de9b41baaa19c4de065839ddc9810a66aa5",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 215.194,
+          "depth": 16,
+          "delay_ps": 784.96
+        },
+        "rtl_digest": "e9a0f89b162e40dc797a8bb22a4e65ab1c6a602810369a2c92a1abb87c8eabe5",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 232.218,
+          "depth": 16,
+          "delay_ps": 681.66
+        },
+        "rtl_digest": "8b60b9fe237aa221b4a020d3383455844f49b5643199dc3d87ab66086dad71c7",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 212.002,
+          "depth": 16,
+          "delay_ps": 731.76
+        },
+        "rtl_digest": "7d0551bd6c5c23c2cfc694027e26f15ddb67081e46f595296364c520676f27f3",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 242.06,
+          "depth": 17,
+          "delay_ps": 840.83
+        },
+        "rtl_digest": "00a77ac742cb103e3c15521c9e4af016ce1667776520c3f693e5460853a54416",
+        "timing_met": true
+      },
+      {
+        "source": "local/commute+logic",
+        "metrics": {
+          "area": 211.204,
+          "depth": 16,
+          "delay_ps": 822.35
+        },
+        "rtl_digest": "48544db0db74fa7695aa4aef1c6a7162053e43967e718e245baa8ba319978822",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "local/commute+gates",
+        "metrics": {
+          "area": 212.002,
+          "depth": 16,
+          "delay_ps": 731.76
+        },
+        "rtl_digest": "92681fad3cddb86ecd9280155c0909f6a6cd2760e75a93e82838da5370353a4e",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "local/commute+balance",
+        "metrics": {
+          "area": 232.218,
+          "depth": 16,
+          "delay_ps": 681.66
+        },
+        "rtl_digest": "3dbfd133236160c3f1ef13a6b4d7a334cfac814aad3a3d5dd21de77dd81426f4",
+        "timing_met": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 858.53
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292933044030936",
+    "baseline": {
+      "course": {
+        "area": 195.244,
+        "depth": 17
+      },
+      "mapped": {
+        "area": 223.44,
+        "depth": 17,
+        "delay_ps": 858.53
+      },
+      "demo_raw": {
+        "area": 103.74,
+        "depth": 11
+      }
+    },
+    "final": {
+      "course": {
+        "area": 182.476,
+        "depth": 16
+      },
+      "mapped": {
+        "area": 212.002,
+        "depth": 16,
+        "delay_ps": 731.76
+      },
+      "demo_raw": {
+        "area": 182.476,
+        "depth": 16
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "yosys/gates",
+        "rtl_digest": "7d0551bd6c5c23c2cfc694027e26f15ddb67081e46f595296364c520676f27f3",
+        "simulation": "边界与随机 4096 组，3888 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）",
+        "metrics": {
+          "course": {
+            "area": 182.476,
+            "depth": 16
+          },
+          "mapped": {
+            "area": 212.002,
+            "depth": 16,
+            "delay_ps": 731.76
+          },
+          "demo_raw": {
+            "area": 182.476,
+            "depth": 16
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.473
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 24.485
+  },
+  "s1_credit": {
+    "top": "quota_cell",
+    "source": "rtl.v",
+    "sha256": "83e6cf0bf78f66b2ae028f00c40a480419477fecad3329d0ec05971cc9076853",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "tick",
+      "edge": "posedge",
+      "resets": {
+        "rst_n": 0
+      },
+      "features": [
+        "mux[9] x 4",
+        "add[10] x 1",
+        "gt[10] x 1",
+        "gt[9] x 1",
+        "adff[9] x 1",
+        "sub[9] x 1",
+        "mux[1] x 4",
+        "adff[1] x 1"
+      ],
+      "critical_path": {
+        "stages": 10,
+        "max_fanout": 6,
+        "gates": {
+          "AND3": 2,
+          "BUF": 1,
+          "XOR2": 1,
+          "INV": 1,
+          "AOI211": 1,
+          "OR3": 1
+        }
+      },
+      "initial": {
+        "rst_n": 0
+      }
+    },
+    "survey": [
+      {
+        "source": "arith/sat6",
+        "metrics": {
+          "area": 213.598,
+          "depth": 13,
+          "delay_ps": 465.92
+        },
+        "rtl_digest": "d0f4b041722d53badd1d34b8520c1fd3f48e9037f01ca0009ea46ba8e6066065",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/sat4",
+        "metrics": {
+          "area": 209.874,
+          "depth": 13,
+          "delay_ps": 505.62
+        },
+        "rtl_digest": "d0815702d7cde5ac6f42b495e2880ea7dd9df985dd9485bf46ebf99a5c29e115",
+        "timing_met": false
+      },
+      {
+        "source": "arith/borrow_chain",
+        "metrics": {
+          "area": 215.194,
+          "depth": 11,
+          "delay_ps": 489.59
+        },
+        "rtl_digest": "7347a16865cafd2c0dfce79113825304fff950ca7163f5919dc6ebaa435f3ed5",
+        "timing_met": false
+      },
+      {
+        "source": "arith/parallel_diff",
+        "metrics": {
+          "area": 243.124,
+          "depth": 11,
+          "delay_ps": 506.69
+        },
+        "rtl_digest": "98f12cb445096c774074d8eb067ced0cb519f144fcf3b420a822dde5f93230a7",
+        "timing_met": false
+      },
+      {
+        "source": "arith/borrow_word",
+        "metrics": {
+          "area": 219.716,
+          "depth": 13,
+          "delay_ps": 452.76
+        },
+        "rtl_digest": "b71bf7b624fe2dcbc0d3ee9cc8a01b40bc940ad6fb14a9a62796344c3bbc3db2",
+        "timing_met": true
+      },
+      {
+        "source": "arith/diff4",
+        "metrics": {
+          "area": 239.932,
+          "depth": 11,
+          "delay_ps": 474.8
+        },
+        "rtl_digest": "0169eea497bb93e1893909aa94c81e97bf22f9dc4a41cb0b9d9e500f8fdc081d",
+        "timing_met": true
+      },
+      {
+        "source": "arith/diff2",
+        "metrics": {
+          "area": 243.124,
+          "depth": 11,
+          "delay_ps": 506.69
+        },
+        "rtl_digest": "abbdaf8983cbbcc6e81abfbb8a7e910d66a8186b427a5b17a334a419148c253f",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 276.108,
+          "depth": 16,
+          "delay_ps": 571.5
+        },
+        "rtl_digest": "e5580a0585574d382e3035e441df1175070cd21d8d9b1c71c879db2b002607a8",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 211.736,
+          "depth": 13,
+          "delay_ps": 588.15
+        },
+        "rtl_digest": "103d85fbc798c430c8c2285db19391823f0ca3c11b8173e58a60a2ee1111c447",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 226.366,
+          "depth": 13,
+          "delay_ps": 527.89
+        },
+        "rtl_digest": "2aaef9bd05deaf4404f8fb7e36f421308d392a7a555091c30e9ce89d621698b3",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 230.09,
+          "depth": 13,
+          "delay_ps": 488.1
+        },
+        "rtl_digest": "20b8f015c71a5d34d3e2cf637ff08bc9bdd86c0044fa1f5266eb3ca6ecfa1548",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 216.524,
+          "depth": 13,
+          "delay_ps": 523.92
+        },
+        "rtl_digest": "c831f884269b1b1e48c1edfd2a997353e8b4bec2a868d6ce5227056c6571f31a",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 235.144,
+          "depth": 13,
+          "delay_ps": 572.36
+        },
+        "rtl_digest": "34330b1dc2992aeb2dc6809ca0048162e094dc540cbc3302502bb5af810d7119",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 328.244,
+          "depth": 15,
+          "delay_ps": 562.31
+        },
+        "rtl_digest": "6c82fdbc77293038bdfd698ea86a809e7f733178bfab7f1742ffc6bf292ddecb",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/unmap",
+        "metrics": {
+          "area": 225.568,
+          "depth": 12,
+          "delay_ps": 462.51
+        },
+        "rtl_digest": "35144c8d1f1b6740c75ad07a319b518459799dffeeb1d2565184a2dbe285bc4c",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 221.844,
+          "depth": 12,
+          "delay_ps": 532.5
+        },
+        "rtl_digest": "6c3d525fa96d96caab940a4c575cd42d1caa3d03e9e82e19a0621ca0f0222626",
+        "timing_met": false
+      },
+      {
+        "source": "arith/sat6+logic",
+        "metrics": {
+          "area": 219.982,
+          "depth": 13,
+          "delay_ps": 477.66
+        },
+        "rtl_digest": "2cf16a3d6510710870285a68762103826e4d90a6e9c610929c45c9e55c16743e",
+        "timing_met": true
+      },
+      {
+        "source": "arith/sat6+gates",
+        "metrics": {
+          "area": 198.436,
+          "depth": 12,
+          "delay_ps": 532.01
+        },
+        "rtl_digest": "a89606cd813927bd3654fc3455e485a10f05c4559e237c1584686c5c097a467a",
+        "timing_met": false
+      },
+      {
+        "source": "arith/sat6+balance",
+        "metrics": {
+          "area": 216.79,
+          "depth": 13,
+          "delay_ps": 542.31
+        },
+        "rtl_digest": "61a43027a3cd4aed5a42edb813a379d32625bba406b928ed836d3ae99a435e0e",
+        "timing_met": false
+      },
+      {
+        "source": "arith/borrow_word+logic",
+        "metrics": {
+          "area": 232.218,
+          "depth": 13,
+          "delay_ps": 535.64
+        },
+        "rtl_digest": "440d35f0cd933f97aeb3d1d4b68e26022aa0cc303e0597f6585e97eee3583c75",
+        "timing_met": false
+      },
+      {
+        "source": "arith/borrow_word+gates",
+        "metrics": {
+          "area": 223.706,
+          "depth": 13,
+          "delay_ps": 521.35
+        },
+        "rtl_digest": "4cdb5826d33906bb2869e067996e84e51377c39caab0f631b5ada7318a7c7008",
+        "timing_met": false
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 485.39
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292942166235899",
+    "baseline": {
+      "course": {
+        "area": 144.704,
+        "depth": 59
+      },
+      "mapped": {
+        "area": 216.524,
+        "depth": 11,
+        "delay_ps": 485.39
+      },
+      "demo_raw": {
+        "area": 144.704,
+        "depth": 59
+      }
+    },
+    "final": {
+      "course": {
+        "area": 143.108,
+        "depth": 57
+      },
+      "mapped": {
+        "area": 213.598,
+        "depth": 13,
+        "delay_ps": 465.92
+      },
+      "demo_raw": {
+        "area": 143.108,
+        "depth": 57
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/sat6",
+        "rtl_digest": "d0f4b041722d53badd1d34b8520c1fd3f48e9037f01ca0009ea46ba8e6066065",
+        "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 143.108,
+            "depth": 57
+          },
+          "mapped": {
+            "area": 213.598,
+            "depth": 13,
+            "delay_ps": 465.92
+          },
+          "demo_raw": {
+            "area": 143.108,
+            "depth": 57
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 3.474
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 31.12
+  },
+  "s2_arbiter": {
+    "top": "rotate_arbiter",
+    "source": "rtl.v",
+    "sha256": "4ab36c5289758009ca739be3b979f03e3de172fc48f8c4419311190a5d93383e",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "phi",
+      "edge": "posedge",
+      "resets": {
+        "reset": 1
+      },
+      "features": [
+        "mux[4] x 56",
+        "mux[2] x 5",
+        "pmux[4] x 1",
+        "dff[2] x 1"
+      ],
+      "critical_path": {
+        "stages": 5,
+        "max_fanout": 6,
+        "gates": {
+          "BUF": 1,
+          "AOI21": 1,
+          "OAI211": 1,
+          "AND4": 1,
+          "AOI221": 1
+        }
+      },
+      "initial": {
+        "reset": 1
+      }
+    },
+    "survey": [
+      {
+        "source": "control/rotate_carry",
+        "metrics": {
+          "area": 39.368,
+          "depth": 5,
+          "delay_ps": 232.38
+        },
+        "rtl_digest": "c49c31b7b91c37434c2f1d3ba42189ffe1ebff530534fcafeaecdda74ed6ba2b",
+        "timing_met": false
+      },
+      {
+        "source": "control/rotate_chain",
+        "metrics": {
+          "area": 55.062,
+          "depth": 6,
+          "delay_ps": 222.16
+        },
+        "rtl_digest": "13c4c3fa0e1e060d37e2c47eabac741d78038831a4827ae7cfe562b8c4ff3528",
+        "timing_met": true
+      },
+      {
+        "source": "control/rotate_prefix",
+        "metrics": {
+          "area": 42.826,
+          "depth": 6,
+          "delay_ps": 229.69
+        },
+        "rtl_digest": "dcc795c091efd090f1b036b34c3c7e7415c96a58eef82e9d54122cac557b83aa",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 37.772,
+          "depth": 5,
+          "delay_ps": 306.55
+        },
+        "rtl_digest": "47847f975a9a2b68006053e82096567094102e5d43da573c7aacce8fcb26b11b",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fsm_binary",
+        "metrics": {
+          "area": 37.772,
+          "depth": 5,
+          "delay_ps": 306.55
+        },
+        "rtl_digest": "be7f4c6524b5f5c0bb602ef612898ca926e740729decd009859e132369de4b62",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 51.604,
+          "depth": 6,
+          "delay_ps": 259.89
+        },
+        "rtl_digest": "92332aa316435248f53c3252ac994d518eca6247e9563e2f838f4d7918848824",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 48.944,
+          "depth": 6,
+          "delay_ps": 261.94
+        },
+        "rtl_digest": "ce53ceb9931518d93e2cd09bfa840273ef6c8375c94ca62f1ff0edd0d57f2c80",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 52.668,
+          "depth": 5,
+          "delay_ps": 274.79
+        },
+        "rtl_digest": "6eb192067c5a2d8a15367d4aea704fd348c420b36f20e9fa1eee074aa70a355e",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 48.678,
+          "depth": 5,
+          "delay_ps": 261.24
+        },
+        "rtl_digest": "4b6e810ceca8be1edaab54284c429a068b09f717df22c114cb2eee20493ba25a",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 41.496,
+          "depth": 6,
+          "delay_ps": 245.3
+        },
+        "rtl_digest": "44e5327165bf4a70e7558be45bd9ac429a1d946d367fa7ceb383f82805d14c75",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 43.624,
+          "depth": 5,
+          "delay_ps": 263.49
+        },
+        "rtl_digest": "695f5668f889959f5ac03fafacac484c9cfd9188c7a459c1ae2d52464bfdd490",
+        "timing_met": false
+      },
+      {
+        "source": "control/rotate_carry+logic",
+        "metrics": {
+          "area": 52.934,
+          "depth": 6,
+          "delay_ps": 281.53
+        },
+        "rtl_digest": "20ea998bae73470df37be0af60ada9c9c86aaf6b6d2a0310256fcf5d35b3d678",
+        "timing_met": false
+      },
+      {
+        "source": "control/rotate_carry+gates",
+        "metrics": {
+          "area": 52.934,
+          "depth": 6,
+          "delay_ps": 289.4
+        },
+        "rtl_digest": "8275db229f506bf96e290de00c6919407e95a19b17691261f196b83dbe153e9a",
+        "timing_met": false
+      },
+      {
+        "source": "control/rotate_carry+balance",
+        "metrics": {
+          "area": 60.914,
+          "depth": 6,
+          "delay_ps": 309.16
+        },
+        "rtl_digest": "1f3d96a9865bb7b90c4cb5fa7a6967bc57e7a2221c11401455e8af4b88d341ba",
+        "timing_met": false
+      },
+      {
+        "source": "control/rotate_prefix+logic",
+        "metrics": {
+          "area": 63.574,
+          "depth": 6,
+          "delay_ps": 211.21
+        },
+        "rtl_digest": "c8221a9630a2be02d4e042e2f5114be2d922b9ec0e38c464b3d7dc6ff0ec034a",
+        "timing_met": true
+      },
+      {
+        "source": "control/rotate_prefix+gates",
+        "metrics": {
+          "area": 62.51,
+          "depth": 6,
+          "delay_ps": 214.21
+        },
+        "rtl_digest": "560e865d2c2a0b1d88961c155750035826de598b7dbe0f6e764582e819e4e7b0",
+        "timing_met": true
+      },
+      {
+        "source": "control/rotate_prefix+balance",
+        "metrics": {
+          "area": 60.648,
+          "depth": 6,
+          "delay_ps": 268.13
+        },
+        "rtl_digest": "24e0a3f29802bf0078c5093ef98f70eeecf9b0aee4b9b165ba58d6daa22c51a6",
+        "timing_met": false
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 230.39
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292956544304038",
+    "baseline": {
+      "course": {
+        "area": 22.61,
+        "depth": 12
+      },
+      "mapped": {
+        "area": 43.092,
+        "depth": 5,
+        "delay_ps": 230.39
+      },
+      "demo_raw": {
+        "area": 22.61,
+        "depth": 12
+      }
+    },
+    "final": {
+      "course": {
+        "area": 25.004,
+        "depth": 14
+      },
+      "mapped": {
+        "area": 42.826,
+        "depth": 6,
+        "delay_ps": 229.69
+      },
+      "demo_raw": {
+        "area": 25.004,
+        "depth": 14
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "control/rotate_prefix",
+        "rtl_digest": "dcc795c091efd090f1b036b34c3c7e7415c96a58eef82e9d54122cac557b83aa",
+        "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 reset=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 25.004,
+            "depth": 14
+          },
+          "mapped": {
+            "area": 42.826,
+            "depth": 6,
+            "delay_ps": 229.69
+          },
+          "demo_raw": {
+            "area": 25.004,
+            "depth": 14
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 1.704
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 21.584
+  },
+  "s3_capture": {
+    "top": "pulse_length",
+    "source": "rtl.v",
+    "sha256": "420e667f1eadf94ca81a62fc185f48c1ca12b48e2c72451cc3242c00c57ee6c7",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "clock_i",
+      "edge": "posedge",
+      "resets": {
+        "reset_n": 0
+      },
+      "features": [
+        "mux[12] x 8",
+        "dff[12] x 3",
+        "add[12] x 1",
+        "gt[12] x 1",
+        "mux[1] x 12",
+        "sub[12] x 1",
+        "dff[1] x 3"
+      ],
+      "critical_path": {
+        "stages": 16,
+        "max_fanout": 7,
+        "gates": {
+          "OAI21": 3,
+          "XNOR2": 2,
+          "AOI21": 2,
+          "OAI221": 2,
+          "BUF": 1,
+          "NAND2": 1
+        }
+      },
+      "initial": {
+        "reset_n": 0
+      }
+    },
+    "survey": [
+      {
+        "source": "arith/diff4",
+        "metrics": {
+          "area": 417.354,
+          "depth": 14,
+          "delay_ps": 531.17
+        },
+        "rtl_digest": "5aa3dbbdbb694ac2155217bc6b6a69c98f1b0c06f41a4e40cc44d02a2c358b26",
+        "timing_met": true
+      },
+      {
+        "source": "arith/diff2",
+        "metrics": {
+          "area": 414.428,
+          "depth": 13,
+          "delay_ps": 507.58
+        },
+        "rtl_digest": "ae79a04517055e6c72c5ec9dcb2d9f987d26cca212b783ca6f7bfb844131ae7a",
+        "timing_met": true
+      },
+      {
+        "source": "arith/increment",
+        "metrics": {
+          "area": 399.532,
+          "depth": 16,
+          "delay_ps": 532.96
+        },
+        "rtl_digest": "c6cd842a2c953b55e510e172860ce361619bb018e5ce3b1f927c66d2190de6b8",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 408.044,
+          "depth": 16,
+          "delay_ps": 608.54
+        },
+        "rtl_digest": "3449e43759b220e1f749bee1aabf84bf625641624c610a646ff592e0a0c51b40",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 425.334,
+          "depth": 16,
+          "delay_ps": 602.11
+        },
+        "rtl_digest": "7120dd046eda0ba66683b0e3231efa9b820bec764683d36229ae3f77a3ac2219",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 421.344,
+          "depth": 16,
+          "delay_ps": 593.49
+        },
+        "rtl_digest": "9ecdb2b119b83157901456c6b1ca549ff5e93f7702d8887c170463e89a5ca182",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 400.064,
+          "depth": 16,
+          "delay_ps": 561.7
+        },
+        "rtl_digest": "e3c2a69db73a338d56de634f87f55f464b748962387b1252089ac0605054c576",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 396.872,
+          "depth": 16,
+          "delay_ps": 551.82
+        },
+        "rtl_digest": "cd603f1f33624f8a19c0296b7489fbaccc52eef2a5624cab59f4889a04f7d110",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 413.63,
+          "depth": 16,
+          "delay_ps": 583.7
+        },
+        "rtl_digest": "71b549cb7a9b4c106aef159c598738fe3572be90a8cd7680ce6b60d5684a7b6e",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/word_logic",
+        "metrics": {
+          "area": 397.404,
+          "depth": 16,
+          "delay_ps": 664.48
+        },
+        "rtl_digest": "f950f0a77a8ffd2d0b62d057684923659bfb8e946a5e47a4b4c65a458f0520cf",
+        "timing_met": false
+      },
+      {
+        "source": "yosys/unmap",
+        "metrics": {
+          "area": 422.674,
+          "depth": 15,
+          "delay_ps": 522.33
+        },
+        "rtl_digest": "6a7b63e12073d95dc480b9449e924ea2fbec6742101ce5dc5ad857fa756dd749",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/onehot",
+        "metrics": {
+          "area": 422.408,
+          "depth": 16,
+          "delay_ps": 577.29
+        },
+        "rtl_digest": "e99db07d3304bdc96af721d4a60383f5683eed130139461dd26ce86105ef5a7e",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+logic",
+        "metrics": {
+          "area": 411.768,
+          "depth": 16,
+          "delay_ps": 599.91
+        },
+        "rtl_digest": "d3e565b4ca16f80c2c23deaa533502cccb27f7ebeb625406fa6b2cd15718e533",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+gates",
+        "metrics": {
+          "area": 404.32,
+          "depth": 16,
+          "delay_ps": 634.82
+        },
+        "rtl_digest": "8b61f7520929340838aed356c5b39a99fbb674b1c3be05a9aa4e4c6dddbaae42",
+        "timing_met": false
+      },
+      {
+        "source": "arith/increment+balance",
+        "metrics": {
+          "area": 396.872,
+          "depth": 16,
+          "delay_ps": 551.82
+        },
+        "rtl_digest": "ec44accf411499cc691f4defda15a8e4f37f0fdeb8b6f9fbd1d1d5c8b93e9d99",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "arith/diff2+logic",
+        "metrics": {
+          "area": 418.152,
+          "depth": 16,
+          "delay_ps": 570.97
+        },
+        "rtl_digest": "9d919d5be3eba5176766673c2c40643aee1f0b078b2fd898bee74aa0069bfb9b",
+        "timing_met": false
+      },
+      {
+        "source": "arith/diff2+gates",
+        "metrics": {
+          "area": 431.984,
+          "depth": 16,
+          "delay_ps": 507.32
+        },
+        "rtl_digest": "0f15d2d351d646cfe48dbffc1809a020ee6701feec3a1d7e13591c0332d7a135",
+        "timing_met": true
+      },
+      {
+        "source": "arith/diff2+balance",
+        "metrics": {
+          "area": 400.33,
+          "depth": 16,
+          "delay_ps": 558.42
+        },
+        "rtl_digest": "5bdaa8a773748fa7c6fb101c6382af97dc3a3425392dc3be61d52e85b774d18c",
+        "timing_met": false
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 556.8
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292970242124562",
+    "baseline": {
+      "course": {
+        "area": 146.034,
+        "depth": 40
+      },
+      "mapped": {
+        "area": 403.256,
+        "depth": 16,
+        "delay_ps": 556.8
+      },
+      "demo_raw": {
+        "area": 146.034,
+        "depth": 40
+      }
+    },
+    "final": {
+      "course": {
+        "area": 139.65,
+        "depth": 41
+      },
+      "mapped": {
+        "area": 399.532,
+        "depth": 16,
+        "delay_ps": 532.96
+      },
+      "demo_raw": {
+        "area": 139.65,
+        "depth": 41
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/increment",
+        "rtl_digest": "c6cd842a2c953b55e510e172860ce361619bb018e5ce3b1f927c66d2190de6b8",
+        "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 reset_n=0，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 139.65,
+            "depth": 41
+          },
+          "mapped": {
+            "area": 399.532,
+            "depth": 16,
+            "delay_ps": 532.96
+          },
+          "demo_raw": {
+            "area": 139.65,
+            "depth": 41
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 2.617
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 27.921
+  },
+  "s4_crc": {
+    "top": "checksum_stream",
+    "source": "rtl.v",
+    "sha256": "014138666ba2b734881d1dccff89fe7255992094a426b33fc769e38b42b3fe55",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mode": "offline",
+    "measure": "mapped",
+    "load_ff": 5.0,
+    "driver": "BUF_X1",
+    "objective": "balanced",
+    "search": "deep",
+    "public_experts": false,
+    "design": {
+      "clock": "sample_edge",
+      "edge": "posedge",
+      "resets": {
+        "rst": 1
+      },
+      "features": [
+        "mux[16] x 26",
+        "adff[16] x 1",
+        "xor[1] x 8"
+      ],
+      "critical_path": {
+        "stages": 8,
+        "max_fanout": 5,
+        "gates": {
+          "INV": 1,
+          "NOR3": 1,
+          "XNOR2": 1,
+          "AOI21": 1,
+          "OAI21": 1,
+          "XOR2": 1
+        }
+      },
+      "initial": {
+        "rst": 1
+      }
+    },
+    "survey": [
+      {
+        "source": "yosys/share",
+        "metrics": {
+          "area": 190.722,
+          "depth": 5,
+          "delay_ps": 211.01
+        },
+        "rtl_digest": "415e849aeba37ff18bcf7c5ceb1be8b8c4948a1a4ffb89af7f05f4e733ab416c",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/logic",
+        "metrics": {
+          "area": 187.53,
+          "depth": 5,
+          "delay_ps": 208.67
+        },
+        "rtl_digest": "ab87e8ef38f806c4c91988e4d2ac0e477e3201aaae27c5e7c924bce027b19288",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/aig",
+        "metrics": {
+          "area": 192.85,
+          "depth": 4,
+          "delay_ps": 208.67
+        },
+        "rtl_digest": "5a3fd4cd0342eec4381dc8f3f4488251cf57f3b7c2df335d060c3135645aa8f7",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/fast",
+        "metrics": {
+          "area": 190.722,
+          "depth": 5,
+          "delay_ps": 225.77
+        },
+        "rtl_digest": "8d3fb7a5837e55a792c2e7f8c1899b4a1f9c0626bcf370bb70ef2d937fea91a6",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/balance",
+        "metrics": {
+          "area": 189.658,
+          "depth": 6,
+          "delay_ps": 227.93
+        },
+        "rtl_digest": "d2472c30e452d255fa5357b6cb6a83e57e0713b64c87eea264b3d113ae7ba9ef",
+        "timing_met": true,
+        "shortlisted": true
+      },
+      {
+        "source": "yosys/gates",
+        "metrics": {
+          "area": 192.85,
+          "depth": 4,
+          "delay_ps": 223.87
+        },
+        "rtl_digest": "f6362adfe3d8b2a816c845b8defe5269743587bd7159416be085ace86c625289",
+        "timing_met": true
+      },
+      {
+        "source": "yosys/unmap",
+        "metrics": {
+          "area": 185.668,
+          "depth": 6,
+          "delay_ps": 238.31
+        },
+        "rtl_digest": "a926a3ce054fb1b0811daf0495d7bf4378505082641b79c44eae3b9d3ef6a16c",
+        "timing_met": true,
+        "shortlisted": true
+      }
+    ],
+    "steps": 8,
+    "induct": false,
+    "timing_limit": {
+      "delay_ps": 337.64
+    },
+    "max_depth": null,
+    "timing_met": true,
+    "winner": "try_01",
+    "improved": true,
+    "trace": "runs/1797292972776051670",
+    "baseline": {
+      "course": {
+        "area": 67.83,
+        "depth": 50
+      },
+      "mapped": {
+        "area": 201.628,
+        "depth": 8,
+        "delay_ps": 337.64
+      },
+      "demo_raw": {
+        "area": 67.83,
+        "depth": 50
+      }
+    },
+    "final": {
+      "course": {
+        "area": 52.136,
+        "depth": 42
+      },
+      "mapped": {
+        "area": 187.53,
+        "depth": 5,
+        "delay_ps": 208.67
+      },
+      "demo_raw": {
+        "area": 52.136,
+        "depth": 35
+      }
+    },
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "yosys/logic",
+        "rtl_digest": "ab87e8ef38f806c4c91988e4d2ac0e477e3201aaae27c5e7c924bce027b19288",
+        "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较",
+        "metrics": {
+          "course": {
+            "area": 52.136,
+            "depth": 42
+          },
+          "mapped": {
+            "area": 187.53,
+            "depth": 5,
+            "delay_ps": 208.67
+          },
+          "demo_raw": {
+            "area": 52.136,
+            "depth": 35
+          }
+        },
+        "verdict": "采纳",
+        "reason": "验证与时序通过，更新最优解",
+        "seconds": 3.88
+      }
+    ],
+    "stop": "本地方案已评完",
+    "api_error": "",
+    "tokens": 0,
+    "cache_hits": 0,
+    "seconds": 16.437
+  }
+}

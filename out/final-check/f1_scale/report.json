@@ -1,0 +1,232 @@
+{
+  "top": "pixel_delta",
+  "source": "rtl.sv",
+  "sha256": "39f98b093c777dbb008b28e95177e417268782fbd32af363ddb87b20e7ab8439",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": null,
+    "edge": null,
+    "resets": {},
+    "features": [
+      "add[32] x 3",
+      "mux[8] x 5",
+      "gt[11] x 2",
+      "sub[11] x 2",
+      "ge[10] x 2",
+      "pmux[11] x 1",
+      "mux[11] x 1",
+      "mux[1] x 5"
+    ],
+    "critical_path": {
+      "stages": 19,
+      "max_fanout": 10,
+      "gates": {
+        "OAI21": 3,
+        "AOI21": 2,
+        "OAI221": 2,
+        "AOI22": 2,
+        "OAI211": 2,
+        "INV": 1
+      }
+    },
+    "initial": {}
+  },
+  "survey": [
+    {
+      "source": "arith/neg_prefix",
+      "metrics": {
+        "area": 323.456,
+        "depth": 20,
+        "delay_ps": 877.83
+      },
+      "rtl_digest": "415af9e9e585c9a0490bd8da047dd6be2f4ecb7889e9566f00a1bb3a3bf15ce9",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/share",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/compress",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/logic",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/aig",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/fast",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/balance",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/gates",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/word_logic",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "yosys/onehot",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_3",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_4",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_fast_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_fast_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_fast_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_fast_3",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_tree_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_tree_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/synth_tree_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_3",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_4",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_fast_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_fast_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_fast_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_fast_3",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_tree_0",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_tree_1",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    },
+    {
+      "source": "timing/word_tree_2",
+      "error": "接口或参数不一致，保持端口顺序、方向、位宽、下标和 signed 属性及参数默认值"
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 893.69
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797293314267475569",
+  "baseline": {
+    "course": {
+      "area": 275.31,
+      "depth": 18
+    },
+    "mapped": {
+      "area": 312.55,
+      "depth": 19,
+      "delay_ps": 893.69
+    },
+    "demo_raw": {
+      "area": 275.31,
+      "depth": 18
+    }
+  },
+  "final": {
+    "course": {
+      "area": 275.31,
+      "depth": 18
+    },
+    "mapped": {
+      "area": 312.55,
+      "depth": 19,
+      "delay_ps": 893.69
+    },
+    "demo_raw": {
+      "area": 275.31,
+      "depth": 18
+    }
+  },
+  "trials": [],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 31.433
+}

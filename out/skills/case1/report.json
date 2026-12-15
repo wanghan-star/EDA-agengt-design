@@ -1,0 +1,89 @@
+{
+  "top": "barrel_shifter",
+  "source": "rtl.v",
+  "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "deepseek",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "timing_limit": {
+    "delay_ps": 207.65
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "try_01",
+  "improved": true,
+  "trace": "runs/1797254583763454088",
+  "baseline": {
+    "course": {
+      "area": 39.368,
+      "depth": 4
+    },
+    "mapped": {
+      "area": 45.486,
+      "depth": 5,
+      "delay_ps": 207.65
+    },
+    "demo_raw": {
+      "area": 1.862,
+      "depth": 1
+    }
+  },
+  "final": {
+    "course": {
+      "area": 37.772,
+      "depth": 4
+    },
+    "mapped": {
+      "area": 43.358,
+      "depth": 5,
+      "delay_ps": 204.17
+    },
+    "demo_raw": {
+      "area": 37.772,
+      "depth": 4
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "用向量级连续赋值替代逐位选择器实例，删除原有选择器子模块。若识别为 8 位补零桶形移位，先移 2 位（控制位 1，掩码），再移 1 位（控制位 0，三目），最后移 4 位（控制位 2，掩码）。请核实每个控制位恰好使用一级。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 2167,
+        "output_tokens": 234,
+        "finish": "stop",
+        "cached": false
+      },
+      "rtl_digest": "dc790763249bfcfa8e5c1617773ede2c5b990b8b1ee36207e4cd81b74bf604f9",
+      "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+      "formal": "组合 SAT",
+      "metrics": {
+        "course": {
+          "area": 37.772,
+          "depth": 4
+        },
+        "mapped": {
+          "area": 43.358,
+          "depth": 5,
+          "delay_ps": 204.17
+        },
+        "demo_raw": {
+          "area": 37.772,
+          "depth": 4
+        }
+      },
+      "verdict": "采纳",
+      "reason": "验证与时序通过，更新最优解",
+      "seconds": 2.258
+    }
+  ],
+  "stop": "达到模型轮次上限",
+  "api_error": "",
+  "tokens": 2401,
+  "cache_hits": 0,
+  "seconds": 6.093
+}

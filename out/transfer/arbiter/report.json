@@ -1,0 +1,318 @@
+{
+  "top": "rotate_arbiter",
+  "source": "rtl.v",
+  "sha256": "4ab36c5289758009ca739be3b979f03e3de172fc48f8c4419311190a5d93383e",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "hybrid",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": "phi",
+    "edge": "posedge",
+    "resets": {
+      "reset": 1
+    },
+    "features": [
+      "mux[4] x 56",
+      "mux[2] x 5",
+      "pmux[4] x 1",
+      "dff[2] x 1"
+    ],
+    "critical_path": {
+      "stages": 5,
+      "max_fanout": 6,
+      "gates": {
+        "BUF": 1,
+        "AOI21": 1,
+        "OAI211": 1,
+        "AND4": 1,
+        "AOI221": 1
+      }
+    },
+    "initial": {
+      "reset": 1
+    }
+  },
+  "survey": [
+    {
+      "source": "control/rotate_carry",
+      "metrics": {
+        "area": 39.368,
+        "depth": 5,
+        "delay_ps": 232.38
+      },
+      "rtl_digest": "c49c31b7b91c37434c2f1d3ba42189ffe1ebff530534fcafeaecdda74ed6ba2b",
+      "timing_met": false
+    },
+    {
+      "source": "control/rotate_chain",
+      "metrics": {
+        "area": 55.062,
+        "depth": 6,
+        "delay_ps": 222.16
+      },
+      "rtl_digest": "13c4c3fa0e1e060d37e2c47eabac741d78038831a4827ae7cfe562b8c4ff3528",
+      "timing_met": true
+    },
+    {
+      "source": "control/rotate_prefix",
+      "metrics": {
+        "area": 42.826,
+        "depth": 6,
+        "delay_ps": 229.69
+      },
+      "rtl_digest": "dcc795c091efd090f1b036b34c3c7e7415c96a58eef82e9d54122cac557b83aa",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 37.772,
+        "depth": 5,
+        "delay_ps": 306.55
+      },
+      "rtl_digest": "47847f975a9a2b68006053e82096567094102e5d43da573c7aacce8fcb26b11b",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/fsm_binary",
+      "metrics": {
+        "area": 37.772,
+        "depth": 5,
+        "delay_ps": 306.55
+      },
+      "rtl_digest": "be7f4c6524b5f5c0bb602ef612898ca926e740729decd009859e132369de4b62",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 51.604,
+        "depth": 6,
+        "delay_ps": 259.89
+      },
+      "rtl_digest": "92332aa316435248f53c3252ac994d518eca6247e9563e2f838f4d7918848824",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 48.944,
+        "depth": 6,
+        "delay_ps": 261.94
+      },
+      "rtl_digest": "ce53ceb9931518d93e2cd09bfa840273ef6c8375c94ca62f1ff0edd0d57f2c80",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 52.668,
+        "depth": 5,
+        "delay_ps": 274.79
+      },
+      "rtl_digest": "6eb192067c5a2d8a15367d4aea704fd348c420b36f20e9fa1eee074aa70a355e",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 48.678,
+        "depth": 5,
+        "delay_ps": 261.24
+      },
+      "rtl_digest": "4b6e810ceca8be1edaab54284c429a068b09f717df22c114cb2eee20493ba25a",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/word_logic",
+      "metrics": {
+        "area": 41.496,
+        "depth": 6,
+        "delay_ps": 245.3
+      },
+      "rtl_digest": "44e5327165bf4a70e7558be45bd9ac429a1d946d367fa7ceb383f82805d14c75",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/onehot",
+      "metrics": {
+        "area": 43.624,
+        "depth": 5,
+        "delay_ps": 263.49
+      },
+      "rtl_digest": "695f5668f889959f5ac03fafacac484c9cfd9188c7a459c1ae2d52464bfdd490",
+      "timing_met": false
+    },
+    {
+      "source": "control/rotate_carry+logic",
+      "metrics": {
+        "area": 52.934,
+        "depth": 6,
+        "delay_ps": 281.53
+      },
+      "rtl_digest": "20ea998bae73470df37be0af60ada9c9c86aaf6b6d2a0310256fcf5d35b3d678",
+      "timing_met": false
+    },
+    {
+      "source": "control/rotate_carry+gates",
+      "metrics": {
+        "area": 52.934,
+        "depth": 6,
+        "delay_ps": 289.4
+      },
+      "rtl_digest": "8275db229f506bf96e290de00c6919407e95a19b17691261f196b83dbe153e9a",
+      "timing_met": false
+    },
+    {
+      "source": "control/rotate_carry+balance",
+      "metrics": {
+        "area": 60.914,
+        "depth": 6,
+        "delay_ps": 309.16
+      },
+      "rtl_digest": "1f3d96a9865bb7b90c4cb5fa7a6967bc57e7a2221c11401455e8af4b88d341ba",
+      "timing_met": false
+    },
+    {
+      "source": "control/rotate_prefix+logic",
+      "metrics": {
+        "area": 63.574,
+        "depth": 6,
+        "delay_ps": 211.21
+      },
+      "rtl_digest": "c8221a9630a2be02d4e042e2f5114be2d922b9ec0e38c464b3d7dc6ff0ec034a",
+      "timing_met": true
+    },
+    {
+      "source": "control/rotate_prefix+gates",
+      "metrics": {
+        "area": 62.51,
+        "depth": 6,
+        "delay_ps": 214.21
+      },
+      "rtl_digest": "560e865d2c2a0b1d88961c155750035826de598b7dbe0f6e764582e819e4e7b0",
+      "timing_met": true
+    },
+    {
+      "source": "control/rotate_prefix+balance",
+      "metrics": {
+        "area": 60.648,
+        "depth": 6,
+        "delay_ps": 268.13
+      },
+      "rtl_digest": "24e0a3f29802bf0078c5093ef98f70eeecf9b0aee4b9b165ba58d6daa22c51a6",
+      "timing_met": false
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 230.39
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "try_01",
+  "improved": true,
+  "trace": "runs/1797293024426466419",
+  "baseline": {
+    "course": {
+      "area": 22.61,
+      "depth": 12
+    },
+    "mapped": {
+      "area": 43.092,
+      "depth": 5,
+      "delay_ps": 230.39
+    },
+    "demo_raw": {
+      "area": 22.61,
+      "depth": 12
+    }
+  },
+  "final": {
+    "course": {
+      "area": 25.004,
+      "depth": 14
+    },
+    "mapped": {
+      "area": 42.826,
+      "depth": 6,
+      "delay_ps": 229.69
+    },
+    "demo_raw": {
+      "area": 25.004,
+      "depth": 14
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "control/rotate_prefix",
+      "rtl_digest": "dcc795c091efd090f1b036b34c3c7e7415c96a58eef82e9d54122cac557b83aa",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "formal": "时序 BMC 8 步，初态 X，首步 reset=1，第 2 步起比较",
+      "metrics": {
+        "course": {
+          "area": 25.004,
+          "depth": 14
+        },
+        "mapped": {
+          "area": 42.826,
+          "depth": 6,
+          "delay_ps": 229.69
+        },
+        "demo_raw": {
+          "area": 25.004,
+          "depth": 14
+        }
+      },
+      "verdict": "采纳",
+      "reason": "验证与时序通过，更新最优解",
+      "seconds": 0.737
+    },
+    {
+      "id": "try_02",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "推导优先顺序和复位前默认值。展开每个独热授权位的抑制条件，用独热位的或直接生成下一指针。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 2281,
+        "output_tokens": 951,
+        "finish": "stop",
+        "cached": false
+      },
+      "rtl_digest": "fc80f9d008afcf652e2d7b03ffb88debadfde21742acb37ef174543068cb3c00",
+      "verdict": "失败",
+      "reason": "auto t=0ps grant gold=0000 gate=xxxx phi=0 reset=1 request=1111 accept=1",
+      "seconds": 4.803
+    },
+    {
+      "id": "try_03",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "修复 X 传播。检查遗漏的敏感信号，组合逻辑改用连续赋值或 always @*，核对截断和初始化。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 2984,
+        "output_tokens": 703,
+        "finish": "stop",
+        "cached": false
+      },
+      "rtl_digest": "74194e0706b46a61be394a9a363f7d69585a0bcfdbe0382e5ab4a13348cc3109",
+      "verdict": "失败",
+      "reason": "auto t=0ps grant gold=0000 gate=xxxx phi=0 reset=1 request=1111 accept=1",
+      "seconds": 3.485
+    }
+  ],
+  "stop": "达到模型轮次上限",
+  "api_error": "",
+  "tokens": 6919,
+  "cache_hits": 0,
+  "seconds": 19.903
+}

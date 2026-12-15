@@ -1,0 +1,280 @@
+{
+  "top": "frame_packer",
+  "source": "rtl.v",
+  "sha256": "bf7c842afd1afea610f97dd5c233a2a733538e528cea72cea5d3c30a195a3169",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "hybrid",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": "sample_edge",
+    "edge": "posedge",
+    "resets": {
+      "reset_n": 0
+    },
+    "features": [
+      "mux[16] x 4",
+      "mux[8] x 4",
+      "adff[16] x 1",
+      "mux[1] x 13",
+      "adff[8] x 1",
+      "mux[2] x 4",
+      "adff[1] x 3",
+      "adff[2] x 1"
+    ],
+    "critical_path": {
+      "stages": 5,
+      "max_fanout": 9,
+      "gates": {
+        "AOI211": 1,
+        "BUF": 1,
+        "OAI211": 1,
+        "AOI221": 1,
+        "AOI21": 1
+      }
+    },
+    "initial": {
+      "reset_n": 0
+    }
+  },
+  "survey": [
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 265.734,
+        "depth": 7,
+        "delay_ps": 237.82
+      },
+      "rtl_digest": "42990aba459af7b011925ac1e038ffb4845621f16ba3ae261cd6cc64cdf0934e",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 248.71,
+        "depth": 6,
+        "delay_ps": 310.1
+      },
+      "rtl_digest": "5468c16a7b569b182929bc8d8f9c8efb7f1306a796642a99b84c47ca9ba508ed",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 247.646,
+        "depth": 6,
+        "delay_ps": 313.86
+      },
+      "rtl_digest": "1147f606aef2e4f2ea58b44a603fd149d283d0460e449b9e83ef3f39cd6e7d13",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 254.562,
+        "depth": 6,
+        "delay_ps": 288.35
+      },
+      "rtl_digest": "b3f1ce37af4cf1252019f46796313ade2ec505582aaa1fa9341e9a73c363f5a8",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 251.902,
+        "depth": 6,
+        "delay_ps": 258.16
+      },
+      "rtl_digest": "508e8cc993bd7d3aba06887a1fa7117df52c086591ef0ef2c714ea362879ac20",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/word_logic",
+      "metrics": {
+        "area": 251.902,
+        "depth": 6,
+        "delay_ps": 261.02
+      },
+      "rtl_digest": "72a969e6e8eebe98b1045e145fed1176e15aa96853086ff6f8009a99dce0ab62",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/unmap",
+      "metrics": {
+        "area": 249.242,
+        "depth": 6,
+        "delay_ps": 312.02
+      },
+      "rtl_digest": "18cd8b3cd9c3f62ce49745f7ce6f71cc4406869f86d882d78d864f0ce7c63c54",
+      "timing_met": false
+    },
+    {
+      "source": "yosys/onehot",
+      "metrics": {
+        "area": 273.448,
+        "depth": 7,
+        "delay_ps": 240.53
+      },
+      "rtl_digest": "6652833764e4fc33e3512078b0bc2e7789dc78eeacc63dcdbed0e0e14fd3d430",
+      "timing_met": true
+    },
+    {
+      "source": "try_01/logic",
+      "metrics": {
+        "area": 248.71,
+        "depth": 6,
+        "delay_ps": 310.1
+      },
+      "rtl_digest": "de10aac81c15ea2dfecaf90919c1e09d6655d15715e307502034a22156a3c2be",
+      "timing_met": false
+    },
+    {
+      "source": "try_01/balance",
+      "metrics": {
+        "area": 263.074,
+        "depth": 6,
+        "delay_ps": 249.17
+      },
+      "rtl_digest": "ab800113192d0749e55e768b138866620fa77aeebeb5d357bc7e83dd80e5b410",
+      "timing_met": true
+    },
+    {
+      "source": "try_01/gates",
+      "metrics": {
+        "area": 247.646,
+        "depth": 6,
+        "delay_ps": 313.86
+      },
+      "rtl_digest": "4ffefa1173b3affaf732d3de8cc4a3af90a1ccba3df45e1189e797b5e9f96e87",
+      "timing_met": false
+    },
+    {
+      "source": "try_01/word_logic",
+      "metrics": {
+        "area": 251.902,
+        "depth": 6,
+        "delay_ps": 261.02
+      },
+      "rtl_digest": "e60c8024146054c12f036945a665f1159984d931064b6ec88dc5436fce10e1cf",
+      "timing_met": false
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 259.84
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797293095127739498",
+  "baseline": {
+    "course": {
+      "area": 47.88,
+      "depth": 11
+    },
+    "mapped": {
+      "area": 251.902,
+      "depth": 7,
+      "delay_ps": 259.84
+    },
+    "demo_raw": {
+      "area": 47.88,
+      "depth": 11
+    }
+  },
+  "final": {
+    "course": {
+      "area": 47.88,
+      "depth": 11
+    },
+    "mapped": {
+      "area": 251.902,
+      "depth": 7,
+      "delay_ps": 259.84
+    },
+    "demo_raw": {
+      "area": 47.88,
+      "depth": 11
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "判断选择器是否能合并成向量运算。若为桶形移位器，尝试按移位距离重排并混合掩码与三目选择。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 1823,
+        "output_tokens": 410,
+        "finish": "stop",
+        "cached": false
+      },
+      "rtl_digest": "87efdcd6314b314c85c7abf360229113928a99f58ec7b62635a892835fea3e65",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "formal": "时序 BMC 8 步，初态 X，首步 reset_n=0，第 2 步起比较",
+      "metrics": {
+        "course": {
+          "area": 47.88,
+          "depth": 11
+        },
+        "mapped": {
+          "area": 251.902,
+          "depth": 7,
+          "delay_ps": 259.84
+        },
+        "demo_raw": {
+          "area": 47.88,
+          "depth": 11
+        }
+      },
+      "verdict": "淘汰",
+      "reason": "面积没有严格下降，尝试复用互斥数据通路或消除冗余状态",
+      "seconds": 2.91
+    },
+    {
+      "id": "try_02",
+      "source": "llm/deepseek-v4.1-flash",
+      "strategy": "平衡选择树与进位，尝试分块或提前计算。",
+      "usage": {
+        "model": "deepseek-v4.1-flash",
+        "input_tokens": 1857,
+        "output_tokens": 412,
+        "finish": "stop",
+        "cached": false
+      },
+      "rtl_digest": "c5a3ada3bdb9263f75b55f5ac8a802cd8547d6aa1f8f660308d1be711d614f35",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "formal": "时序 BMC 8 步，初态 X，首步 reset_n=0，第 2 步起比较",
+      "metrics": {
+        "course": {
+          "area": 47.88,
+          "depth": 11
+        },
+        "mapped": {
+          "area": 251.902,
+          "depth": 7,
+          "delay_ps": 259.84
+        },
+        "demo_raw": {
+          "area": 47.88,
+          "depth": 11
+        }
+      },
+      "verdict": "淘汰",
+      "reason": "面积没有严格下降，尝试复用互斥数据通路或消除冗余状态",
+      "seconds": 3.829
+    }
+  ],
+  "stop": "达到模型轮次上限",
+  "api_error": "",
+  "tokens": 4502,
+  "cache_hits": 0,
+  "seconds": 17.669
+}

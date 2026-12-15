@@ -1,0 +1,11 @@
+read_verilog -sv gate.v
+read_liberty -lib cells.lib
+hierarchy -check -top middle_sample
+proc
+flatten
+opt
+techmap
+opt
+abc -liberty cells.lib
+stat -liberty cells.lib
+ltp

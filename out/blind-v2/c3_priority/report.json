@@ -1,0 +1,181 @@
+{
+  "top": "issue_selector",
+  "source": "rtl.v",
+  "sha256": "922ccae8af1414b473beae1f999ea13205678b9172e3901878492f6b50d9ac5b",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": null,
+    "edge": null,
+    "resets": {},
+    "features": [
+      "mux[16] x 16",
+      "mux[4] x 16"
+    ],
+    "critical_path": {
+      "stages": 9,
+      "max_fanout": 10,
+      "gates": {
+        "BUF": 1,
+        "NOR3": 1,
+        "OR4": 1,
+        "OR2": 1,
+        "NOR2": 1,
+        "AND2": 1
+      }
+    },
+    "initial": {}
+  },
+  "survey": [
+    {
+      "source": "control/encode_isolate",
+      "metrics": {
+        "area": 126.882,
+        "depth": 10,
+        "delay_ps": 418.73
+      },
+      "rtl_digest": "4851f864b16fa32937e822e834d28d78005c57b5ee554a21a8044f979063e2b9",
+      "timing_met": false
+    },
+    {
+      "source": "control/encode_reduce",
+      "metrics": {
+        "area": 128.478,
+        "depth": 9,
+        "delay_ps": 410.48
+      },
+      "rtl_digest": "14eff6cee658c23b99c0b2a68514d8c3f76df5658e510262ed57c2d4747f473a",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 119.966,
+        "depth": 11,
+        "delay_ps": 412.3
+      },
+      "rtl_digest": "b30418be41bad4ad7306eb829cfda685758d857f4e7cf1543eb188da3ed1de21",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 130.606,
+        "depth": 11,
+        "delay_ps": 358.13
+      },
+      "rtl_digest": "6338ff0f0ebbd9995fbce8556ff378b3494882dd1ebd8058acba6fd4493ab9f2",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 124.488,
+        "depth": 11,
+        "delay_ps": 406.39
+      },
+      "rtl_digest": "e6d04424e8ba9aa9dadd87a97d904ca996e4808715f03a9caae791371ab18d7b",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 116.242,
+        "depth": 11,
+        "delay_ps": 362.82
+      },
+      "rtl_digest": "fb1c675dcaf31ea5e5df8204ae5b2b730b67cbd06eda713c38d9bd5dfcb48b1e",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 121.03,
+        "depth": 10,
+        "delay_ps": 420.92
+      },
+      "rtl_digest": "e9767dd9949b470d1fb4ba7ed8c39ce7cd05ddcff84e44c5a824c630b033ced3",
+      "timing_met": false
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 412.3
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "try_01",
+  "improved": true,
+  "trace": "runs/1797292909995410358",
+  "baseline": {
+    "course": {
+      "area": 107.464,
+      "depth": 9
+    },
+    "mapped": {
+      "area": 119.966,
+      "depth": 11,
+      "delay_ps": 412.3
+    },
+    "demo_raw": {
+      "area": 107.464,
+      "depth": 9
+    }
+  },
+  "final": {
+    "course": {
+      "area": 104.538,
+      "depth": 10
+    },
+    "mapped": {
+      "area": 116.242,
+      "depth": 11,
+      "delay_ps": 362.82
+    },
+    "demo_raw": {
+      "area": 104.538,
+      "depth": 10
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "yosys/fast",
+      "rtl_digest": "fb1c675dcaf31ea5e5df8204ae5b2b730b67cbd06eda713c38d9bd5dfcb48b1e",
+      "simulation": "边界与随机 4096 组，3883 个采样时刻",
+      "formal": "组合 SAT",
+      "metrics": {
+        "course": {
+          "area": 104.538,
+          "depth": 10
+        },
+        "mapped": {
+          "area": 116.242,
+          "depth": 11,
+          "delay_ps": 362.82
+        },
+        "demo_raw": {
+          "area": 104.538,
+          "depth": 10
+        }
+      },
+      "verdict": "采纳",
+      "reason": "验证与时序通过，更新最优解",
+      "seconds": 2.695
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 15.044
+}

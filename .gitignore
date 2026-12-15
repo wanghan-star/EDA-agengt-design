@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+out/
+tmp/
+tech/*.lib
+*.vcd
+dist/

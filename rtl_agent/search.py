@@ -1,0 +1,237 @@
+"""Cost-guided local design space exploration, independent of benchmark names."""
+from __future__ import annotations
+
+import json
+import re
+import tempfile
+from pathlib import Path
+
+from . import arithmetic, eda, priority, proposals
+
+
+def objective(m: dict, base: dict, key: str, policy: str = "area") -> tuple:
+    """Minimize a relative cost; timing feasibility is enforced separately."""
+    if policy == "balanced":
+        cost = 0.5 * m["area"] / (base["area"] or 1) + 0.3 * m[key] / (base[key] or 1)
+        return (cost, m["area"], m[key])
+    return m["area"], m[key]
+
+
+def parameter_guard(source: str, lowered: str, info: dict) -> str:
+    """Keep the original implementation for other parameter combinations.
+
+    Yosys emits an elaborated, fixed-width module. Only specialize a simple
+    ANSI header with plain numeric defaults. Verilog selects a single branch.
+    """
+    if not info["params"]:
+        return lowered
+    top = info["top"]
+    plain = eda.COMMENTS.sub(lambda m: " " * len(m[0]), source)
+    decl = re.search(rf"\bmodule\s+({re.escape(top)})\s*#\s*\([^;]+\)\s*\([^;]*\)\s*;", plain, re.S)
+    if not decl or not re.search(r"\binput\b", decl[0]):
+        raise RuntimeError("参数化回写需要 ANSI 端口和模块头参数")
+    named, cond = [], []
+    for param, bits in info["params"].items():
+        if not (eda.NAME.fullmatch(param) and re.fullmatch(r"[01]{1,256}", bits)
+                and re.search(rf"\b{re.escape(param)}\s*=", decl[0])):
+            raise RuntimeError("仅对可明确比较的数值参数启用特化")
+        named.append(f".{param}({param})")
+        cond.append(f"($bits({param}) == {len(bits)} && {param} == {len(bits)}'b{bits})")
+    pins = ", ".join(f".{n}({n})" for n in info["ports"])
+    reference, fixed = top + "_generic", top + "_mapped_rtl"
+    if reference in source or fixed in source:
+        raise RuntimeError("参数版辅助模块名冲突")
+    original = source[:decl.start(1)] + reference + source[decl.end(1):]
+    body, matches = re.subn(rf"\bmodule\s+{re.escape(top)}\s*\(", f"module {fixed}(", lowered, count=1)
+    if matches != 1:
+        raise RuntimeError("找不到重写后的顶层模块")
+    return f"""{source[decl.start():decl.end()]}
+    // Optimized elaboration. Keep the parameterized path for every other configuration.
+    generate
+      if ({" && ".join(cond)}) begin : optimized
+        {fixed} implementation({pins});
+      end else begin : original
+        {reference} #({", ".join(named)}) implementation({pins});
+      end
+    endgenerate
+endmodule
+
+{body}
+
+{original}
+"""
+
+
+def recipes(info: dict, deep: bool) -> dict[str, str]:
+    """Generate alternative technology-independent Verilog. Never change the evaluator."""
+    types = info["cells"]
+    seq = bool(info["clock"])
+    word = "proc; flatten; opt -keepdc; wreduce -keepdc; opt_share; share -aggressive; opt -full -keepdc"
+    base = "synth -top " + info["top"] + " -flatten -noabc"
+    passes = {"share": word}
+    if types.get("$mul") or types.get("$add", 0) >= 3:
+        passes["compress"] = word + "; alumacc; techmap; opt"
+    if seq and (types.get("$pmux") or types.get("$eq", 0) > 2):
+        passes["fsm_binary"] = "proc; flatten; opt; fsm -encoding binary; opt -full"
+    passes["logic"] = base + "; abc -g simple"
+    passes["aig"] = base + "; abc -g aig"
+    if deep or types.get("$mux", 0) >= 4 or types.get("$pmux"):
+        passes["fast"] = base + "; abc -fast -g simple"
+    if deep or seq:
+        passes["balance"] = base + "; abc -g simple -script +strash;balance;rewrite;refactor;balance;map"
+    if deep:
+        passes["gates"] = base + "; abc -g gates"
+        passes["word_logic"] = word + "; techmap; opt; abc -g simple"
+        if seq:
+            passes["unmap"] = base + "; dffunmap; abc -g simple"
+        if types.get("$mux", 0) >= 5:
+            passes["onehot"] = "proc; flatten; opt; pmuxtree; opt -full; techmap; opt; abc -g gates"
+    return passes
+
+
+def lower(work: Path, source: str, info: dict, recipe: str, timeout: float, original: str = "") -> str:
+    (work / "seed.v").write_text(source)
+    eda.yosys(work, "rewrite", f"""read_verilog -sv seed.v
+hierarchy -check -top {info['top']}
+{recipe}
+clean -purge
+write_verilog -noattr -noparallelcase -simple-lhs design.v
+""", timeout)
+    return parameter_guard(original or source, (work / "design.v").read_text(), info)
+
+
+def timing_recipes(info: dict) -> dict[str, str]:
+    """Different Boolean decompositions for designs that missed one hard bound."""
+    base = f"synth -top {info['top']} -flatten -noabc"
+    word = "proc; flatten; opt; memory; opt; techmap; opt"
+    result = {}
+    for tag, frontend in (("synth", base), ("word", word)):
+        for i, gates in enumerate(("cmos", "all", "cmos3", "simple,-MUX", "gates,MUX")):
+            result[f"{tag}_{i}"] = f"{frontend}; abc -g {gates}"
+        for i, gates in enumerate(("aig", "gates", "cmos", "all")):
+            result[f"{tag}_fast_{i}"] = f"{frontend}; abc -fast -g {gates}"
+        # Rebalance before and after zero-cost rewriting. No technology
+        # library or delay constraint from the evaluator is modified here.
+        for i, script in enumerate(("balance;rewrite;refactor;rewrite;balance",
+                                    "dc2;dch;map", "balance;rewrite;balance;rewrite;map")):
+            flow = script if script.endswith(";map") else script + ";map"
+            result[f"{tag}_tree_{i}"] = frontend + "; abc -g all -script +strash;" + flow
+    return result
+
+
+def shift_plans(source: str, info: dict) -> list[tuple[str, str]]:
+    """Explore reordered constant stages for unsigned variable shifts."""
+    if info["params"] or info["hierarchical"]:
+        return []
+    match = re.search(r"\bassign\s+(\w+)\s*=\s*(\w+)\s*(>>|<<)\s*(\w+)\s*;", source)
+    if not match:
+        return []
+    y, operand, op, ctrl = match.groups()
+    ports = info["ports"]
+    if any(n not in ports or ports[n].get("signed") or ports[n].get("upto")
+           or ports[n].get("offset") for n in (y, operand, ctrl)):
+        return []
+    width = len(ports[y]["bits"])
+    size = len(ports[ctrl]["bits"])
+    if len(ports[operand]["bits"]) != width or not 2 <= size <= 8:
+        return []
+    seq = list(range(size))
+    plans = []
+    for index, order in enumerate([seq[::-1], seq[1::2] + seq[::2], [1, 0] + seq[2:], seq]):
+        lines = []
+        prev = operand
+        for k, stage in enumerate(order):
+            bit = f"{ctrl}[{stage}]"
+            value = f"({prev} {op} {1<<stage})"
+            name = f"shift_stage_{k}"
+            if index >= 2 and k in (0, size - 1):
+                expr = f"({{{width}{{{bit}}}}} & {value}) | ({{{width}{{~{bit}}}}} & {prev})"
+            else:
+                expr = f"{bit} ? {value} : {prev}"
+            lines.append(f"wire [{width-1}:0] {name} = {expr};")
+            prev = name
+        lines.append(f"assign {y} = {prev};")
+        plans.append((f"shift/stages_{index}", source[:match.start()] + "\n    ".join(lines) + source[match.end():]))
+    return plans
+
+
+def explore(state: dict, opt, work: Path, lib: Path) -> tuple[list, list]:
+    """Rank speculative candidates; only the main graph may verify and accept a result."""
+    deep = opt.search == "deep"
+    minimum = state["best"][opt.metric]
+    baseline = state["baseline"][opt.metric]
+    key = "delay_ps" if opt.metric == "mapped" else "depth"
+    bound = objective(minimum, baseline, key, opt.objective)
+    seen = set(state["seen"])
+    seen.update(r.get("rtl_digest") for r in state["survey"])
+    gold = (work / "baseline/gold.v").read_text()
+    seed = state["best_rtl"]
+    records, ranked = [], []
+    info = state["best_info"]
+    queue = priority.plans(seed, info) + arithmetic.plans(seed, info) + shift_plans(seed, info)
+    if not state["public_experts"]:
+        queue += [(n, s) for n, s in proposals.local_plans(seed, info, None, False) if s]
+    # Cap source-level operators separately so the synthesis recipes always get a turn.
+    queue = queue[:18 if deep else 9]
+    transformations = recipes(info, deep)
+    queue += [("yosys/" + tag, seed) for tag in transformations]
+    if state["refining"]:
+        parent = state["history"][-1]
+        seed = (work / parent["id"] / "gate.v").read_text()
+        queue = [(parent["id"] + "/" + tag, seed) for tag in ("logic", "balance", "gates", "word_logic")]
+    # Re-map promising word-level variants, including near misses. A failed
+    # proposal is never a reference for equivalence or for the timing limit.
+    seeds = []
+    if deep and not state["refining"]:
+        for t in state["history"]:
+            if t["id"] == state["winner"] or "metrics" not in t or not t["source"].startswith(("expert/", "llm/")):
+                continue
+            m = t["metrics"][opt.metric]
+            if m["area"] < minimum["area"] and m[key] <= 1.1 * state["limit"]:
+                seeds.append((objective(m, baseline, key, opt.objective), t["source"],
+                              (work / t["id"] / "gate.v").read_text()))
+    def probe(label, text, recipe=None):
+        entry = {"source": label}
+        try:
+            with tempfile.TemporaryDirectory(prefix="rtl-probe-") as tmp:
+                path = Path(tmp)
+                if recipe:
+                    text = lower(path, text, info, recipe, min(opt.tool_timeout, 12), gold)
+                digest = proposals.rtl_digest(text)
+                if digest in seen:
+                    return
+                seen.add(digest)
+                (path / "gate.v").write_text(text)
+                gate = eda.inspect(path, "gate.v", info["top"], min(opt.tool_timeout, 12))
+                eda.check_interface(state["info"], gate)
+                m = eda.measure(path, "gate.v", gate, lib, min(opt.tool_timeout, 15),
+                                opt.driver, opt.load, mapped_only=opt.metric == "mapped")[opt.metric]
+                entry.update(metrics=m, rtl_digest=digest)
+                score = objective(m, baseline, key, opt.objective)
+                feasible = m[key] <= state["limit"] and (opt.max_depth is None or m["depth"] <= opt.max_depth)
+                entry["timing_met"] = feasible
+                if deep and not recipe and m["area"] <= minimum["area"] * 1.03 and m[key] <= 1.12 * state["limit"]:
+                    seeds.append((score, label, text))
+                if feasible and m["area"] < baseline["area"] and score < bound:
+                    ranked.append((score, label, text, entry))
+        except (OSError, ValueError, RuntimeError) as exc:
+            entry["error"] = str(exc)[-200:]
+        records.append(entry)
+    for label, text in queue:
+        probe(label, text, transformations.get(label.split("/", 1)[1]) if label.startswith(("yosys/", "try_")) else None)
+    for _, parent, text in sorted(seeds)[:2]:
+        for tag in ("logic", "gates", "balance"):
+            probe(parent + "+" + tag, text, transformations[tag])
+    if deep and not state["refining"] and not ranked and state["winner"] == "baseline":
+        # No feasible candidate. Focus a second pass on the tradeoff between
+        # delay and area. Stop after two feasible choices to bound runtime.
+        for tag, recipe in timing_recipes(info).items():
+            probe("timing/" + tag, seed, recipe)
+            if len(ranked) >= 2:
+                break
+    chosen = []
+    for _, label, text, entry in sorted(ranked, key=lambda row: row[0])[:5 if deep else 3]:
+        entry["shortlisted"] = True
+        chosen.append((label, text))
+    (work / "survey.json").write_text(json.dumps(records, ensure_ascii=False, indent=2))
+    return chosen, records

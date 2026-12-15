@@ -1,0 +1,82 @@
+{
+  "top": "issue_selector",
+  "source": "rtl.v",
+  "sha256": "922ccae8af1414b473beae1f999ea13205678b9172e3901878492f6b50d9ac5b",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "timing_limit": {
+    "delay_ps": 412.3
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "baseline",
+  "improved": false,
+  "trace": "runs/1797255334451849732",
+  "baseline": {
+    "course": {
+      "area": 107.464,
+      "depth": 9
+    },
+    "mapped": {
+      "area": 119.966,
+      "depth": 11,
+      "delay_ps": 412.3
+    },
+    "demo_raw": {
+      "area": 107.464,
+      "depth": 9
+    }
+  },
+  "final": {
+    "course": {
+      "area": 107.464,
+      "depth": 9
+    },
+    "mapped": {
+      "area": 119.966,
+      "depth": 11,
+      "delay_ps": 412.3
+    },
+    "demo_raw": {
+      "area": 107.464,
+      "depth": 9
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "yosys/share",
+      "rtl": "",
+      "rtl_digest": "b30418be41bad4ad7306eb829cfda685758d857f4e7cf1543eb188da3ed1de21",
+      "simulation": "边界与随机 4096 组，3883 个采样时刻",
+      "formal": "组合 SAT",
+      "metrics": {
+        "course": {
+          "area": 107.464,
+          "depth": 9
+        },
+        "mapped": {
+          "area": 119.966,
+          "depth": 11,
+          "delay_ps": 412.3
+        },
+        "demo_raw": {
+          "area": 107.464,
+          "depth": 9
+        }
+      },
+      "verdict": "淘汰",
+      "reason": "面积没有严格下降，尝试复用互斥数据通路或消除冗余状态",
+      "seconds": 1.202
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 4.018
+}

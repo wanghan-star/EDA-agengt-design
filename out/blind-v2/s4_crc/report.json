@@ -1,0 +1,190 @@
+{
+  "top": "checksum_stream",
+  "source": "rtl.v",
+  "sha256": "014138666ba2b734881d1dccff89fe7255992094a426b33fc769e38b42b3fe55",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "mode": "offline",
+  "measure": "mapped",
+  "load_ff": 5.0,
+  "driver": "BUF_X1",
+  "objective": "balanced",
+  "search": "deep",
+  "public_experts": false,
+  "design": {
+    "clock": "sample_edge",
+    "edge": "posedge",
+    "resets": {
+      "rst": 1
+    },
+    "features": [
+      "mux[16] x 26",
+      "adff[16] x 1",
+      "xor[1] x 8"
+    ],
+    "critical_path": {
+      "stages": 8,
+      "max_fanout": 5,
+      "gates": {
+        "INV": 1,
+        "NOR3": 1,
+        "XNOR2": 1,
+        "AOI21": 1,
+        "OAI21": 1,
+        "XOR2": 1
+      }
+    },
+    "initial": {
+      "rst": 1
+    }
+  },
+  "survey": [
+    {
+      "source": "yosys/share",
+      "metrics": {
+        "area": 190.722,
+        "depth": 5,
+        "delay_ps": 211.01
+      },
+      "rtl_digest": "415e849aeba37ff18bcf7c5ceb1be8b8c4948a1a4ffb89af7f05f4e733ab416c",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/logic",
+      "metrics": {
+        "area": 187.53,
+        "depth": 5,
+        "delay_ps": 208.67
+      },
+      "rtl_digest": "ab87e8ef38f806c4c91988e4d2ac0e477e3201aaae27c5e7c924bce027b19288",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/aig",
+      "metrics": {
+        "area": 192.85,
+        "depth": 4,
+        "delay_ps": 208.67
+      },
+      "rtl_digest": "5a3fd4cd0342eec4381dc8f3f4488251cf57f3b7c2df335d060c3135645aa8f7",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/fast",
+      "metrics": {
+        "area": 190.722,
+        "depth": 5,
+        "delay_ps": 225.77
+      },
+      "rtl_digest": "8d3fb7a5837e55a792c2e7f8c1899b4a1f9c0626bcf370bb70ef2d937fea91a6",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/balance",
+      "metrics": {
+        "area": 189.658,
+        "depth": 6,
+        "delay_ps": 227.93
+      },
+      "rtl_digest": "d2472c30e452d255fa5357b6cb6a83e57e0713b64c87eea264b3d113ae7ba9ef",
+      "timing_met": true,
+      "shortlisted": true
+    },
+    {
+      "source": "yosys/gates",
+      "metrics": {
+        "area": 192.85,
+        "depth": 4,
+        "delay_ps": 223.87
+      },
+      "rtl_digest": "f6362adfe3d8b2a816c845b8defe5269743587bd7159416be085ace86c625289",
+      "timing_met": true
+    },
+    {
+      "source": "yosys/unmap",
+      "metrics": {
+        "area": 185.668,
+        "depth": 6,
+        "delay_ps": 238.31
+      },
+      "rtl_digest": "a926a3ce054fb1b0811daf0495d7bf4378505082641b79c44eae3b9d3ef6a16c",
+      "timing_met": true,
+      "shortlisted": true
+    }
+  ],
+  "steps": 8,
+  "induct": false,
+  "timing_limit": {
+    "delay_ps": 337.64
+  },
+  "max_depth": null,
+  "timing_met": true,
+  "winner": "try_01",
+  "improved": true,
+  "trace": "runs/1797292972776051670",
+  "baseline": {
+    "course": {
+      "area": 67.83,
+      "depth": 50
+    },
+    "mapped": {
+      "area": 201.628,
+      "depth": 8,
+      "delay_ps": 337.64
+    },
+    "demo_raw": {
+      "area": 67.83,
+      "depth": 50
+    }
+  },
+  "final": {
+    "course": {
+      "area": 52.136,
+      "depth": 42
+    },
+    "mapped": {
+      "area": 187.53,
+      "depth": 5,
+      "delay_ps": 208.67
+    },
+    "demo_raw": {
+      "area": 52.136,
+      "depth": 35
+    }
+  },
+  "trials": [
+    {
+      "id": "try_01",
+      "source": "yosys/logic",
+      "rtl_digest": "ab87e8ef38f806c4c91988e4d2ac0e477e3201aaae27c5e7c924bce027b19288",
+      "simulation": "边界与随机 1536 周期，3073 个采样时刻",
+      "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较",
+      "metrics": {
+        "course": {
+          "area": 52.136,
+          "depth": 42
+        },
+        "mapped": {
+          "area": 187.53,
+          "depth": 5,
+          "delay_ps": 208.67
+        },
+        "demo_raw": {
+          "area": 52.136,
+          "depth": 35
+        }
+      },
+      "verdict": "采纳",
+      "reason": "验证与时序通过，更新最优解",
+      "seconds": 3.88
+    }
+  ],
+  "stop": "本地方案已评完",
+  "api_error": "",
+  "tokens": 0,
+  "cache_hits": 0,
+  "seconds": 16.437
+}
