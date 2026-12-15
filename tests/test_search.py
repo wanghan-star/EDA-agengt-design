@@ -9,6 +9,7 @@ from unittest.mock import patch
 from rtl_agent import eda, priority, proposals, search
 from rtl_agent.graph import Options, assess, optimize
 from rtl_agent.sim import simulate
+from rtl_agent.__main__ import course_checks
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "tech/NangateOpenCellLibrary_typical.lib"
@@ -24,15 +25,24 @@ class SearchTests(unittest.TestCase):
         for bad in (m(40, 201), m(100, 10)):
             self.assertFalse(assess(bad, best, baseline, 200, "mapped", objective="balanced")[0])
 
-    def test_content_match_independent_of_location(self):
+    def test_fixtures_only_apply_to_bundled_inputs(self):
         for i in range(1, 9):
-            rtl = (ROOT / f"case/case{i}/rtl.v").read_text()
-            self.assertEqual(proposals.public_case(rtl), f"case{i}")
-        with tempfile.TemporaryDirectory() as tmp, patch.object(proposals, "ROOT", Path(tmp)):
-            fake = Path(tmp) / "case/case1/rtl.v"
-            fake.parent.mkdir(parents=True)
-            fake.write_text("module new_design; endmodule")
-            self.assertIsNone(proposals.public_case(fake.read_text()))
+            path = ROOT / f"case/case{i}/rtl.v"
+            tb, init = course_checks(path)
+            self.assertEqual(tb, ROOT / f"case/tb/case{i}_tb.v")
+            self.assertEqual(init, {"EN": 1} if i == 6 else {})
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "case6/rtl.v"
+            copy.parent.mkdir()
+            shutil.copyfile(ROOT / "case/case6/rtl.v", copy)
+            self.assertEqual(course_checks(copy), (None, {}))
+
+    def test_strategy_uses_structure_and_feedback(self):
+        info = {"clock": "clk", "top": "generic", "ports": {}, "cells": {"$mul": 2}}
+        self.assertEqual(proposals.skill_names(info, []), ["seq", "arithmetic"])
+        history = [{"verdict": "淘汰", "reason": "时序超限"}]
+        self.assertIn("feedback", proposals.skill_names(info, history))
+        self.assertIn("关键路径", proposals.strategy(info, history, 1))
 
     def test_prompt_uses_structure_and_path(self):
         info = dict(top="uart", ports={"grant_out": {}}, clock="osc", cells={"$pmux": 1},
@@ -87,6 +97,27 @@ class IntegrationTests(unittest.TestCase):
         subprocess.run(["iverilog", "-g2012", "-s", "tb", "-o", "test", "tb.v", "gate.v"],
                        cwd=self.d, check=True, timeout=10)
         subprocess.run(["vvp", "-N", "test"], cwd=self.d, check=True, timeout=10)
+
+    def test_infer_shift_from_hierarchical_mux_wiring(self):
+        import json
+        src = """module stage(input [4:0] x, input b, output [4:0] z);
+          assign z=b ? {x[3:0],1'b0} : x;
+        endmodule
+        module example(input [4:0] x, input [1:0] n, output [4:0] z);
+          wire [4:0] tmp;
+          stage u(x,n[0],tmp);
+          assign z=n[1] ? {tmp[2:0],2'b00} : tmp;
+        endmodule"""
+        for valid in (True, False):
+            source = src if valid else src.replace("2'b00", "2'b01")
+            (self.d / "gold.v").write_text(source)
+            info = eda.inspect(self.d, "gold.v", "example", 10)
+            mod = json.loads((self.d / "design.json").read_text())["modules"]["example"]
+            candidates = search.shift_plans(source, info, mod)
+            self.assertEqual(bool(candidates), valid)
+            if valid:
+                (self.d / "gate.v").write_text(candidates[-1][1])
+                self.assertIn("SAT", eda.formal(self.d, info, 4, 10))
 
     def test_unusual_clock_and_reset(self):
         src = """module sink(input pulse, wipe_b, d, output reg y);

@@ -1,0 +1,82 @@
+{
+  "case1": {
+    "top": "barrel_shifter",
+    "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 207.65
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 3408,
+    "seconds": 32.545,
+    "original": {
+      "area": 45.486,
+      "depth": 5,
+      "delay_ps": 207.65
+    },
+    "final": {
+      "area": 43.358,
+      "depth": 5,
+      "delay_ps": 204.17
+    },
+    "source": "shift/alternating_2",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "shift/alternating_2",
+        "verdict": "采纳",
+        "rtl_digest": "a687aa2f95501e18b209d589532d3f8bcaa761c052ce988e4d44307abfedd25e",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "comb",
+          "feedback"
+        ],
+        "prompt_sha256": "c7eaaa4bbe0d149a5f988229c6633ca1f8b712c36fb61315e6df4a2b673d1d51",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1254,
+          "output_tokens": 541,
+          "finish": "stop"
+        },
+        "rtl_digest": "9ab2a46a395197bce5357b94c4d89ad84e44cab5102c7cc3c215f037a58fdb1d",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "comb",
+          "feedback"
+        ],
+        "prompt_sha256": "32f4f7eaf3de02001d753ddf2d4ed9661260fead93d0b60dc9c0dd871aa9c02b",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1323,
+          "output_tokens": 290,
+          "finish": "stop"
+        },
+        "rtl_digest": "5c5bd6a4a8d729979bb24ae27b447b7d5cadde2385341f70a9fa24112b54990d",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT"
+      }
+    ],
+    "surveyed": 31
+  }
+}

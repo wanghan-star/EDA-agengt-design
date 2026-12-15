@@ -1,4 +1,0 @@
-PASS f1_scale 81912
-PASS f2_span 32768
-PASS f3_fir 65536
-PASS f4_debounce 65536

@@ -1,9 +1,0 @@
-read_verilog -sv gate.v
-hierarchy -check -top rotate_arbiter
-proc
-check -assert
-write_json hierarchy.json
-flatten
-opt_clean
-check -assert
-write_json design.json

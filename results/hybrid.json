@@ -1,0 +1,618 @@
+{
+  "case1": {
+    "top": "barrel_shifter",
+    "sha256": "dbfdb5cbbbd3f15709ef5918308c5400839cedf66f3bcb97af48f9b0de986571",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 207.65
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "baseline",
+    "model_responses": 2,
+    "tokens": 5103,
+    "seconds": 19.161,
+    "original": {
+      "area": 45.486,
+      "depth": 5,
+      "delay_ps": 207.65
+    },
+    "final": {
+      "area": 45.486,
+      "depth": 5,
+      "delay_ps": 207.65
+    },
+    "source": "baseline",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "comb"
+        ],
+        "prompt_sha256": "6d3522275180f4ef009fa83170bfafc84e23725025c914bc4a224e532ea08721",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1757,
+          "output_tokens": 651,
+          "finish": "stop"
+        },
+        "rtl_digest": "1ffd470e51352e3b97fd1b94ba99426bfaebb03c9af332ddd0c4ca23fd9e4512",
+        "simulation": "预置 2000 个采样时刻，穷举 2048 组，2048 个采样时刻",
+        "formal": "组合 SAT"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "comb",
+          "feedback"
+        ],
+        "prompt_sha256": "b978669cc5070f4068d236450145d1c5b41931b7338855944cc473f5a10b0958",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2090,
+          "output_tokens": 605,
+          "finish": "stop"
+        }
+      }
+    ],
+    "surveyed": 13
+  },
+  "case2": {
+    "top": "fp_rounding",
+    "sha256": "1d42362b0d09e1fc16e12aab9dfee39583fb9af141fc363710e35c959cc16873",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 699.91
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "baseline",
+    "model_responses": 2,
+    "tokens": 5842,
+    "seconds": 18.727,
+    "original": {
+      "area": 115.71,
+      "depth": 11,
+      "delay_ps": 699.91
+    },
+    "final": {
+      "area": 115.71,
+      "depth": 11,
+      "delay_ps": 699.91
+    },
+    "source": "baseline",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/increment",
+        "verdict": "失败",
+        "rtl_digest": "6262470f9acd82769e22b313a3d6c68468306c6c4c9aa7da88cc520e368fab33"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "d5956dfedf0012bfc4eed97ef9af417ac14c2a60b836ec5a22ff687ad879bd4f",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2502,
+          "output_tokens": 587,
+          "finish": "stop"
+        },
+        "rtl_digest": "1c5cddbbc86ad1470c9d1b3047dcd187db7c519919cd6ac122e3021bfbcafe1b",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 SAT"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "cc7fd015b751e0eb36165990cf11cea7b4c4767c97f7ffb50864bf95abeab44f",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1983,
+          "output_tokens": 770,
+          "finish": "stop"
+        },
+        "rtl_digest": "8508fc95503ed37f2eac63c84d729ef8b72128a44d845c9c18075af5b6e17b18"
+      }
+    ],
+    "surveyed": 15
+  },
+  "case3": {
+    "top": "fixed_point_subtractor",
+    "sha256": "ec8a083638dbd36009fa8dea9ebcfc6e080c8bd781905576a597edb70857c7ca",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 947.8
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 7356,
+    "seconds": 52.49,
+    "original": {
+      "area": 588.392,
+      "depth": 30,
+      "delay_ps": 947.8
+    },
+    "final": {
+      "area": 494.228,
+      "depth": 25,
+      "delay_ps": 943.63
+    },
+    "source": "timing/synth_fast_3",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/synth_fast_3",
+        "verdict": "采纳",
+        "rtl_digest": "082b1394e780aafe3dbc829b1e1c08c2e110e904cb00eb53cf26871b324e4bc3",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3888 个采样时刻",
+        "formal": "组合 SAT"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "20f6c332c705a911d2b016554a8eede41a747d2df369ac8430f251081bfac939",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1954,
+          "output_tokens": 3072,
+          "finish": "length"
+        }
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "7a9831a765a51adb92df6396ce0504e3a8cdf5238d8dcf75c8323bb46f211374",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 1986,
+          "output_tokens": 344,
+          "finish": "stop"
+        },
+        "rtl_digest": "a1fa9aa66cf4621c1d1a9834fbf92ddfd81afe80c266df49c65087b5667104e7",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3888 个采样时刻"
+      }
+    ],
+    "surveyed": 20
+  },
+  "case4": {
+    "top": "div_16bit",
+    "sha256": "29234fb08eb361ace4da727583d7b5f4bed2d1a164fdff4811f3657da0a3ed84",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 2600.83
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 10486,
+    "seconds": 66.459,
+    "original": {
+      "area": 840.826,
+      "depth": 61,
+      "delay_ps": 2600.83
+    },
+    "final": {
+      "area": 829.654,
+      "depth": 59,
+      "delay_ps": 2548.23
+    },
+    "source": "timing/word_3",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/word_3",
+        "verdict": "采纳",
+        "rtl_digest": "c28d9eb2615285f45a957f58eef15038df5578e7bb60f7600a0754c7503cc829",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "08217af40a127e161664296b489c5b95ced66a3132d45b0fb8a388b30b2fb894",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2907,
+          "output_tokens": 2302,
+          "finish": "stop"
+        },
+        "rtl_digest": "0b5db3351b8809e9091e734d7a8be4a6364aed3a1e3f713329b0dbb8dcc93d35"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "comb",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "03cc65c26bc78d5671fe2036e8188398c3168146936feb5740e5701df9feeeab",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 4341,
+          "output_tokens": 936,
+          "finish": "stop"
+        },
+        "rtl_digest": "90fb50f73e617a20195ac9cc680edb0b706eae244fd386ed634f072620abf5f4",
+        "simulation": "预置 2000 个采样时刻，边界与随机 4096 组，3883 个采样时刻",
+        "formal": "组合 ABC CEC（二值 AIG）"
+      }
+    ],
+    "surveyed": 24
+  },
+  "case5": {
+    "top": "verified_accu",
+    "sha256": "67067237d33fa00128ceb7f60c3139cc1daae46d5c4af1d3e0ba140e63846fa2",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 362.57
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 6201,
+    "seconds": 21.992,
+    "original": {
+      "area": 170.24,
+      "depth": 10,
+      "delay_ps": 362.57
+    },
+    "final": {
+      "area": 168.644,
+      "depth": 8,
+      "delay_ps": 360.9
+    },
+    "source": "arith/chunk2",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/chunk2",
+        "verdict": "采纳",
+        "rtl_digest": "8966a3ddc3b40f7077f5c05c76423dad498586fcc67d73203ffe7a3077082f7b",
+        "simulation": "预置 1602 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "c24d2d597d42d3af396970828e3aa6a3836afc594f9bbd1b77f258efaa67bb0c",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2226,
+          "output_tokens": 572,
+          "finish": "stop"
+        },
+        "rtl_digest": "f89eb8f56ab402e8b50c08ce5070a5dd9e31be09e6a53ca3fcb40e864dc2e01b"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "a8a6903588d6233aabd2f408949f9ed017d26b2adae273405fb0b479b0af1ea5",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2869,
+          "output_tokens": 534,
+          "finish": "stop"
+        },
+        "rtl_digest": "356d71b94400e96987469e290d206af77257b81fec71dd08e8f11236f58761fe",
+        "simulation": "预置 1602 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较"
+      }
+    ],
+    "surveyed": 18
+  },
+  "case6": {
+    "top": "LIFObuffer",
+    "sha256": "5ee34c8a8e29aa89ced8dba30da4a48974bf25f6fe366e2e447ec095fe67bda9",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 208.96
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "baseline",
+    "model_responses": 2,
+    "tokens": 8687,
+    "seconds": 52.986,
+    "original": {
+      "area": 277.172,
+      "depth": 6,
+      "delay_ps": 208.96
+    },
+    "final": {
+      "area": 277.172,
+      "depth": 6,
+      "delay_ps": 208.96
+    },
+    "source": "baseline",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "timing/word_2",
+        "verdict": "失败",
+        "rtl_digest": "b2ee23c73008de80067c360665530e2eaf4a54539d981fc3a5ad53a74f71511f"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "d838ed9039b55c0473e25b03f7d570803b3adfd829df2a485f8eb129a4785370",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 3152,
+          "output_tokens": 3072,
+          "finish": "length"
+        }
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "c383f0c3559a3c83ce026b56e2d3f556e08d545534d91f156d81907ddd5e685d",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2040,
+          "output_tokens": 423,
+          "finish": "stop"
+        },
+        "rtl_digest": "0a92917fc99cc3eba691e4e905d4419a1e7402c1b460e844cce511d17a2eb122"
+      }
+    ],
+    "surveyed": 39
+  },
+  "case7": {
+    "top": "verified_adder_64bit",
+    "sha256": "78ddd3f77dac5c273a906698773f19087d4a915c0a003857137188da4c26b8cb",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 596.35
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 12296,
+    "seconds": 47.967,
+    "original": {
+      "area": 2629.676,
+      "depth": 18,
+      "delay_ps": 596.35
+    },
+    "final": {
+      "area": 2512.104,
+      "depth": 18,
+      "delay_ps": 575.8
+    },
+    "source": "yosys/aig",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "yosys/aig",
+        "verdict": "采纳",
+        "rtl_digest": "6eeaa7a4940c238d76a3583557997f4426a79048472739276f1a15d1bbfeaec5",
+        "simulation": "预置 402 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst_n=0，第 2 步起比较"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "b6d1c6d32206ccd1835f0cc3f98fe47632cdcb58ae9e0f966397fa711380bdcb",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 3199,
+          "output_tokens": 1461,
+          "finish": "stop"
+        },
+        "rtl_digest": "2b410164fdcf53cbec466f364b4594168e754e136aba888ee4d944cced8275d8"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "d4c767a0f91a108a4cfc4e9ac99f95d5747409b0b7c3c993e9431bb9f6cc146d",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 4564,
+          "output_tokens": 3072,
+          "finish": "length"
+        }
+      }
+    ],
+    "surveyed": 11
+  },
+  "case8": {
+    "top": "verified_radix2_div",
+    "sha256": "d0bb171e8b6b701ca34c40328e8ab1be03995b659726f9c98f88db00796918df",
+    "library_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+    "driver": "BUF_X1",
+    "load_ff": 5.0,
+    "timing_limit": {
+      "delay_ps": 465.38
+    },
+    "mode": "hybrid",
+    "search": "deep",
+    "objective": "balanced",
+    "steps": 8,
+    "induct": false,
+    "winner": "try_01",
+    "model_responses": 2,
+    "tokens": 7061,
+    "seconds": 39.661,
+    "original": {
+      "area": 429.59,
+      "depth": 13,
+      "delay_ps": 465.38
+    },
+    "final": {
+      "area": 422.94,
+      "depth": 12,
+      "delay_ps": 425.47
+    },
+    "source": "arith/neg_prefix+logic",
+    "trials": [
+      {
+        "id": "try_01",
+        "source": "arith/neg_prefix+logic",
+        "verdict": "采纳",
+        "rtl_digest": "36f1dcf545122bc1b8c1a93bb1172c9d58955584298b53f58e3e8e4203ba9833",
+        "simulation": "预置 885 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较"
+      },
+      {
+        "id": "try_02",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "失败",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "b4f686066a88142c1bb4b3113f0c1c063ba18aa0c76594cf23d24f0e8bd1859a",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 2342,
+          "output_tokens": 745,
+          "finish": "stop"
+        },
+        "rtl_digest": "10d6eb31d745441f2ee1a442a3d37e25473dd92c3d93957e1c03a5009bbed778"
+      },
+      {
+        "id": "try_03",
+        "source": "llm/deepseek-v4.1-flash",
+        "verdict": "淘汰",
+        "skills": [
+          "seq",
+          "arithmetic",
+          "feedback"
+        ],
+        "prompt_sha256": "60f218bb7c5037a7fe816f7d12512f65bbfa69f908f2d34ba6358f958bb64e18",
+        "usage": {
+          "model": "deepseek-v4.1-flash",
+          "input_tokens": 3168,
+          "output_tokens": 806,
+          "finish": "stop"
+        },
+        "rtl_digest": "3761dce0c682a504e8be51f05615bafbac4784f5f94aaaa208b9417430558a8b",
+        "simulation": "预置 885 个采样时刻，边界与随机 1536 周期，3073 个采样时刻",
+        "formal": "时序 BMC 8 步，初态 X，首步 rst=1，第 2 步起比较"
+      }
+    ],
+    "surveyed": 21
+  }
+}

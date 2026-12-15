@@ -20,10 +20,10 @@
 从项目根目录执行以下命令，给各版本使用不同的输出目录。
 
 ```bash
-bash run_demo.sh --batch benchmarks/blind --mode offline --no-experts --jobs 2 --outdir out/blind-new
+bash run_demo.sh --batch benchmarks/blind --mode offline --jobs 2 --outdir out/blind-new
 ```
 
-对照时先检查每例报告中的输入 SHA-256、工艺库 SHA-256、Yosys 版本、驱动、负载和延时上限。分别记录有候选的用例数、验证通过数、最终获益数、面积及延时降幅和耗时。统计平均降幅时包含保留原版的用例，这些用例按零收益计。模型参与的运行应单列调用量、缓存命中和 token。
+对照时先检查每例报告中的输入 SHA-256、工艺库 SHA-256、Yosys 版本、驱动、负载和延时上限。分别记录有候选的用例数、验证通过数、最终获益数、面积及延时降幅和耗时。统计平均降幅时包含保留原版的用例，这些用例按零收益计。模型参与的运行应单列调用量和 token。
 
 旧版的离线对照使用 2 个并发任务、默认参数、Nangate45、BUF_X1 和 5 fF。8 个输入均完成基线映射，其中 5 个产生候选，共 6 个候选，最终全部保留原版。独立自比测试确认所有输入可以运行仿真激励。自比只说明测试平台可运行，不能证明任何优化候选正确。
 

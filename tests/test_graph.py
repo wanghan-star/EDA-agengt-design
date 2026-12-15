@@ -17,7 +17,7 @@ LIB = ROOT / "tech/NangateOpenCellLibrary_typical.lib"
 
 def reply(text):
     return dict(text=text, model="local_test", input_tokens=10, output_tokens=30,
-                finish="stop", cached=False)
+                finish="stop")
 
 
 class PolicyTests(unittest.TestCase):
@@ -38,22 +38,20 @@ class PolicyTests(unittest.TestCase):
     @patch.dict(os.environ, {"DEEPSEEK_API_KEY": "test-secret", "DEEPSEEK_MODEL": "test",
                              "DEEPSEEK_BASE_URL": "http://localhost:8888/v1"})
     @patch("rtl_agent.proposals.requests.post")
-    def test_cache_and_http_errors(self, post, _):
+    def test_identical_requests_are_generated_live(self, post, _):
         post.return_value = Mock(status_code=200)
         post.return_value.json.return_value = dict(
             choices=[dict(message={"content": RTL}, finish_reason="stop")],
             usage={"prompt_tokens": 3, "completion_tokens": 5})
-        with tempfile.TemporaryDirectory() as d:
-            client = DeepSeek(Path(d), 20)
-            self.assertEqual(client.generate([], 50)["input_tokens"], 3)
-            cached = client.generate([], 50)
-            self.assertTrue(cached["cached"])
-            self.assertEqual(cached["output_tokens"], 0)
-            self.assertEqual(post.call_count, 1)
-            self.assertNotIn("test-secret", next(Path(d).glob("*.json")).read_text())
-            post.return_value.status_code = 401
-            with self.assertRaisesRegex(ProviderError, "HTTP 401"):
-                client.generate([], 51)
+        client = DeepSeek(20)
+        for _ in range(2):
+            result = client.generate([], 50)
+            self.assertEqual(result["input_tokens"], 3)
+            self.assertEqual(result["output_tokens"], 5)
+        self.assertEqual(post.call_count, 2)
+        post.return_value.status_code = 401
+        with self.assertRaisesRegex(ProviderError, "HTTP 401"):
+            client.generate([], 51)
 
 
 @unittest.skipUnless(LIB.exists(), "run setup.sh first")
@@ -95,7 +93,6 @@ class AgentTests(unittest.TestCase):
     def test_non_public_design(self):
         self.opt.mode = "offline"
         self.opt.source = ROOT / "examples/unseen/rtl.v"
-        self.opt.experts = False
         self.opt.max_delay = 600.0
         result = optimize(self.opt)
         self.assertTrue(result["improved"])

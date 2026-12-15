@@ -44,19 +44,20 @@ def write_case(opt, state: dict, work: Path) -> dict:
                   sha256=hashlib.sha256((work / "baseline/gold.v").read_bytes()).hexdigest(),
                   yosys=version, library_sha256=hashlib.sha256((work / "library.lib").read_bytes()).hexdigest(),
                   mode=opt.mode, measure=opt.metric, load_ff=opt.load, driver=opt.driver,
-                  objective=opt.objective, search=opt.search, public_experts=state["public_experts"],
-                  design=features, survey=survey, steps=opt.steps, induct=opt.induct,
+                  objective=opt.objective, search=opt.search,
+                  design=features, preset_tb=opt.tb.name if opt.tb else None,
+                  survey=survey, steps=opt.steps, induct=opt.induct,
                   timing_limit={key: state["limit"]}, max_depth=opt.max_depth, timing_met=timing_ok,
                   winner=state["winner"], improved=state["winner"] != "baseline", trace=trace,
                   baseline=old, final=new, trials=history, stop=state["stop"], api_error=state["api_error"],
                   tokens=sum(tokens) if None not in tokens and not state["api_error"] else None,
-                  cache_hits=sum(u["cached"] for u in usage), seconds=round(time.monotonic()-state["start"], 3))
+                  model_responses=len(usage), seconds=round(time.monotonic()-state["start"], 3))
     conclusion = "采纳优化" if result["improved"] else "保留原 RTL"
     if not timing_ok:
         conclusion += "，未达到指定时序上限"
     lines = [f"# {result['top']} 优化记录", "",
              f"**{conclusion}**　{result['winner']}　|　{opt.metric}　|　{key} ≤ {state['limit']}", "",
-             f"搜索 {opt.search}，目标 {opt.objective}。公开参考候选{'已启用' if state['public_experts'] else '关闭'}。"
+             f"模式 {opt.mode}，搜索 {opt.search}，目标 {opt.objective}。"
              f"预筛 {len(survey)} 个结构，{sum(bool(r.get('shortlisted')) for r in survey)} 个入围。", "",
              "| 测量项目 | 原始 | 最终 | 降幅 |", "|---|---:|---:|---:|"]
     for kind, label, stat in [("mapped", "标准单元面积（含触发器）", "area"),
@@ -94,10 +95,11 @@ def write_case(opt, state: dict, work: Path) -> dict:
                      f"{t.get('formal','形式检查未通过或未执行')}。")
         if t.get("strategy"):
             lines.append(f"  - 本轮策略为{t['strategy']}")
+            lines.append("  - 读取的 Skill 为 " + "、".join(t["skills"]))
     lines.extend(["", "BMC 只覆盖所列步数。所有参数按默认值展开，未证明其他参数取值。", "",
                   f"停止条件为{state['stop']}。用时 {result['seconds']} s，"
                   f"模型 token {result['tokens'] if result['tokens'] is not None else '未知'}，"
-                  f"缓存命中 {result['cache_hits']} 次。", "", version, ""])
+                  f"收到模型回复 {result['model_responses']} 次。", "", version, ""])
     (out / "optimized.v").write_text(state["best_rtl"], encoding="utf-8")
     shutil.copyfile(work / "flow.mmd", out / "flow.mmd")
     (out / "report.md").write_text("\n".join(lines), encoding="utf-8")

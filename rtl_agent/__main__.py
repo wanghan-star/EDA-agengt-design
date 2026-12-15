@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import re
@@ -33,19 +34,16 @@ def parse():
     inputs.add_argument("--batch", type=Path, help="目录下的 */rtl.v、*/rtl.sv 或顶层 *.v、*.sv")
     p.add_argument("--top", help="顶层模块，默认由 Yosys 自动选择")
     p.add_argument("--tb-file", type=Path, help="可信的额外仿真平台，实例名 tb.dut")
-    p.add_argument("--candidate", type=Path, action="append", default=[], help="优先评估指定 RTL，可重复")
     p.add_argument("--outdir", type=Path)
     p.add_argument("--mode", choices=("offline", "hybrid", "deepseek"), default="offline",
                    help="离线、本地与模型联合、仅模型生成。默认不发出网络请求")
-    p.add_argument("--no-experts", action="store_true", help="关闭公开案例参考候选，保留通用重写")
     p.add_argument("--search", choices=("fast", "auto", "deep"), default="auto",
-                   help="fast 用轻量改写，auto 对新电路预筛，deep 对所有设计扩大结构搜索")
+                   help="fast 用轻量改写，auto 生成通用候选并预筛，deep 扩大结构搜索")
     p.add_argument("--objective", choices=("area", "balanced"), default="area",
                    help="时序满足且面积下降后，优先面积或按 5:3 权衡面积和延时")
     p.add_argument("--rounds", type=int, default=3, help="每个设计的最大模型轮次")
     p.add_argument("--patience", type=int, default=2, help="连续未改善的模型轮次上限")
     p.add_argument("--max-tokens", type=int, default=4096, help="单轮模型输出上限")
-    p.add_argument("--no-cache", action="store_true", help="禁用模型回复缓存")
     p.add_argument("--jobs", type=int, default=1, help="并发用例数")
     p.add_argument("--tool-timeout", type=nonnegative, default=45, help="单个 EDA 进程超时秒数")
     p.add_argument("--model-timeout", type=nonnegative, default=120)
@@ -68,9 +66,21 @@ def parse():
         p.error("--max-delay-ps 仅适用于 mapped")
     if any(not re.fullmatch(r"[A-Za-z_]\w*=[01]", s) for s in args.init):
         p.error("--init 需要 NAME=0 或 NAME=1")
-    if (args.all or args.batch) and (args.top or args.candidate or args.tb_file or args.init):
-        p.error("指定顶层、候选、首步约束或仿真平台时请使用 --baseline")
+    if (args.all or args.batch) and (args.top or args.tb_file or args.init):
+        p.error("指定顶层、首步约束或仿真平台时请使用 --baseline")
     return p, args
+
+
+def course_checks(path: Path) -> tuple[Path | None, dict]:
+    """Resolve additional verification inputs only inside the bundled course directory."""
+    path = path.resolve()
+    if path.parent.parent != (ROOT / "case").resolve() or path.name != "rtl.v":
+        return None, {}
+    fixtures = ROOT / "case/tb"
+    tb = fixtures / f"{path.parent.name}_tb.v"
+    initial = fixtures / f"{path.parent.name}_init.json"
+    return (tb if tb.is_file() else None,
+            json.loads(initial.read_text(encoding="utf-8")) if initial.is_file() else {})
 
 
 def main() -> int:
@@ -103,16 +113,16 @@ def main() -> int:
     def run(item):
         name, path = item
         dest = out / name if batch else out
-        opt = Options(source=path, out=dest, lib=lib, top=args.top, tb=args.tb_file,
+        tb, initial = course_checks(path)
+        initial.update({s[:-2]: int(s[-1]) for s in args.init})
+        opt = Options(source=path, out=dest, lib=lib, top=args.top, tb=args.tb_file or tb,
                       search=args.search, objective=args.objective,
                       mode=args.mode, metric=args.metric, max_delay=args.max_delay_ps,
                       max_depth=args.max_depth, driver=args.driver, load=args.load_ff,
                       tool_timeout=args.tool_timeout, model_timeout=args.model_timeout,
                       steps=args.steps, induct=args.induct,
-                      initial={s[:-2]: int(s[-1]) for s in args.init},
-                      rounds=args.rounds, patience=args.patience, max_tokens=args.max_tokens,
-                      candidates=tuple(args.candidate), experts=not args.no_experts,
-                      cache=None if args.no_cache else ROOT / "out/.cache")
+                      initial=initial,
+                      rounds=args.rounds, patience=args.patience, max_tokens=args.max_tokens)
         try:
             result = optimize(opt)
         except (OSError, RuntimeError, ValueError) as exc:

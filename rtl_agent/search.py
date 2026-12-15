@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from itertools import permutations
 import re
 import tempfile
 from pathlib import Path
@@ -119,15 +120,77 @@ def timing_recipes(info: dict) -> dict[str, str]:
     return result
 
 
-def shift_plans(source: str, info: dict) -> list[tuple[str, str]]:
-    """Explore reordered constant stages for unsigned variable shifts."""
-    if info["params"] or info["hierarchical"]:
+def mux_shift(module: dict) -> tuple[str, str, str, str] | None:
+    """Prove a structural mux network routes every word exactly like a logical shift.
+
+    Each select assignment leaves a wiring problem. Compare bit identities, so
+    the check covers every possible data word without enumerating its values.
+    """
+    ports = module["ports"]
+    inputs = [n for n, v in ports.items() if v["direction"] == "input"]
+    outputs = [n for n, v in ports.items() if v["direction"] == "output"]
+    if len(inputs) != 2 or len(outputs) != 1:
+        return None
+    y = outputs[0]
+    dest = ports[y]["bits"]
+    links = {}
+    for cell in module["cells"].values():
+        if cell["type"] == "$scopeinfo":
+            continue
+        if cell["type"] != "$mux":
+            return None
+        pins = cell["connections"]
+        for target, a, b in zip(pins["Y"], pins["A"], pins["B"]):
+            links[target] = (pins["S"][0], a, b)
+    for operand, ctrl in permutations(inputs):
+        data, selects = ports[operand]["bits"], ports[ctrl]["bits"]
+        if len(data) != len(dest) or len(data) > 256 or not 2 <= len(selects) <= 8:
+            continue
+        if any(sel not in selects for sel, _, _ in links.values()):
+            continue
+        directions = {">>": 1, "<<": -1}
+        for value in range(1 << len(selects)):
+            choice = {bit: (value >> index) & 1 for index, bit in enumerate(selects)}
+            routed = []
+            for bit in dest:
+                visited = set()
+                while bit in links:
+                    if bit in visited:
+                        return None
+                    visited.add(bit)
+                    sel, a, b = links[bit]
+                    bit = b if choice[sel] else a
+                routed.append(bit)
+            for op, sign in list(directions.items()):
+                indices = range(sign * value, sign * value + len(data))
+                if any(bit != (data[i] if 0 <= i < len(data) else "0") for i, bit in zip(indices, routed)):
+                    del directions[op]
+            if not directions:
+                break
+        if len(directions) == 1:
+            return y, operand, next(iter(directions)), ctrl
+    return None
+
+
+def shift_plans(source: str, info: dict, module: dict | None = None) -> list[tuple[str, str]]:
+    """Explore stage orders for unsigned shifts inferred from RTL or wiring."""
+    if info["params"] or info["clock"]:
         return []
-    match = re.search(r"\bassign\s+(\w+)\s*=\s*(\w+)\s*(>>|<<)\s*(\w+)\s*;", source)
-    if not match:
-        return []
-    y, operand, op, ctrl = match.groups()
     ports = info["ports"]
+    match = re.search(r"\bassign\s+(\w+)\s*=\s*(\w+)\s*(>>|<<)\s*(\w+)\s*;", source)
+    if match and not info["hierarchical"]:
+        y, operand, op, ctrl = match.groups()
+        prefix, suffix = source[:match.start()], source[match.end():]
+    else:
+        routing = mux_shift(module) if module else None
+        if not routing:
+            return []
+        y, operand, op, ctrl = routing
+        declarations = []
+        for name, port in ports.items():
+            declarations.append(f"{port['direction']} wire [{len(port['bits'])-1}:0] {name}")
+        prefix = f"module {info['top']}(" + ", ".join(declarations) + ");\n    "
+        suffix = "\nendmodule\n"
     if any(n not in ports or ports[n].get("signed") or ports[n].get("upto")
            or ports[n].get("offset") for n in (y, operand, ctrl)):
         return []
@@ -135,23 +198,26 @@ def shift_plans(source: str, info: dict) -> list[tuple[str, str]]:
     size = len(ports[ctrl]["bits"])
     if len(ports[operand]["bits"]) != width or not 2 <= size <= 8:
         return []
-    seq = list(range(size))
+    seq = tuple(range(size))
     plans = []
-    for index, order in enumerate([seq[::-1], seq[1::2] + seq[::2], [1, 0] + seq[2:], seq]):
-        lines = []
-        prev = operand
-        for k, stage in enumerate(order):
-            bit = f"{ctrl}[{stage}]"
-            value = f"({prev} {op} {1<<stage})"
-            name = f"shift_stage_{k}"
-            if index >= 2 and k in (0, size - 1):
-                expr = f"({{{width}{{{bit}}}}} & {value}) | ({{{width}{{~{bit}}}}} & {prev})"
-            else:
-                expr = f"{bit} ? {value} : {prev}"
-            lines.append(f"wire [{width-1}:0] {name} = {expr};")
-            prev = name
-        lines.append(f"assign {y} = {prev};")
-        plans.append((f"shift/stages_{index}", source[:match.start()] + "\n    ".join(lines) + source[match.end():]))
+    # Bound the factorial search for wide control buses.
+    orders = list(permutations(seq)) if size <= 3 else [seq, seq[::-1], seq[::2]+seq[1::2], seq[1::2]+seq[::2]]
+    for index, order in enumerate(orders):
+        for style in ("mux", "mask", "alternating"):
+            lines = []
+            prev = operand
+            for k, stage in enumerate(order):
+                bit = f"{ctrl}[{stage}]"
+                value = f"({prev} {op} {1<<stage})"
+                name = f"shift_stage_{k}"
+                if style == "mask" or (style == "alternating" and k % 2 == 0):
+                    expr = f"({{{width}{{{bit}}}}} & {value}) | ({{{width}{{~{bit}}}}} & {prev})"
+                else:
+                    expr = f"{bit} ? {value} : {prev}"
+                lines.append(f"wire [{width-1}:0] {name} = {expr};")
+                prev = name
+            lines.append(f"assign {y} = {prev};")
+            plans.append((f"shift/{style}_{index}", prefix + "\n    ".join(lines) + suffix))
     return plans
 
 
@@ -168,9 +234,12 @@ def explore(state: dict, opt, work: Path, lib: Path) -> tuple[list, list]:
     seed = state["best_rtl"]
     records, ranked = [], []
     info = state["best_info"]
-    queue = priority.plans(seed, info) + arithmetic.plans(seed, info) + shift_plans(seed, info)
-    if not state["public_experts"]:
-        queue += [(n, s) for n, s in proposals.local_plans(seed, info, None, False) if s]
+    module = None
+    if not state["refining"] and not info["clock"] and set(info["cells"]) - {"$scopeinfo"} == {"$mux"}:
+        design = json.loads((work / "baseline/design.json").read_text())
+        module = design["modules"][info["top"]]
+    queue = priority.plans(seed, info) + arithmetic.plans(seed, info) + shift_plans(seed, info, module)
+    queue += [(name, rtl) for name, rtl in proposals.local_plans(seed, info) if rtl]
     # Cap source-level operators separately so the synthesis recipes always get a turn.
     queue = queue[:18 if deep else 9]
     transformations = recipes(info, deep)
@@ -182,14 +251,7 @@ def explore(state: dict, opt, work: Path, lib: Path) -> tuple[list, list]:
     # Re-map promising word-level variants, including near misses. A failed
     # proposal is never a reference for equivalence or for the timing limit.
     seeds = []
-    if deep and not state["refining"]:
-        for t in state["history"]:
-            if t["id"] == state["winner"] or "metrics" not in t or not t["source"].startswith(("expert/", "llm/")):
-                continue
-            m = t["metrics"][opt.metric]
-            if m["area"] < minimum["area"] and m[key] <= 1.1 * state["limit"]:
-                seeds.append((objective(m, baseline, key, opt.objective), t["source"],
-                              (work / t["id"] / "gate.v").read_text()))
+
     def probe(label, text, recipe=None):
         entry = {"source": label}
         try:

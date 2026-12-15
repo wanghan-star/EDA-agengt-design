@@ -37,9 +37,6 @@ class Options:
     rounds: int = 3
     max_tokens: int = 4096
     patience: int = 2
-    experts: bool = True
-    candidates: tuple[Path, ...] = ()
-    cache: Path | None = None
     search: str = "auto"
     objective: str = "area"
 
@@ -49,7 +46,6 @@ class State(TypedDict, total=False):
     baseline: dict
     best: dict
     best_info: dict
-    public_experts: bool
     explored: bool
     refining: bool
     survey: list[dict]
@@ -88,7 +84,7 @@ def build_graph(opt: Options, work: Path, source: str):
     lib = work / "library.lib"
     shutil.copyfile(opt.lib, lib)
     provider = (None if opt.mode == "offline" else
-                proposals.DeepSeek(opt.cache, opt.model_timeout))
+                proposals.DeepSeek(opt.model_timeout))
 
     def measure(folder, name, info):
         return eda.measure(folder, name, info, lib, opt.tool_timeout, opt.driver, opt.load)
@@ -99,27 +95,16 @@ def build_graph(opt: Options, work: Path, source: str):
         (folder / "gold.v").write_text(source)
         info = eda.inspect(folder, "gold.v", opt.top, opt.tool_timeout)
         scores = measure(folder, "gold.v", info)
-        public = proposals.public_case(source)
-        tb = opt.tb
-        init = opt.initial.copy()
-        if public:
-            tb = tb or proposals.ROOT / "case/tb" / f"{public}_tb.v"
-            # The public stack accepts synchronous reset only on enabled edges.
-            if public == "case6":
-                init.setdefault("EN", 1)
-        plans = [("file/" + p.name, p.read_text(encoding="utf-8-sig")) for p in opt.candidates]
         info["critical_path"] = eda.critical_path(folder)
-        expert = bool(public and opt.experts and opt.mode != "deepseek")
-        if expert or (opt.search == "fast" and opt.mode != "deepseek"):
-            plans.extend(proposals.local_plans(source, info, public, opt.experts))
+        fast = opt.search == "fast" and opt.mode != "deepseek"
+        plans = proposals.local_plans(source, info) if fast else []
         if metric == "mapped":
             limit = opt.max_delay if opt.max_delay is not None else scores[metric]["delay_ps"]
         else:
             limit = opt.max_depth if opt.max_depth is not None else scores[metric]["depth"]
         return dict(info=info, baseline=scores, best=scores, best_info=info, best_rtl=source, winner="baseline",
-                    public_experts=expert, survey=[], refining=False,
-                    explored=opt.mode == "deepseek" or opt.search == "fast" or (expert and opt.search == "auto"),
-                    limit=limit, queue=plans, tb=tb, initial=init, history=[], seen={proposals.rtl_digest(source)},
+                    survey=[], refining=False, explored=opt.mode == "deepseek" or fast,
+                    limit=limit, queue=plans, tb=opt.tb, initial=opt.initial, history=[], seen={proposals.rtl_digest(source)},
                     llm_round=0, stalled=0, api_error="")
 
     def plan(state: State):
@@ -138,7 +123,8 @@ def build_graph(opt: Options, work: Path, source: str):
         if state["stalled"] >= opt.patience:
             return {"stop": "连续多轮模型候选无改善"}
         trial.update(source="llm/" + provider.model,
-                     strategy=proposals.strategy(state["info"], state["history"], state["llm_round"]))
+                     strategy=proposals.strategy(state["info"], state["history"], state["llm_round"]),
+                     skills=proposals.skill_names(state["info"], state["history"]))
         return {"trial": trial, "llm_round": state["llm_round"] + 1}
 
     def explore(state: State):
@@ -167,6 +153,7 @@ def build_graph(opt: Options, work: Path, source: str):
                                             state["limit"], metric, state["history"],
                                             state["llm_round"] - 1, failed, opt.max_depth,
                                             state["survey"], opt.objective, state["baseline"])
+                t["prompt_sha256"] = proposals.digest(messages[0]["content"] + messages[1]["content"])
                 reply = provider.generate(messages, opt.max_tokens)
                 text = reply.pop("text")
                 t["usage"] = reply
@@ -283,5 +270,5 @@ def optimize(opt: Options) -> dict:
     with tempfile.TemporaryDirectory(prefix="rtl-opt-") as tmp:
         graph = build_graph(opt, Path(tmp), source)
         (Path(tmp) / "flow.mmd").write_text(graph.get_graph().draw_mermaid(), encoding="utf-8")
-        result = graph.invoke({"start": start}, {"recursion_limit": 120 + 40*opt.rounds + 6*len(opt.candidates)})
+        result = graph.invoke({"start": start}, {"recursion_limit": 120 + 40*opt.rounds})
         return result["report"]

@@ -1,9 +1,0 @@
-read_verilog -sv gate.v
-hierarchy -check -top barrel_shifter
-proc
-check -assert
-write_json hierarchy.json
-flatten
-opt_clean
-check -assert
-write_json design.json

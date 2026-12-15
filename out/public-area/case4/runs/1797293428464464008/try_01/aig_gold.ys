@@ -1,4 +1,0 @@
-read_verilog -sv gold.v
-synth -top div_16bit -flatten -noabc
-aigmap
-write_aiger -symbols gold.aig

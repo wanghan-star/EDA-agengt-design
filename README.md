@@ -1,134 +1,97 @@
-# RTL 优化 Agent V2
+# LangGraph RTL 优化 Agent
 
-用 Python 和 LangGraph 编排 RTL 生成、Icarus 差分仿真、Yosys 形式检查、标准单元映射与报告输出。可独立离线运行，也可让 DeepSeek 根据本地 Skill 和上一轮验证结果生成新方案。
+Agent 从输入的 Verilog 或 SystemVerilog 出发，现场生成候选。LangGraph 调度结构分析、候选生成、差分仿真、形式检查和 Yosys 映射，按实测结果决定继续改写还是保留当前实现。
 
-**建议先看 [实测对比](out/compare.md)**。公开题包含 Codex 编写的候选，另外三批自制电路全部禁用了公开候选。第一次测评未通过时序的方案、模型反例以及保留原版的用例都计入记录。课程隐藏题未公开。
+## 运行
 
-按每例原始 RTL 为基线，在 Yosys 0.52 与 Nangate45 上实测，公开 8 例均衡模式等权平均面积下降 **12.23%**，ABC 估算延时下降 **17.80%**。面积优先模式对应 **14.41%** 和 **7.32%**。独立留出组 4 例中 2 例同时改善，其余 2 例保留原版，包括一个形式检查超时的滤波器。
-
-| 目的 | 推荐选项 | 报告 |
-|---|---|---|
-| 同时重视面积和延时 | `--search deep --objective balanced` | [公开均衡结果](out/public/summary.md) |
-| 时序合格后尽量减小面积 | `--search deep --objective area` | [公开面积优先结果](out/public-area/summary.md) |
-| 检查陌生电路上的通用搜索 | `--no-experts --search deep --objective balanced` | [独立留出结果](out/final-check/summary.md) |
-
-## 在本机运行
-
-在项目目录用 PowerShell 执行。项目使用 WSL 的 Ubuntu 工具链，Python 环境位于 `~/.venvs/eda-work`。输入路径写成相对项目根目录的路径或 WSL 绝对路径。
-
-```powershell
-# 一次性安装或自检，当前电脑已经完成
-wsl.exe -d Ubuntu -- bash -lc "bash setup.sh"
-
-# 离线复现 8 个公开用例，无模型费用
-.\run.ps1 --all --jobs 3 --search deep --objective balanced --outdir out/public
-.\run.ps1 --all --jobs 3 --search deep --objective area --outdir out/public-area
-
-# 复现实验时，建议另外指定输出目录，以便与交付包的实测快照比较
-.\run.ps1 --batch benchmarks/blind --no-experts --search deep --objective balanced --jobs 2 --outdir out/blind-new
-.\run.ps1 --batch benchmarks/holdout --no-experts --search deep --objective balanced --jobs 2 --outdir out/rescue-new
-.\run.ps1 --batch benchmarks/final_check --no-experts --search deep --objective balanced --jobs 2 --outdir out/final-new
-
-# 只用 DeepSeek 和 Skill 生成候选，不读专家 RTL
-.\run.ps1 --baseline case/case1/rtl.v --mode deepseek --rounds 1 --max-tokens 1152 --outdir out/my-run
-
-# 在自建测试上联合搜索，禁用公开参考候选
-.\run.ps1 --baseline examples/unseen/rtl.v --mode hybrid --no-experts --rounds 2 --outdir out/new
-
-# 新目录中的独立用例，每个子目录有一个 rtl.v 或 rtl.sv。也支持直接放置多个独立 .v 或 .sv
-.\run.ps1 --batch my_cases --mode hybrid --no-experts --search deep --objective balanced --rounds 3 --jobs 2
-```
-
-Linux 下将 `.\run.ps1` 换成 `bash run_demo.sh`。新环境建议 Python 3.11 或更新版，实测 Python 3.14.4、LangGraph 1.3.3、Yosys 0.52。安装命令如下。
+项目在 Ubuntu 和 Windows 的 WSL Ubuntu 上运行。工具链使用 Python 3.11 以上、Yosys、ABC 和 Icarus Verilog。首次安装会创建隔离环境，下载并校验 Nangate45 Liberty 工艺库。
 
 ```bash
 sudo apt install yosys iverilog python3 python3-venv
 bash setup.sh
-bash run_demo.sh --help
-~/.venvs/eda-work/bin/python -m unittest discover -s tests -v
-python3 scripts/exhaustive_case8.py
-python3 scripts/stress_sequential.py --results out/public
-python3 scripts/check_holdout.py out/rescue
-python3 scripts/check_final.py out/final-check
-python3 scripts/compare.py
+bash run_demo.sh --baseline examples/unseen/rtl.v --search deep --objective balanced
 ```
 
-`setup.sh` 用 uv 或 venv 创建隔离环境，并按课程仓库给出的 [OpenROAD Nangate45 库](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45) 获取工艺文件并核对 SHA-256。工艺库按其原有许可使用，未打入交付包。已有库可用 `LIB_FILE` 或 `--lib` 指定。如自定义库没有 BUF_X1，需要同时传入 `--driver`。可通过 `RTL_VENV` 选择其他 Python 环境。
+Windows 在项目根目录运行。相对路径从项目根目录解析。
 
-## 接入模型
+```powershell
+wsl.exe -d Ubuntu -- bash -lc "bash setup.sh"
+.\run.ps1 --all --mode offline --search deep --objective balanced --jobs 3
+.\run.ps1 --all --mode hybrid --search deep --objective balanced --rounds 2 --max-tokens 3072 --jobs 2 --outdir out/hybrid
+.\run.ps1 --batch benchmarks/blind --search deep --objective balanced --jobs 3 --outdir out/regression
+```
 
-从交付包安装时复制 `.env.example` 为 `.env`。已有配置请保留。进程环境变量优先于文件。
+Linux 下用 `bash run_demo.sh` 替换 `.\run.ps1`。`--batch` 读取子目录的 `rtl.v` 或 `rtl.sv`，也支持同目录下各自独立的顶层文件。训练或调试时可用单例 `--baseline path/to/rtl.sv --top module_name`。
 
-| 变量 | 用途 |
+| 模式 | 生成过程 |
 |---|---|
-| `DEEPSEEK_API_KEY` | 模型平台的访问密钥，只留在本机 |
-| `DEEPSEEK_BASE_URL` | OpenAI 兼容地址，填写到 `/v1` 或平台提供的根路径，程序追加 `/chat/completions` |
-| `DEEPSEEK_MODEL` | 模型标识。课程百炼工作空间实测 `deepseek-v4.1-flash` |
+| `offline`（默认） | 按输入电路的算子、位宽和连接关系生成局部重写，结合 Yosys 通用变换搜索 |
+| `deepseek` | 每轮在线请求模型生成，读取相应 Skill，使用验证与综合反馈改进 |
+| `hybrid` | 本地搜索后，模型结合实测和失败记录进一步生成，深搜可再次优化通过功能检查的模型输出 |
 
-百炼密钥需搭配本人工作空间的 OpenAI 兼容地址。示例配置中的 DeepSeek 官方接口仅供官方密钥使用。也支持课程 Demo 的 `LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`。不向服务端发送密钥以外的配置文件、工具权限或测试平台。在线模式会发送待优化的 RTL、相关 Skill、指标和近期错误摘要，只应处理允许发送的设计。
+在线模式从项目根目录 `.env` 或环境变量读取 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL` 和 `DEEPSEEK_MODEL`。可参考 [.env.example](.env.example)，百炼使用个人工作空间的 OpenAI 兼容地址。模型将收到允许发送的设计源码、经验文档、结构摘要和必要的失败反馈。每次模型调用都发出新请求。通过 `--rounds`、`--max-tokens`、`--patience` 控制资源开销。
 
-| 模式 | 候选来源 | 适用场景 |
-|---|---|---|
-| `offline`（默认） | 已知输入的 Codex 专家候选，其他输入用本地规则和 Yosys 重写 | 无网络复现 |
-| `deepseek` | 由模型读取组合或时序 Skill 自行生成，仍运行全套验证 | 观察模型独立能力 |
-| `hybrid` | 本地方案先评，再由模型结合当前最佳继续改进 | 实际搜索与新用例 |
-
-`--no-experts` 禁用专家候选。公开用例依据固定的源码 SHA-256 匹配，忽略首尾空白与行尾差异。同名文件被替换也不会触发原有候选或测试台。匹配的公开原件仍运行预置测试和独立测试。指定 `--candidate local.v` 可加入独立的人工候选。`--tb-file` 指定可信的 Icarus 测试平台，需要 `tb.dut` 实例，可使用课程的 `__SEED__` 和 `__VCD__` 占位符。
-
-## 选择搜索强度
-
-- `fast` 运行轻量规则或公开参考候选。`auto` 为默认值，对陌生电路再按结构生成候选并预筛。`deep` 还对参考候选、接近约束的结构与模型输出尝试二次优化。若本地尚无获益方案，额外尝试最多 24 种通用逻辑分解和映射组合，找到两个可行候选后结束额外预筛。深搜会显著增加运行时间。
-- 默认 `area` 先满足延时上限并严格缩小面积，再最小化面积，同面积选择延时较小者。`balanced` 在相同硬约束下最小化 `0.5 × 面积比 + 0.3 × 延时比`，分母为各自原始 RTL 测量值。这是便于选优的近似目标，实际排名取决于其他参赛方案、token 和用时。
-- `deepseek` 模式跳过本地自动生成与预筛，以便单独考察模型。`hybrid` 在本地搜索后才调用模型。模型失败或未进一步改善时保留已验证的本地结果。
-
-## LangGraph 控制流
-
-[图的实现](rtl_agent/graph.py) 使用 StateGraph、条件边和共享状态。每次运行都从编译后的图导出 `flow.mmd`。
+## Agent 如何决策
 
 ```mermaid
 flowchart LR
-  A[基线与电路分析] --> B{选择下一方案}
-  B --> H[结构搜索与映射预筛]
-  H --> B
-  B --> C[生成 RTL]
-  C --> D[接口、仿真与形式检查]
-  D -->|通过| E[综合和时序评估]
-  D -->|失败| F[记录反例和更新最优解]
-  C -->|重复或异常| F
-  E --> F
-  F --> B
-  B -->|停止| G[最佳 RTL 和报告]
+  A[输入 RTL 与基线测量] --> B{计划}
+  B --> C[本次结构搜索与预筛]
+  C --> B
+  B --> D[生成候选]
+  D --> E[接口、差分仿真与形式检查]
+  E -->|通过| F[完整综合与时序复测]
+  F --> G[评审与记录]
+  E -->|失败| G
+  D -->|重复或异常| G
+  G --> B
+  B -->|结束| H[输出最佳 RTL 与证据]
 ```
 
-- [候选与策略](rtl_agent/proposals.py) 从 Yosys 读取位宽、算子分布、关键路径门型与扇出，结合历史指标和失败原因，加载[组合](skills/comb/SKILL.md)或[时序](skills/seq/SKILL.md)经验，按需追加[算术](skills/arithmetic/SKILL.md)与[仲裁控制](skills/control/SKILL.md)规则。
-- [结构搜索](rtl_agent/search.py) 调用[算术生成器](rtl_agent/arithmetic.py)和[优先编码生成器](rtl_agent/priority.py)，尝试互斥运算共享、饱和加减、比较与借位复用、常系数移位、分段进位和轮询授权，再比较 Yosys 通用门级重写。简单 ANSI 参数头可把默认参数的优化结果包在 generate 中，其他参数回退到原始实现。复杂参数头跳过此类重写。结构化结果可能比手写 RTL 更长。
-- 预筛仅排序。入围的候选逐一与原始 RTL 做独立接口、仿真和形式验证，再完整测量。若排名首位的有效候选复测一致，结束该批验证。`survey` 记录未验证的估算值，`trials` 才包含验证结论。
-- [验证与综合](rtl_agent/eda.py) 使用 Yosys 提取模块接口、默认参数和时钟。[差分仿真](rtl_agent/sim.py) 保留 X/Z，并在每个事件时刻比较稳定后的端口值。组合小输入穷举，其余做边界与随机激励。组合用 SAT，较长且无显式 X/Z 的算术链用二值 AIG 加 ABC CEC。时序做复位后的有界检查。
-- 每轮发送可读 RTL、最多 4 轮摘要、基线与当前最优指标、预筛极值、必要时上一版错误片段及相应 Skill。如果当前最佳是冗长的自动生成网表，改用原始代码作为模型输入。通过 `--rounds`、`--max-tokens`、`--patience` 和超时限额控制调用。默认每个设计最多 3 次请求，每次最多 4096 输出 token，连续 2 轮无改善停止。模型回复按请求指纹缓存在 `out/.cache`，命中不再调用，仍重新验证。`--no-cache` 强制重新请求。
-- 默认使用含触发器的映射面积，ABC 以 BUF_X1 驱动和 5 fF 负载估计组合延时。候选需满足 `--max-delay-ps`（缺省为原始延时）且面积严格小于基线。`--max-depth` 可另设硬限制。`--metric course` 以展开层次后的 Demo 面积和逻辑深度比较。原始 Demo 的抓取值只供排查，层次设计的最后一个子模块不能代表整个设计。
-- `--steps 8` 为默认时序检查范围。首先查找触发器复位端口和极性，无直接连接时按常见命名推断。用 `--init rst_n=0 --init en=1` 覆盖或补充首步形式约束。case6 按预置激励在首步约束 EN=1 使复位有效。`--induct` 要求归纳成功，超时或无法证明均淘汰。可用 `--tool-timeout 90` 调整主验证流程每个 EDA 子进程的秒数，预筛采用更短的限额。时序 BMC 只覆盖有限步。
-- 仅支持单文件、可展开、可综合的 RTL，参数按默认值验证。时序支持直接输入的单时钟上升沿或下降沿。双向端口、外部 include、门控/多时钟、混合边沿、锁存器和仿真系统任务会被拒绝。基础语法过滤与超时不能替代操作系统隔离。执行不可信设计时应在隔离环境运行。
+[图编排](rtl_agent/graph.py)的每次执行都从原始设计建立状态。候选来源限于本次输入产生的结构变换、本轮模型回复和本次执行中的派生改写。每轮验证都与最初输入比较。公开题附带的仿真平台和首拍约束由命令行入口按随附文件路径加载，作用于验证环节。外部目录中相同的文件名不会触发课程测试台。
 
-## 验证证据与边界
+[结构搜索](rtl_agent/search.py)结合[算术改写](rtl_agent/arithmetic.py)、[优先选择逻辑](rtl_agent/priority.py)和通用逻辑分解。例如，遇到纯选择器网络时会对各控制值追踪输出位的连接，确认所有数据位和填充值的一致性后才探索等价结构。预筛估计值仅用于排序，入围者必须通过独立验证和完整复测。
 
-公开组的两套最终输出都用 `scripts/stress_sequential.py` 做了补充检查。case6 覆盖 262,921 拍，包含所有五拍控制串和满栈复位。case7 覆盖 67,873 拍，包含所有八拍使能串、边沿间复位和独立 65 位加法参考。case8 的 `byte_div`、`wrap`、`split_shift` 各通过 131,072 种符号与操作数组合，握手时序固定。
+[模型策略](rtl_agent/proposals.py)按当前电路和最近一轮的结果选择经验文档。文档描述适用前提、观测方法、资源取舍与反例构造。具体结构、位宽和控制条件由当前设计推导。
 
-时序形式检查要求输入二值确定，初始寄存器按 X 处理。差分仿真检查实际观测到的 X 和 Z，包括停顿和复位边界。case7 分段进位可能改变有效操作数中主动注入 X 的传播范围，不能据此宣称任意四态输入等价。ABC 延时未包含时钟树、布线寄生和完整建立保持分析。
+| Skill | 关注的问题 |
+|---|---|
+| [组合逻辑](skills/comb/SKILL.md) | 哪些运算有真实依赖，哪些选择条件能安全重排？ |
+| [时序逻辑](skills/seq/SKILL.md) | 复位、反压、停顿和状态更新会在哪一拍影响输出？ |
+| [数值运算](skills/arithmetic/SKILL.md) | 哪些中间位会影响进位、舍入、饱和或异常标志？ |
+| [控制逻辑](skills/control/SKILL.md) | 哪些事件能够同时发生，优先级和控制扇出如何影响代价？ |
+| [实验反馈](skills/feedback/SKILL.md) | 如何根据失败波形、超时或面积时序冲突选择下一轮假设？ |
 
-自制回归组说明见 [benchmarks/blind](benchmarks/blind/README.md)。第一批留出输入的初始离线与混合测试均为 0/4，后来用于检查追加逻辑分解后的效果，现列为[时序压力回归](benchmarks/holdout/README.md)。[第二批留出组](benchmarks/final_check/README.md)在通用策略冻结后独立编写。对照脚本按 SHA-256、工具链、工艺、约束和原始指标检查可比性，平均值计入保留原版的零收益项。
+## 测量与验收
 
-## 查看结果
+- `--search fast` 使用轻量改写，`auto` 默认为通用结构搜索，`deep` 扩大变换组合，在没有合格候选时追加逻辑分解搜索。
+- `--metric mapped` 默认采用 Yosys 统计含触发器的标准单元面积，ABC 使用 BUF_X1 驱动及 5 fF 负载估计组合延迟。`--max-delay-ps` 默认取原始延迟，`--max-depth` 可增加深度限制。`--metric course` 使用展开层次后的课程 Demo 面积和逻辑深度。切换工艺时传 `--lib`，按需调整 `--driver` 和 `--load-ff`。
+- 严格缩小面积且满足时序后，`--objective area` 默认按面积选优，`balanced` 最小化相对原始设计的 `0.5 × 面积比 + 0.3 × 延迟比`。验证失败或超时的候选淘汰。缺少合格候选时输出原始设计。
+- [接口与形式检查](rtl_agent/eda.py)比较端口和默认参数。组合电路采用 SAT 或 ABC CEC。时序默认 `--steps 8` 有界检查，`--induct` 可要求归纳成功。`--init NAME=0` 可补充首步约束。课程栈设计的额外首拍使能条件记在 [测试台配置](case/tb/case6_init.json)。
+- [差分仿真](rtl_agent/sim.py)检查逐时刻输出，保留可观察的 X/Z。单例可用 `--tb-file` 指定可信测试台，实例名为 `tb.dut`。默认只验证默认参数与指定有界范围，时序形式检查使用确定输入。ABC 延迟估计不含布线寄生与完整时钟约束。
+- 支持单文件可展开设计和输入端口直接驱动的单时钟上升沿或下降沿。多时钟、混合边沿、锁存器、双向端口和外部 include 超出当前支持范围。
 
-默认批量结果位于 [out/public/summary.md](out/public/summary.md)。各用例包含 `optimized.v`、`report.md`、`report.json`、`flow.mmd` 与独立的 `runs/<时间戳>/`。如果没有候选同时满足验证、时序和面积规则，`optimized.v` 保留输入。批量汇总中 token 只统计本次服务响应，供应商失败时显示未知。进程退出码 0 表示流程正常，2 表示输入、工具或服务异常，3 表示未达到指定的时序上限。
+## 实测与复核
 
-Git 仓库中的结果快照保留报告、候选、验证脚本与关键测试结论，省略批量生成的逐轮工具日志。运行评测即可生成本次完整日志。对照脚本默认读取交付快照路径，建议将新的实验指定到独立的 `--outdir`。
+| 运行 | 面积和延迟同时下降 | 平均面积降幅 | 平均延迟降幅 | 模型 token |
+|---|---:|---:|---:|---:|
+| [公开题，当前离线深搜](results/public.md) | 6/8 | 3.62% | 2.08% | 0 |
+| [公开题，首次混合运行](results/hybrid.md) | 5/8 | 3.04% | 1.87% | 63,032 |
+| [自制回归组，离线深搜](results/regression.md) | 8/8 | 7.34% | 13.57% | 0 |
 
-交付包中还保留了 [DeepSeek 读取 Skill 后独立生成 case1](out/skills/case1/report.md)、[case6 超时序限制](out/skills/case6/report.md)、[case3 两轮修复记录](out/feedback/case3/report.md)和[自建新电路](out/unseen/report.md)的运行证据。另见[方案报告](output/pdf/RTL优化Agent方案报告.pdf)。这些是不同调试阶段的实测快照，模型重新生成的内容可能不同。
+上述批次采用均衡目标。各用例分别以输入为分母，等权均值包含保留原版的零收益项。首次混合运行之后修复了层次化选择器网络中的元数据识别问题。[受影响的 case1 单例混合复测](results/shift-retest.md)消耗 3,408 token，最终结果与当前离线实现相同。两轮合计 18 次请求，模型候选均未进一步改善本地结果。自制回归组参与过开发，课程隐藏案例尚未公开。
 
-第一版开发阶段 13 次优化请求共 28,561 token，另有一次 10 token 的连通性测试。第二版的[仲裁器混合测试](out/transfer/arbiter/report.md)和[压力集混合测试](out/holdout-hybrid/summary.md)共 10 次请求、32,166 token，未进一步改善本地结果。仲裁器模型候选在首个时钟沿前出现 X 差异，两次均被拦截，已据此细化初态故障提示。离线测评本身使用 0 个模型 token，未计前期候选设计与调试成本。
+`out/<批次>/<用例>/` 包含当前执行的 `optimized.v`、`report.md`、`report.json`、`flow.mmd` 和 `runs/`。仓库中的 [results](results) 保存指标、输入指纹、候选来源、Skill 名称、模型用量与验证结论。前述报告可通过下面的命令复核，运行长序列脚本前先生成公开题批次。
 
-调试时在某一轮的工作目录内为 `cells.lib` 创建指向工艺库的软链接，即可用 `yosys -s mapped.ys` 复测。目录中的 `formal.log` 或 `cec.log`、仿真记录和可选 `cex.vcd` 用于定位反例。网络调用的完整请求体与密钥不写入报告。隐藏用例没有公开，`examples/unseen` 是单独编写的泛化测试。
+```bash
+~/.venvs/eda-work/bin/python -m unittest discover -s tests -v
+python3 scripts/compare.py out/public results/public
+python3 scripts/stress_sequential.py --results out/public
+python3 scripts/exhaustive_case8.py --results out/public
+python3 scripts/check_holdout.py
+python3 scripts/check_final.py
+```
 
-## 来源
+`scripts/compare.py` 核对输出与本次原始输入或获选候选的内容，生成 Markdown 和 JSON 测量记录。长序列脚本直接读取该次运行输出。case6 和 case7 分别检查 262,921 与 67,873 拍，case8 在固定握手时序下核对 131,072 组符号及操作数组合。
 
-`case/` 及测试平台取自 [alex00153/opti_demo](https://github.com/alex00153/opti_demo/tree/f6380d5996c515b34ae791de821a6c04987f6cec)，保留 [MIT 许可](case/LICENSE)。图编排参考 [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)，模型接口采用 [OpenAI 兼容对话格式](https://api-docs.deepseek.com/zh-cn/)。提交前应按课程最终评测脚本和具体工艺约束复测。
+[方案报告](output/pdf/RTL优化Agent方案报告.pdf) · [课程原始设计与测试台](https://github.com/alex00153/opti_demo/tree/f6380d5996c515b34ae791de821a6c04987f6cec) · [课程 MIT 许可](case/LICENSE) · [Nangate45 工艺库来源](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45)
