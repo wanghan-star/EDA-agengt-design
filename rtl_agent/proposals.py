@@ -177,6 +177,14 @@ def prompt(info: dict, source: str, best: dict, limit: float, metric: str, histo
         if probes:
             p = min(probes, key=lambda r: r["metrics"][stat])
             preview[p["source"]] = p["metrics"]
+    # Show the nearest timing miss with real area headroom. The absolute
+    # minimum-area and fastest points alone can both be far from the target.
+    close = [p for p in probes if p["metrics"]["area"] < best[metric]["area"]
+             and p["metrics"][key] > limit]
+    if close:
+        p = min(close, key=lambda r: (r["metrics"][key], r["metrics"]["area"]))
+        preview[p["source"]] = p["metrics"]
+        focus += "存在面积更小但延时未达标的预筛结构。分析其关键依赖，尝试只在时序有余量的局部共享。"
     data = dict(top=info["top"], clock=info["clock"], operators=info["cells"],
                 edge=info.get("edge"), resets=info.get("resets"), widths=info.get("features"),
                 baseline_path=info.get("critical_path"), baseline=(baseline or best)[metric],

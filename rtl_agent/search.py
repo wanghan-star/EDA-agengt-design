@@ -7,7 +7,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from . import arithmetic, eda, priority, proposals
+from . import arithmetic, cones, eda, priority, proposals, protocol
 
 
 def objective(m: dict, base: dict, key: str, policy: str = "area") -> tuple:
@@ -43,7 +43,7 @@ def parameter_guard(source: str, lowered: str, info: dict) -> str:
     if reference in source or fixed in source:
         raise RuntimeError("参数版辅助模块名冲突")
     original = source[:decl.start(1)] + reference + source[decl.end(1):]
-    body, matches = re.subn(rf"\bmodule\s+{re.escape(top)}\s*\(", f"module {fixed}(", lowered, count=1)
+    body, matches = re.subn(rf"\bmodule\s+{re.escape(top)}(?=\s*[(#])", f"module {fixed}", lowered, count=1)
     if matches != 1:
         raise RuntimeError("找不到重写后的顶层模块")
     return f"""{source[decl.start():decl.end()]}
@@ -242,6 +242,22 @@ def explore(state: dict, opt, work: Path, lib: Path) -> tuple[list, list]:
     queue += [(name, rtl) for name, rtl in proposals.local_plans(seed, info) if rtl]
     # Cap source-level operators separately so the synthesis recipes always get a turn.
     queue = queue[:18 if deep else 9]
+    if deep and not state["refining"]:
+        if info["clock"]:
+            design = json.loads((work / "baseline/design.json").read_text())
+            module = design["modules"][info["top"]]
+            inferred = protocol.plans(seed, info, module, min(opt.tool_timeout, 10), opt.steps)
+        else:
+            inferred = []
+        try:
+            inferred.extend(cones.plans(seed, info, min(opt.tool_timeout, 12)))
+        except (OSError, RuntimeError, ValueError) as exc:
+            records.append({"source": "cones/normalize", "error": str(exc)[-200:]})
+        for tag, body in inferred:
+            try:
+                queue.append((tag, parameter_guard(gold, body, info)))
+            except RuntimeError as exc:
+                records.append({"source": tag, "error": str(exc)[-200:]})
     transformations = recipes(info, deep)
     queue += [("yosys/" + tag, seed) for tag in transformations]
     if state["refining"]:
@@ -284,6 +300,16 @@ def explore(state: dict, opt, work: Path, lib: Path) -> tuple[list, list]:
     for _, parent, text in sorted(seeds)[:2]:
         for tag in ("logic", "gates", "balance"):
             probe(parent + "+" + tag, text, transformations[tag])
+    if deep:
+        # Rebalance the best area-saving near miss separately. The first
+        # technology mapping can hide a viable feedback or carry rewrite.
+        misses = {r["source"] for r in records if not r.get("timing_met")}
+        close = [item for item in seeds if item[1] in misses]
+        if close:
+            _, parent, text = min(close)
+            for tag, recipe in timing_recipes(info).items():
+                if tag.startswith("word_fast_"):
+                    probe(parent + "+" + tag, text, recipe)
     if deep and not state["refining"] and not ranked and state["winner"] == "baseline":
         # No feasible candidate. Focus a second pass on the tradeoff between
         # delay and area. Stop after two feasible choices to bound runtime.

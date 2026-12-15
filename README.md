@@ -16,9 +16,9 @@ Windows 在项目根目录运行。相对路径从项目根目录解析。
 
 ```powershell
 wsl.exe -d Ubuntu -- bash -lc "bash setup.sh"
-.\run.ps1 --all --mode offline --search deep --objective balanced --jobs 3
-.\run.ps1 --all --mode hybrid --search deep --objective balanced --rounds 2 --max-tokens 3072 --jobs 2 --outdir out/hybrid
-.\run.ps1 --batch benchmarks/blind --search deep --objective balanced --jobs 3 --outdir out/regression
+.\run.ps1 --all --mode offline --search deep --objective area --jobs 4 --outdir out/v4-public
+.\run.ps1 --all --mode hybrid --search deep --objective area --rounds 1 --max-tokens 3072 --jobs 3 --outdir out/v4-hybrid
+.\run.ps1 --batch benchmarks/blind --search deep --objective area --jobs 2 --outdir out/v4-regression
 ```
 
 Linux 下用 `bash run_demo.sh` 替换 `.\run.ps1`。`--batch` 读取子目录的 `rtl.v` 或 `rtl.sv`，也支持同目录下各自独立的顶层文件。训练或调试时可用单例 `--baseline path/to/rtl.sv --top module_name`。
@@ -52,6 +52,10 @@ flowchart LR
 
 [结构搜索](rtl_agent/search.py)结合[算术改写](rtl_agent/arithmetic.py)、[优先选择逻辑](rtl_agent/priority.py)和通用逻辑分解。例如，遇到纯选择器网络时会对各控制值追踪输出位的连接，确认所有数据位和填充值的一致性后才探索等价结构。预筛估计值仅用于排序，入围者必须通过独立验证和完整复测。
 
+深搜会在[算术与反馈分析](rtl_agent/cones.py)中识别共享操作数、加减选择、未知分支和寄存器反馈，按实际位宽划分数据路径。对于有明显面积收益但时序略超限的候选，会尝试另一种逻辑分解再测量。
+
+[时序协议分析](rtl_agent/protocol.py)通过有效位寄存器链推导延迟，并在 Icarus 中注入数据标记、连续事务、复位和停顿。观测与预期行为吻合时，生成不同分段的流水加法或不同深度的栈存储候选。探测只用于形成假设，无法识别时仍运行常规搜索。对固定宽度改写，遇到支持的参数化模块头会保留其他参数取值下的原始实现。
+
 [模型策略](rtl_agent/proposals.py)按当前电路和最近一轮的结果选择经验文档。文档描述适用前提、观测方法、资源取舍与反例构造。具体结构、位宽和控制条件由当前设计推导。
 
 | Skill | 关注的问题 |
@@ -73,21 +77,27 @@ flowchart LR
 
 ## 实测与复核
 
-| 运行 | 面积和延迟同时下降 | 平均面积降幅 | 平均延迟降幅 | 模型 token |
-|---|---:|---:|---:|---:|
-| [公开题，当前离线深搜](results/public.md) | 6/8 | 3.62% | 2.08% | 0 |
-| [公开题，首次混合运行](results/hybrid.md) | 5/8 | 3.04% | 1.87% | 63,032 |
-| [自制回归组，离线深搜](results/regression.md) | 8/8 | 7.34% | 13.57% | 0 |
+V4 使用面积优先目标和输入设计的延时上限。公开题各项均以自身原版为分母，再对 8 例等权平均。截图参考值为面积下降 11.95%、延时下降 7.28%。
 
-上述批次采用均衡目标。各用例分别以输入为分母，等权均值包含保留原版的零收益项。首次混合运行之后修复了层次化选择器网络中的元数据识别问题。[受影响的 case1 单例混合复测](results/shift-retest.md)消耗 3,408 token，最终结果与当前离线实现相同。两轮合计 18 次请求，模型候选均未进一步改善本地结果。自制回归组参与过开发，课程隐藏案例尚未公开。
+| 运行 | 面积和延时同时下降 | 平均面积降幅 | 平均延时降幅 | 模型 token |
+|---|---:|---:|---:|---:|
+| [公开题，DeepSeek 混合搜索](results/hybrid-v4.md) | 8/8 | 13.68% | 12.08% | 30,710 |
+| [公开题，离线深搜](results/area-v4.md) | 8/8 | 13.51% | 11.39% | 0 |
+| [自制回归组，离线深搜](results/regression-v4.md) | 8/8 | 8.03% | 10.32% | 0 |
+
+混合搜索每例请求一次 DeepSeek。累加器的模型方案先因延时 370.47 ps 超限被淘汰，随后图中的再综合分支对该方案做逻辑分解。新候选通过验证，最终面积 155.876、延时 336.03 ps。其余 7 例获选 RTL 与同批离线输出逐字节相同。模型回复会有波动，已验证的本地结果始终参与比较。
+
+混合搜索中，移位器、栈和流水加法器的两项降幅都超过参考。组合除法器的面积和延时分别下降 4.62% 和 1.02%，与参考差距最大。自制回归组参与过开发，无法据此推算课程隐藏题成绩。V3 历史数据见[均衡目标离线记录](results/public.md)和[同版混合记录](results/hybrid.md)。
 
 `out/<批次>/<用例>/` 包含当前执行的 `optimized.v`、`report.md`、`report.json`、`flow.mmd` 和 `runs/`。仓库中的 [results](results) 保存指标、输入指纹、候选来源、Skill 名称、模型用量与验证结论。前述报告可通过下面的命令复核，运行长序列脚本前先生成公开题批次。
 
 ```bash
 ~/.venvs/eda-work/bin/python -m unittest discover -s tests -v
-python3 scripts/compare.py out/public results/public
-python3 scripts/stress_sequential.py --results out/public
-python3 scripts/exhaustive_case8.py --results out/public
+python3 scripts/compare.py out/v4-public results/area-v4
+python3 scripts/compare.py out/v4-hybrid results/hybrid-v4
+python3 scripts/compare.py out/v4-regression results/regression-v4
+python3 scripts/stress_sequential.py --results out/v4-public
+python3 scripts/exhaustive_case8.py --results out/v4-public
 python3 scripts/check_holdout.py
 python3 scripts/check_final.py
 ```

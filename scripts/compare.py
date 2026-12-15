@@ -56,12 +56,13 @@ def main():
         records = {args.run.name: measurement(args.run.name, row, args.run)}
     lines = ["# RTL 实测记录", "",
              "以各自的输入为基线，面积含触发器，延迟采用 ABC 组合路径估计。保留原版的用例按零收益计。", "",
-             "| 用例 | 原面积 | 新面积 | 原延迟 ps | 新延迟 ps | 选中来源 | 模型回复 | token | 秒 |",
-             "|---|---:|---:|---:|---:|---|---:|---:|---:|"]
+             "| 用例 | 原面积 | 新面积 | 面积降幅 | 原延迟 ps | 新延迟 ps | 延迟降幅 | 选中来源 | 模型回复 | token | 秒 |",
+             "|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|"]
     for name, row in records.items():
         a, b = row["original"], row["final"]
-        lines.append(f"| {name} | {a['area']:.3f} | {b['area']:.3f} | {a['delay_ps']:.2f} | "
-                     f"{b['delay_ps']:.2f} | {row['source']} | {row['model_responses']} | "
+        lines.append(f"| {name} | {a['area']:.3f} | {b['area']:.3f} | {saving(row, 'area'):.2%} | "
+                     f"{a['delay_ps']:.2f} | {b['delay_ps']:.2f} | {saving(row, 'delay_ps'):.2%} | "
+                     f"{row['source']} | {row['model_responses']} | "
                      f"{row['tokens']} | {row['seconds']} |")
     wins = sum(saving(r, "area") > 0 and saving(r, "delay_ps") > 0 for r in records.values())
     area = mean(saving(r, "area") for r in records.values())
